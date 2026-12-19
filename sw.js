@@ -1,6 +1,6 @@
 // Al publicar cambios: subir VERSION aquí y los ?v= de index.html (deben coincidir).
-const VERSION='6-0',CACHE='mi-coach-v'+VERSION;
-const SHELL=['./','./index.html',`./modern.css?v=${VERSION}`,`./coach.js?v=${VERSION}`,`./modern.js?v=${VERSION}`,'./manifest.webmanifest','./icon-192.png','./icon-512.png',...['biceps','triceps','pecho','espalda','hombros','piernas','gluteos','core','cardio'].map(name=>`./assets/muscles/${name}.webp`)];
+const VERSION='7-0',CACHE='mi-coach-v'+VERSION;
+const SHELL=['./','./index.html',`./modern.css?v=${VERSION}`,`./coach.js?v=${VERSION}`,`./cardio.js?v=${VERSION}`,`./modern.js?v=${VERSION}`,'./manifest.webmanifest','./icon-192.png','./icon-512.png',...['biceps','triceps','pecho','espalda','hombros','piernas','gluteos','core','cardio'].map(name=>`./assets/muscles/${name}.webp`)];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('mi-coach-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

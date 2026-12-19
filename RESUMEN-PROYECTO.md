@@ -62,6 +62,19 @@ Lo que tenía:
 - Selector de idioma Español/English (traducción automática del DOM).
 - Botón 🔄 Cambiar: sustituir un ejercicio por una variante del mismo grupo.
 
+### v3.1 — Cardio guiado (19-dic-2026)
+Pedido por Roberto: un coach que diga velocidad y esfuerzo con cuenta regresiva. Vive en `cardio.js`.
+
+- Caminadora (caminata, trote, carrera): velocidad en mph + inclinación. Bici: rpm + resistencia.
+  Elíptica: pasos/min + resistencia. Siempre con esfuerzo 1–10.
+- Programas: Suave, Intervalos, HIIT y Subida; 8/15/20/30 min; 3 niveles; tiempos de rápido y
+  descanso ajustables. Los objetivos (`TREADMILL`, `PEDAL`) son valores de partida genéricos,
+  no calibrados con las máquinas de su gym.
+- Pantalla con cuenta regresiva, próximo tramo, voz en español (`state.voice`), aviso 10 s antes
+  y pitidos 3-2-1. − / + ajusta todo el programa y se recuerda por máquina (`state.cardio`).
+- El avance vive en `active.exercises[i].run`: se puede salir y continuar. Al terminar guarda
+  los minutos reales y el programa en el historial.
+
 ### v3 — "Coach" sobre la v2 (19-dic-2026)
 Inspirada en lo que ofrece la app Shred (sin copiarla). Todo vive en `coach.js`, que se
 carga **antes** de `modern.js` y solo declara funciones.
@@ -93,6 +106,7 @@ Arquitectura:
 | `index.html` | Cascarón mínimo (12 líneas) |
 | `modern.js` | 44 KB — toda la lógica y el catálogo |
 | `coach.js` | Generador, plan, descanso, sugerencias, constancia y progreso |
+| `cardio.js` | Cardio guiado: programas, timer y voz |
 | `modern.css` | 11 KB — tema claro (`#f4f4f0`) |
 | `sw.js` | Service worker, caché `mi-coach-v<VERSION>` (**subir la versión en cada cambio**, el SW sirve primero lo cacheado) → funciona sin internet |
 | `manifest.webmanifest` + iconos | Instalable como PWA |
