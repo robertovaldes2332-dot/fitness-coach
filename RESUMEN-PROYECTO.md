@@ -1,7 +1,7 @@
 # Mi Coach Fitness — Resumen del proyecto
 
 > Documento de traspaso para arrancar una nueva versión.
-> Actualizado: 26 de octubre de 2026.
+> Actualizado: 19 de diciembre de 2026.
 
 ---
 
@@ -62,6 +62,24 @@ Lo que tenía:
 - Selector de idioma Español/English (traducción automática del DOM).
 - Botón 🔄 Cambiar: sustituir un ejercicio por una variante del mismo grupo.
 
+### v3 — "Coach" sobre la v2 (19-dic-2026)
+Inspirada en lo que ofrece la app Shred (sin copiarla). Todo vive en `coach.js`, que se
+carga **antes** de `modern.js` y solo declara funciones.
+
+- **Crear mi entreno:** 20/30/45/60 min + enfoque. "Recomendado" empieza por los músculos
+  con más tiempo sin entrenar. Solo usa equipo libre y evita repetir las 2 últimas sesiones.
+- **Plan previo** con cardio inicial (`state.warmup`, bici por defecto), cambiar y quitar.
+- **Cambiar ejercicio** por otro del mismo músculo, también durante la sesión.
+- **Descanso automático** al marcar una serie (`state.rest`, 60 s por defecto), con pitido.
+- **Sugerencia de carga:** +5 lb / +2,5 kg si llegó al tope de reps en todas las series y
+  el esfuerzo fue menor de 9. Es una regla fija, no IA.
+- Marcar una serie vacía registra los valores que se ven en gris.
+- **Meta semanal** (`state.weekGoal`, 3 por defecto) con racha de semanas, no de días.
+- **Gráfica de peso** por ejercicio en Historial (incluye los pesos de la v1).
+- Arreglado: "Empezar" ya no borra una sesión en curso; ahora añade los ejercicios a ella.
+
+**Al publicar:** subir `VERSION` en `sw.js` y los `?v=` de `index.html` (deben coincidir).
+
 ### v2 — "Guía visual de ejercicios libres" (actual, en vivo)
 Commits `cfa9b2c` → `e23f1cd`. Reescritura completa a multi-archivo.
 
@@ -74,8 +92,9 @@ Arquitectura:
 |---|---|
 | `index.html` | Cascarón mínimo (12 líneas) |
 | `modern.js` | 44 KB — toda la lógica y el catálogo |
+| `coach.js` | Generador, plan, descanso, sugerencias, constancia y progreso |
 | `modern.css` | 11 KB — tema claro (`#f4f4f0`) |
-| `sw.js` | Service worker, caché `mi-coach-v5-2` (**subir la versión en cada cambio**, el SW sirve primero lo cacheado) → funciona sin internet |
+| `sw.js` | Service worker, caché `mi-coach-v<VERSION>` (**subir la versión en cada cambio**, el SW sirve primero lo cacheado) → funciona sin internet |
 | `manifest.webmanifest` + iconos | Instalable como PWA |
 | `assets/muscles/*.webp` | 9 ilustraciones anatómicas a color |
 
@@ -95,13 +114,13 @@ Funcionalidad:
 Si alguna hace falta, hay que reimplementarla (el código está en el historial de git):
 
 - ❌ **Idioma inglés** — el selector ES/EN desapareció por completo.
-- ❌ **Cambiar por variante** (botón 🔄).
+- ✅ **Cambiar por variante** — recuperado en v3.
 - ✅ **Importar respaldo** — recuperado en v2.1 (Historial → Respaldo). Fusiona por `id`: no borra nada local.
-- ❌ **Racha de días** y evaluación de rutina 0–100.
-- ❌ **Coach generador/evaluador de rutinas**.
+- ✅ **Racha** — recuperada en v3, por semanas.
+- ❌ Evaluación de rutina 0–100.
+- ✅ **Coach generador** — recuperado en v3 (sin evaluador).
 - ⚠️ **Favoritos / evitar** — quedan rastros en los datos, pero ya no tienen interfaz.
-- ⚠️ **Calentamiento de cardio automático** — ya no se inserta solo; Roberto siempre
-  empieza con cardio (bici, corredora o remo), así que conviene recuperarlo de alguna forma.
+- ✅ **Calentamiento de cardio automático** — recuperado en v3.
 
 ---
 
@@ -149,11 +168,9 @@ Propuestas que quedaron sin implementar:
 - **Evaluación semanal** (no solo del día): detectar dos días seguidos de empuje,
   piernas una sola vez, cero descanso.
 - ~~Importar respaldo + recordatorio~~ → hecho en v2.1 (aviso si el último respaldo tiene ≥14 días).
-- **Gráfica de progreso de peso** por ejercicio (existía en v1; confirmar si el
-  seguimiento de series de la v2 ya la cubre).
 - **Recuperar el idioma inglés** — útil porque los nombres de los ejercicios en el
   gym están en inglés.
-- **Modo "Entrenando"** a pantalla completa con descanso automático (existía en v1).
+- **Circuitos y superseries**, y **programas de varias semanas** (ideas tomadas de Shred).
 
 ---
 
