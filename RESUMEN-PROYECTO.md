@@ -62,6 +62,12 @@ Lo que tenía:
 - Selector de idioma Español/English (traducción automática del DOM).
 - Botón 🔄 Cambiar: sustituir un ejercicio por una variante del mismo grupo.
 
+### v3.2 — Demostración en la pantalla del ejercicio (19-dic-2026)
+Pedido por Roberto. Vive en `demo.js`: animación con play a partir de las 2 fotos (no es video),
+pasos, un consejo y un error común por ejercicio (`TIPS`, 84), y enlace a una búsqueda de YouTube.
+**Todo ejercicio nuevo necesita su entrada en `TIPS`.** Los consejos los redactó Claude; no los revisó un entrenador.
+Los controles de arriba respetan la barra de estado del iPhone con `--top` en `modern.css`.
+
 ### v3.1 — Cardio guiado (19-dic-2026)
 Pedido por Roberto: un coach que diga velocidad y esfuerzo con cuenta regresiva. Vive en `cardio.js`.
 
@@ -106,6 +112,7 @@ Arquitectura:
 | `index.html` | Cascarón mínimo (12 líneas) |
 | `modern.js` | 44 KB — toda la lógica y el catálogo |
 | `coach.js` | Generador, plan, descanso, sugerencias, constancia y progreso |
+| `demo.js` | Demostración animada, pasos y consejos |
 | `cardio.js` | Cardio guiado: programas, timer y voz |
 | `modern.css` | 11 KB — tema claro (`#f4f4f0`) |
 | `sw.js` | Service worker, caché `mi-coach-v<VERSION>` (**subir la versión en cada cambio**, el SW sirve primero lo cacheado) → funciona sin internet |
