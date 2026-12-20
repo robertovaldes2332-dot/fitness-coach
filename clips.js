@@ -14,7 +14,9 @@ const clips = {
   195,
   194,
   196,
-  197
+  197,
+  6369200,
+  6369201
  ],
  "incline-press": [
   200,
@@ -145,7 +147,9 @@ const clips = {
   5493360
  ],
  "med-twist": [
-  6925000
+  6925000,
+  6409940,
+  6409941
  ],
  "arm-circles": [
   5513560
@@ -171,6 +175,29 @@ const clips = {
  ],
  "body-reverse": [
   6928570
+ ],
+ "trx-ham": [
+  6929010
+ ],
+ "lateral-lunge": [
+  6773620
+ ],
+ "db-lateral": [
+  5492900
+ ],
+ "trx-side": [
+  6420540,
+  6420541
+ ],
+ "kb-rdl": [
+  5487410
+ ],
+ "db-single": [
+  5487200
+ ],
+ "trx-burpee": [
+  6402640,
+  6402641
  ]
 };
 const publicFilms = {
@@ -264,6 +291,58 @@ const publicFilms = {
  ],
  "6928570": [
   "https://www.dvidshub.net/video/692857/reverse-lunge",
+  "CPT Matthew Holfinger"
+ ],
+ "6929010": [
+  "https://www.dvidshub.net/video/692901/trx-hmastring-curl",
+  "CPT Matthew Holfinger"
+ ],
+ "6773620": [
+  "https://www.dvidshub.net/video/677362/lateral-lunge",
+  "CPT Matthew Holfinger"
+ ],
+ "5492900": [
+  "https://www.dvidshub.net/video/549290/dumbbell-lateral-lunge",
+  "CPT Matthew Holfinger"
+ ],
+ "6409940": [
+  "https://www.dvidshub.net/video/640994/russian-twist",
+  "CPT Matthew Holfinger"
+ ],
+ "6409941": [
+  "https://www.dvidshub.net/video/640994/russian-twist",
+  "CPT Matthew Holfinger"
+ ],
+ "6420540": [
+  "https://www.dvidshub.net/video/642054/trx-side-plank",
+  "CPT Matthew Holfinger"
+ ],
+ "6420541": [
+  "https://www.dvidshub.net/video/642054/trx-side-plank",
+  "CPT Matthew Holfinger"
+ ],
+ "5487410": [
+  "https://www.dvidshub.net/video/548741/kettlebell-romanian-deadlift",
+  "CPT Matthew Holfinger"
+ ],
+ "5487200": [
+  "https://www.dvidshub.net/video/548720/dumbbell-single-leg-deadlift",
+  "CPT Matthew Holfinger"
+ ],
+ "6369200": [
+  "https://www.dvidshub.net/video/636920/dumbbell-bench-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6369201": [
+  "https://www.dvidshub.net/video/636920/dumbbell-bench-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6402640": [
+  "https://www.dvidshub.net/video/640264/trx-burpee",
+  "CPT Matthew Holfinger"
+ ],
+ "6402641": [
+  "https://www.dvidshub.net/video/640264/trx-burpee",
   "CPT Matthew Holfinger"
  ]
 };

@@ -78,3 +78,12 @@ The appearance of U.S. Department of War (DoW) visual information does not imply
 - arm-circles · [Arm Circles](https://www.dvidshub.net/video/551356/arm-circles) · CPT Matthew Holfinger
 - incline-press · [Dumbbell Incline Bench Press](https://www.dvidshub.net/video/636927/dumbbell-incline-bench-press) · CPT Matthew Holfinger
 - body-reverse · [Reverse Lunge](https://www.dvidshub.net/video/692857/reverse-lunge) · CPT Matthew Holfinger
+- trx-ham · [TRX Hmastring Curl](https://www.dvidshub.net/video/692901/trx-hmastring-curl) · CPT Matthew Holfinger
+- lateral-lunge · [Lateral Lunge](https://www.dvidshub.net/video/677362/lateral-lunge) · CPT Matthew Holfinger
+- db-lateral · [Dumbbell Lateral Lunge](https://www.dvidshub.net/video/549290/dumbbell-lateral-lunge) · CPT Matthew Holfinger
+- med-twist · [Russian Twist](https://www.dvidshub.net/video/640994/russian-twist) · CPT Matthew Holfinger
+- trx-side · [TRX Side Plank](https://www.dvidshub.net/video/642054/trx-side-plank) · CPT Matthew Holfinger
+- kb-rdl · [Kettlebell Romanian Deadlift](https://www.dvidshub.net/video/548741/kettlebell-romanian-deadlift) · CPT Matthew Holfinger
+- db-single · [Dumbbell Single Leg Deadlift](https://www.dvidshub.net/video/548720/dumbbell-single-leg-deadlift) · CPT Matthew Holfinger
+- bench-press · [Dumbbell Bench Press](https://www.dvidshub.net/video/636920/dumbbell-bench-press) · CPT Matthew Holfinger
+- trx-burpee · [TRX Burpee](https://www.dvidshub.net/video/640264/trx-burpee) · CPT Matthew Holfinger

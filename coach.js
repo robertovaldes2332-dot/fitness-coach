@@ -22,26 +22,43 @@ function makeExercise(id,reps){const e=byId(id);return{id:e.id,n:e.n,base:e.sets
 
 // ---------- Generador ----------
 function lastTrained(g){let last=-1;for(const s of state.sessions){const d=dayNumber(s.date);if(d>last&&(s.exercises||[]).some(e=>e.done&&byId(e.id)?.g===g))last=d}return last}
-function groupsFor(focus){return FOCUS[focus][1]||weeklyOrder()}
+function groupsFor(focus){return adaptiveOrder(FOCUS[focus][1]||ROTATION,signalsToday())}
 function exerciseMinutes(e){return(e.sets*(45+restSeconds())+45)/60}
 function planMinutes(ids){return Math.round(ids.reduce((n,id)=>{const e=byId(id);return n+(e.g==='cardio'?(repRange(e.reps)[0]||10):exerciseMinutes(e))},0)+(warmupFor(ids)?WARMUP_MIN:0))}
 function warmupFor(ids){if(state.warmup===''||ids.some(id=>byId(id).g==='cardio'))return null;const w=byId(state.warmup||'bike');if(w&&isFree(w)&&!state.avoid.includes(w.n))return w;return CAT.find(e=>e.g==='cardio'&&isFree(e)&&!state.avoid.includes(e.n))||null}
 function generateIds(minutes,focus,excluded=[]){
-  const groups=groupsFor(focus).filter(g=>!excluded.includes(g)),recent=new Set(state.sessions.slice(-2).flatMap(s=>(s.exercises||[]).filter(e=>e.done).map(e=>e.id))),avoid=new Set(state.avoid||[]),fav=new Set(state.favorites||[]);
-  const picked=[],used={};let budget=minutes-(warmupFor([])?WARMUP_MIN:0),misses=0;
-  const score=e=>(COMPOUND.has(e.id)&&!used[e.g]?3:0)+(fav.has(e.n)?2:0)-(recent.has(e.id)?2:0)+Math.random();
-  for(let i=0;misses<groups.length;i++){
-    const g=groups[i%groups.length];
-    const options=CAT.filter(e=>e.g===g&&e.id!=='arm-circles'&&isFree(e)&&!picked.includes(e.id)&&!avoid.has(e.n)&&exerciseMinutes(e)<=budget);
-    if(!options.length){misses++;continue}
-    misses=0;const best=options.map(e=>[score(e),e]).sort((a,b)=>b[0]-a[0])[0][1];
-    picked.push(best.id);used[g]=1;budget-=exerciseMinutes(best);
+  const groups=groupsFor(focus).filter(g=>!excluded.includes(g));
+  const today=dayNumber(localDate()),signals=signalsToday();
+  const history=state.sessions.filter(s=>{
+    const d=dayNumber(s.date);
+    return d!==null&&d<=today&&today-d<7;
+  });
+  const recent=new Set(history.slice(-2).flatMap(s=>(s.exercises||[]).filter(e=>e.sets?.some(set=>set.done)).map(e=>e.id)));
+  const difficult=new Set(history.flatMap(s=>(s.exercises||[]).filter(e=>e.sets?.some(set=>set.done&&
+    ((set.effort>=9&&set.effort<=10)||(set.r>0&&set.r<repRange(e.r)[0])))).map(e=>e.id)));
+  const avoid=new Set(state.avoid||[]),fav=new Set(state.favorites||[]);
+  const picked=[],used={};
+  let budget=minutes-(warmupFor([])?WARMUP_MIN:0);
+  const candidates=CAT.filter(e=>groups.includes(e.g)&&autoEligible(e)&&isFree(e)&&!avoid.has(e.n));
+  const score=e=>(difficult.has(e.id)?-6:0)+(COMPOUND.has(e.id)&&!used[e.g]?3:0)+(fav.has(e.n)?2:0)-(recent.has(e.id)?2:0)+Math.random();
+  // Primero se reparte el trabajo entre grupos menos recientes. Limitar las repeticiones
+  // del mismo grupo evita que un filtro deje toda la sesión en un único músculo.
+  for(const light of [false,true]){
+    for(let round=0;round<(light?1:3);round++){
+      for(const g of groups){
+        if(recentGroup(signals[g])!==light)continue;
+        const options=candidates.filter(e=>e.g===g&&!picked.includes(e.id)&&exerciseMinutes(e)<=budget);
+        if(!options.length)continue;
+        const best=options.map(e=>[score(e),e]).sort((a,b)=>b[0]-a[0])[0][1];
+        picked.push(best.id);used[g]=1;budget-=exerciseMinutes(best);
+      }
+    }
   }
   return picked;
 }
 function openGenerator(){
   const chips=(list,current,fn)=>`<div class="chips">${list.map(([v,label])=>`<button class="chip ${v===current?'on':''}" aria-pressed="${v===current}" onclick="${fn}">${label}</button>`.replace('$V',v)).join('')}</div>`;
-  const next=groupsFor(genFocus).filter(g=>!draftPrefs.excluded.includes(g)&&CAT.some(e=>e.g===g&&isFree(e)&&!state.avoid.includes(e.n)&&e.id!=='arm-circles')).slice(0,3).map(g=>GROUPS[g][0]).join(', ');
+  const next=groupsFor(genFocus).filter(g=>!draftPrefs.excluded.includes(g)&&CAT.some(e=>e.g===g&&isFree(e)&&!state.avoid.includes(e.n)&&autoEligible(e))).slice(0,3).map(g=>GROUPS[g][0]).join(', ');
   const top=detail.open?detail.scrollTop:0;
   const expanded=document.getElementById('omitGroups')?.open;
   openSheet('Crear mi entreno',`<div class="detail-body"><h2>¿Cuánto tiempo tienes?</h2>${chips([20,30,45,60].map(m=>[m,m+' min']),genMinutes,"genMinutes=$V;openGenerator()")}<h3>Enfoque</h3>${chips(Object.entries(FOCUS).map(([k,v])=>[k,v[0]]),genFocus,"genFocus='$V';openGenerator()")}${formatPicker()}${preferenceFields()}<p class="notice" role="status">${next?'Prioridad según tu selección · '+next:'No hay grupos disponibles. Cambia el enfoque o los filtros.'}</p><button class="btn accent wide" ${next?'':'disabled'} onclick="createPlan()">Crear entreno</button></div>`);
@@ -77,7 +94,7 @@ function discardSession(){if(!confirm('Se borrará el avance de esta sesión. ¿
 function openSwap(where,i){
   const list=where==='plan'?selected:active.exercises.map(e=>e.id),current=byId(list[i]);swapTarget={where,i};
   const excluded=(where==='plan'?state.planExcluded:active.excluded)||[];
-  const options=substitutions(current,list).filter(e=>!excluded.includes(e.g));
+  const options=substitutions(current,list).filter(e=>!excluded.includes(e.g)&&!restingGroups().includes(e.g));
   openSheet('Cambiar ejercicio',`<div class="detail-body"><h2>En lugar de ${current.n}</h2><p>Primero movimientos similares, después otras opciones del grupo.</p><div class="plan">${options.map(e=>planRow(e,(sameMovement(current,e)?'Movimiento similar · ':'Otra opción · ')+e.eq.map(k=>EQUIPMENT[k][0]).join(' · '),`<button class="btn small" onclick="applySwap('${e.id}')">Elegir</button>`)).join('')||'<div class="empty">No hay otra opción con el equipo libre ahora.</div>'}</div></div>`);
 }
 function applySwap(id){const{where,i}=swapTarget;if(where==='plan'){selected[i]=id;save();refreshPage();openPlan();return}const old=active.exercises[i];active.exercises[i]=makeExercise(id,old.r===WARMUP_REPS?WARMUP_REPS:null);save();detail.close();renderWorkout();toast('Ejercicio cambiado')}

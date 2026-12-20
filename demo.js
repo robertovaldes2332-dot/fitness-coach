@@ -1,6 +1,13 @@
 // Demostración animada (dos fotos: posición inicial y movimiento), pasos y consejos de cada ejercicio.
 // TIPS: id -> [consejo, error común]. Todo ejercicio nuevo de CAT necesita su entrada aquí.
 const TIPS={
+'trx-ham':['Mantén la pelvis estable.','Dejar caer la cadera.'],
+'lateral-lunge':['Mantén ambos pies apoyados al bajar.','Perder el apoyo del talón.'],
+'db-lateral':['Controla el descenso.','Balancear las pesas.'],
+'trx-side':['Elige la versión en suelo si necesitas más estabilidad.','Rotar el torso hacia el suelo.'],
+'kb-rdl':['Mantén la pesa cerca de las piernas.','Usar impulso para subir.'],
+'db-single':['Prioriza el equilibrio.','Girar la pelvis al inclinarte.'],
+'trx-burpee':['Practica primero sin suspensión.','Perder el control del tronco.'],
 'cable-front':['Usa un recorrido cómodo.','Tomar impulso con la cadera.'],
 'shrug':['Mira al frente.','Girar los hombros en círculos.'],
 'triceps-cable-back':['Mantén quieto el brazo superior.','Girar el tronco para tirar del cable.'],
