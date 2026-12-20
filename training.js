@@ -122,3 +122,49 @@ function moveExercise(i,delta) {
   save();
   openPlan();
 }
+
+function totals(sessions) {
+  const stats={minutes:0,sets:0,reps:0,cardio:0,volume:0,groups:{}};
+  for (const s of sessions) {
+    stats.minutes+=Number(s.minutes)||0;
+    for(const e of s.exercises||[]) {
+      const def=byId(e.id);
+      for(const set of e.sets||[]) {
+        if(!set.done) continue;
+        const count=Number(set.r)||0;
+        if(e.cat==='cardio'||def?.g==='cardio'){stats.cardio+=count;continue}
+        stats.sets++;
+        if(def)stats.groups[def.g]=(stats.groups[def.g]||0)+1;
+        if(amountLabel(e.r||def?.reps||'')==='Reps'){
+          stats.reps+=count;
+          stats.volume+=count*(Number(set.w)||0);
+        }
+      }
+    }
+  }
+  return stats;
+}
+function summaryStats(list) {
+  const t=totals(list);
+  const numbers=[
+    [list.length,'Sesiones'],[t.minutes,'Minutos'],[t.cardio,'Min de cardio'],
+    [t.sets,'Series de fuerza'],[t.reps,'Repeticiones'],[displayWeight(t.volume).toLocaleString('es')+' '+state.unit,'Carga × reps']
+  ];
+  const groups=Object.entries(t.groups).sort((a,b)=>b[1]-a[1]);
+  return `<div class="metrics">${numbers.map(([v,k])=>`<div><strong>${v}</strong><small>${k}</small></div>`).join('')}</div>
+    ${groups.length?'<h3>Series por grupo principal</h3>':''}
+    ${groups.map(([g,n])=>`<div class="group-stat"><span>${GROUPS[g][0]}</span><meter min="0" max="${groups[0][1]}" value="${n}"></meter><b>${n}</b></div>`).join('')}
+    <small>Solo sesiones con detalle. La carga usa los pesos y repeticiones anotados, sin duplicar por lado o mancuerna.</small>`;
+}
+function rangeSummary(days) {
+  const today=dayNumber(localDate());
+  return summaryStats(state.sessions.filter(s=>{
+    const d=dayNumber(s.date);
+    return d!==null && today-d>=0 && today-d<days;
+  }));
+}
+function progressOverview() {
+  return `<section class="panel"><label>Últimos <select aria-label="Período de progreso" onchange="document.getElementById('rangeStats').innerHTML=rangeSummary(Number(this.value))">
+  ${[7,30,90,365].map(d=>`<option value="${d}" ${d===30?'selected':''}>${d} días</option>`).join('')}</select></label>
+  <div id="rangeStats">${rangeSummary(30)}</div></section>`;
+}

@@ -111,5 +111,5 @@ function finishSession() {
   }
   document.getElementById('workout').classList.add('hidden');
   go('history');
-  toast('Sesión guardada');
+  showSession(id,true);
 }
