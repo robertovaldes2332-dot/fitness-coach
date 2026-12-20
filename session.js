@@ -52,14 +52,10 @@ function advanceWorkout() {
     syncExercise(e);
   }
   save();
-  if (workoutIndex < active.exercises.length - 1) {
-    workoutIndex++;
-    renderWorkout();
-    document.getElementById('workout').scrollTop = 0;
-  } else finishSession();
+  followStep();
 }
 function advanceText(e) {
-  if (!pendingExercise(e)) return workoutIndex === active.exercises.length-1 ? 'Terminar' : 'Siguiente';
+  if (!pendingExercise(e)) return nextStep(active,workoutIndex) ? 'Siguiente' : 'Terminar';
   if (e.cat === 'cardio') return Number(e.sets[0].r) > 0 ? 'Guardar minutos' : 'Omitir cardio';
   return statusOf(e) === 'en curso' ? 'Cerrar parcial' : 'Omitir';
 }
@@ -79,6 +75,7 @@ function finishSession() {
     renderWorkout();
     return;
   }
+  hush();
   stopRest();
   letSleep();
   const finished = structuredClone(active);

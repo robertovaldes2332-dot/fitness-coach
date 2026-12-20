@@ -42,3 +42,12 @@ dialog{color:var(--ink)}
 .body-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
 .body-grid button{background:var(--paper);border-radius:16px;padding:10px 0;border:1px solid var(--line)}
 .body-grid .muscle-art{width:88px;height:88px;margin:0 auto 8px}
+.guide-tools{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--accent)}
+.guide-tools button{color:var(--ink);background:var(--surface);padding:8px 14px;border:1px solid var(--line);border-radius:20px;font-weight:650;min-height:40px}
+.guide-tools [aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.rest{display:grid;grid-template-columns:1fr auto auto auto;gap:6px 8px}
+.rest-next{grid-column:1/-1;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resting .workout-main{padding-bottom:calc(165px + env(safe-area-inset-bottom))}
+.series .switch-step{margin-top:12px;background:var(--accent);color:white}
+.today-card .mode-line{font-size:14px;margin-top:10px}
+@media(max-width:360px){.rest button{padding-inline:9px}.rest{padding-inline:9px}}

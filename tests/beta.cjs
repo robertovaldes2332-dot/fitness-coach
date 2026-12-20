@@ -1,0 +1,53 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const url=process.argv[2]||'http://127.0.0.1:47863/fitness-coach-beta/';
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+ const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,colorScheme:'dark'});
+ p.setDefaultTimeout(8000);
+ const errors=[];
+ p.on('pageerror',e=>{console.error(e);errors.push(e.message)});
+ const click=name=>p.getByRole('button',{name,exact:true}).click();
+ const shot=async name=>{if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+name+'.png'})};
+ await p.goto(new URL('../',url).href,{waitUntil:'domcontentloaded'});
+ await p.evaluate(async()=>{
+   localStorage.setItem('fitcoach','original');
+   localStorage.setItem('fitcoach-v3-active','original');
+   localStorage.setItem('fitcoach-theme','light');
+   await caches.open('mi-coach-v7-2');
+ });
+ await p.goto(url,{waitUntil:'domcontentloaded'});
+ await p.getByText('Beta 8.3').waitFor();
+ assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url);
+ assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
+ await click('Personalizar');
+ await click('Superseries');
+ await shot('beta-plan');
+ await click('Crear entreno');
+ await click('Empezar');
+ await click('Omitir cardio');
+ await p.evaluate(()=>{window.cues=[];speechSynthesis.speak=u=>cues.push(u.text)});
+ await click('Voz · No');
+ await click('Completar serie');
+ assert.equal(await p.locator('#rest').isVisible(),false);
+ await p.getByRole('button',{name:/^Pasar a /}).click();
+ await click('Completar serie');
+ await p.locator('#restNext').waitFor();
+ assert.ok(await p.evaluate(()=>cues.some(x=>x.startsWith('Descansa'))));
+ await p.locator('#workout').evaluate(el=>el.scrollTop=el.querySelector('.series').offsetTop-110);
+ await shot('beta-descanso');
+ await click('Saltar');
+ await p.getByRole('button',{name:/^Pasar a /}).click();
+ await p.getByText(/^Serie 2 de /).waitFor();
+ await click('Pausar entrenamiento');
+ await p.context().setOffline(true);
+ await p.reload({waitUntil:'domcontentloaded'});
+ await click('Continuar sesión');
+ await p.getByText(/^Serie 2 de /).waitFor();
+ const data=await p.evaluate(async()=>[localStorage.fitcoach,localStorage['fitcoach-v3-active'],localStorage['fitcoach-theme'],await caches.has('mi-coach-v7-2'),await caches.has('coachbeta83-v8-3')]);
+ assert.deepEqual(data,['original','original','light',true,true]);
+ assert.deepEqual(errors,[]);
+ console.log('OK',url,'aislamiento, voz simulada, superserie, descanso, recarga sin conexión');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

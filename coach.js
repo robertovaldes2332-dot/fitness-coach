@@ -44,7 +44,7 @@ function openGenerator(){
   const next=groupsFor(genFocus).filter(g=>!draftPrefs.excluded.includes(g)&&CAT.some(e=>e.g===g&&isFree(e)&&!state.avoid.includes(e.n)&&e.id!=='arm-circles')).slice(0,3).map(g=>GROUPS[g][0]).join(', ');
   const top=detail.open?detail.scrollTop:0;
   const expanded=document.getElementById('omitGroups')?.open;
-  openSheet('Crear mi entreno',`<div class="detail-body"><h2>¿Cuánto tiempo tienes?</h2>${chips([20,30,45,60].map(m=>[m,m+' min']),genMinutes,"genMinutes=$V;openGenerator()")}<h3>Enfoque</h3>${chips(Object.entries(FOCUS).map(([k,v])=>[k,v[0]]),genFocus,"genFocus='$V';openGenerator()")}${preferenceFields()}<p class="notice" role="status">${next?'Prioridad según tu selección · '+next:'No hay grupos disponibles. Cambia el enfoque o los filtros.'}</p><button class="btn accent wide" ${next?'':'disabled'} onclick="createPlan()">Crear entreno</button></div>`);
+  openSheet('Crear mi entreno',`<div class="detail-body"><h2>¿Cuánto tiempo tienes?</h2>${chips([20,30,45,60].map(m=>[m,m+' min']),genMinutes,"genMinutes=$V;openGenerator()")}<h3>Enfoque</h3>${chips(Object.entries(FOCUS).map(([k,v])=>[k,v[0]]),genFocus,"genFocus='$V';openGenerator()")}${formatPicker()}${preferenceFields()}<p class="notice" role="status">${next?'Prioridad según tu selección · '+next:'No hay grupos disponibles. Cambia el enfoque o los filtros.'}</p><button class="btn accent wide" ${next?'':'disabled'} onclick="createPlan()">Crear entreno</button></div>`);
   if(expanded)document.getElementById('omitGroups').open=true;
   detail.scrollTop=top;
 }
@@ -57,7 +57,7 @@ function openPlan(generated=false){
   if(!selected.length){detail.close();return}
   const w=warmupFor(selected),hasCardio=selected.some(id=>byId(id).g==='cardio');
   const options=CAT.filter(e=>e.g==='cardio'&&isFree(e));
-  openSheet('Tu entreno',`<div class="detail-body"><h2>${selected.length} ejercicio${selected.length===1?'':'s'} · unos ${planMinutes(selected)} min</h2>${hasCardio?'':`<label class="field">Cardio para empezar<select onchange="state.warmup=this.value;save();openPlan(${generated})">${options.map(e=>`<option value="${e.id}" ${w?.id===e.id?'selected':''}>${e.n}</option>`).join('')}<option value="" ${w?'':'selected'}>Sin cardio inicial</option></select></label>`}<div class="plan">${selected.map((id,i)=>{const e=byId(id);return planRow(e,`${GROUPS[e.g][0]} · ${e.sets} × ${e.reps}${isFree(e)?'':' · equipo ocupado'}`,`<button class="close" aria-label="Subir ${e.n}" ${i?'':'disabled'} onclick="moveExercise(${i},-1)">↑</button><button class="btn secondary small" onclick="openSwap('plan',${i})">Cambiar</button><button class="close" aria-label="Quitar ${e.n}" onclick="removeFromPlan(${i},${generated})">×</button>`)}).join('')}</div><div class="hero-actions">${generated?'<button class="btn secondary" onclick="regenerate()">Otra opción</button>':''}<button class="btn accent" onclick="startDraft()">Empezar</button></div></div>`);
+  openSheet('Tu entreno',`<div class="detail-body"><h2>${selected.length} ejercicio${selected.length===1?'':'s'} · unos ${planMinutes(selected)} min</h2>${hasCardio?'':`<label class="field">Cardio para empezar<select onchange="state.warmup=this.value;save();openPlan(${generated})">${options.map(e=>`<option value="${e.id}" ${w?.id===e.id?'selected':''}>${e.n}</option>`).join('')}<option value="" ${w?'':'selected'}>Sin cardio inicial</option></select></label>`}<p class="notice">Formato · ${formats[state.strengthMode]||formats.classic}</p><div class="plan">${selected.map((id,i)=>{const e=byId(id);return planRow(e,`${GROUPS[e.g][0]} · ${e.sets} × ${e.reps}${isFree(e)?'':' · equipo ocupado'}`,`<button class="close" aria-label="Subir ${e.n}" ${i?'':'disabled'} onclick="moveExercise(${i},-1)">↑</button><button class="btn secondary small" onclick="openSwap('plan',${i})">Cambiar</button><button class="close" aria-label="Quitar ${e.n}" onclick="removeFromPlan(${i},${generated})">×</button>`)}).join('')}</div><div class="hero-actions">${generated?'<button class="btn secondary" onclick="regenerate()">Otra opción</button>':''}<button class="btn accent" onclick="startDraft()">Empezar</button></div></div>`);
 }
 function regenerate(){const ids=draftIds();if(!ids.length)return;selected=ids;save();refreshPage();openPlan(true)}
 function removeFromPlan(i,generated){selected.splice(i,1);save();refreshPage();openPlan(generated)}
@@ -67,7 +67,7 @@ function startDraft(){
   if(!selected.length)return;
   if(selected.some(id=>!isFree(byId(id)))&&!confirm('Hay equipo marcado como ocupado. ¿Empezar de todos modos?'))return;
   const w=warmupFor(selected),exercises=selected.map(id=>makeExercise(id));if(w)exercises.unshift(makeExercise(w.id,WARMUP_REPS));
-  active={id:crypto.randomUUID(),date:localDate(),excluded:state.planExcluded||[],routine:'Sesión libre',startedAt:Date.now(),finished:false,exercises};
+  active={id:crypto.randomUUID(),date:localDate(),excluded:state.planExcluded||[],mode:state.strengthMode||'classic',routine:formats[state.strengthMode]||'Sesión libre',startedAt:Date.now(),finished:false,exercises};
   selected=[];workoutIndex=0;save();if(detail.open)detail.close();refreshPage();renderWorkout();
 }
 function discardSession(){if(!confirm('Se borrará el avance de esta sesión. ¿Descartarla?'))return;active=null;save();toast('Sesión descartada');go('explore')}
@@ -107,16 +107,16 @@ function markSet(i,checked){
   if(checked&&e.cat==='cardio'&&!(Number(s.r)>0)){toast('Indica los minutos realizados');renderWorkout();return}
   e.closed=false;s.done=checked;if(checked){if(s.w==='')s.w=hint.w;if(s.r===''&&e.cat!=='cardio')s.r=hint.r}
   syncExercise(e);save();renderWorkout();
-  if(checked&&e.cat!=='cardio'&&active.exercises.some(x=>x.sets.some(y=>!y.done)))startRest();else stopRest();
+  if(checked&&e.cat!=='cardio')afterStrengthSet();else stopRest();
 }
 
 // ---------- Descanso ----------
 function startRest(){
   try{audioCtx||=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=='running')audioCtx.resume()}catch(e){}
   restEnd=Date.now()+restSeconds()*1000;clearInterval(restTick);restTick=setInterval(drawRest,250);
-  const el=document.getElementById('rest');el.innerHTML=`<div><small>Descanso</small><strong id="restTime"></strong></div><button onclick="changeRest(-15)" aria-label="15 segundos menos">−15</button><button onclick="changeRest(15)" aria-label="15 segundos más">+15</button><button class="skip" onclick="stopRest()">Saltar</button>`;el.classList.remove('hidden');document.body.classList.add('resting');drawRest();
+  const el=document.getElementById('rest');el.innerHTML=`<span class="rest-next" id="restNext">${escapeHtml(nextLabel())}</span><div><small>Descanso</small><strong id="restTime"></strong></div><button onclick="changeRest(-15)" aria-label="15 segundos menos">−15</button><button onclick="changeRest(15)" aria-label="15 segundos más">+15</button><button class="skip" onclick="stopRest()">Saltar</button>`;el.classList.remove('hidden');document.body.classList.add('resting');drawRest();
 }
-function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){stopRest();beep();toast('Descanso terminado. ¡Siguiente serie!');return}document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){stopRest();beep();toast('Descanso terminado');if(active)strengthCue('Descanso terminado. '+nextLabel());return}document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
 function changeRest(d){restEnd=Math.min(Date.now()+300000,restEnd+d*1000);drawRest()}
 function stopRest(){clearInterval(restTick);restTick=null;document.getElementById('rest').classList.add('hidden');document.body.classList.remove('resting')}
 function beep(){if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!audioCtx)return;[0,.25].forEach(t=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),at=audioCtx.currentTime+t;o.frequency.value=880;g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+.2);o.connect(g).connect(audioCtx.destination);o.start(at);o.stop(at+.2)})}
