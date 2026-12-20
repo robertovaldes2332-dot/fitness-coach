@@ -62,7 +62,15 @@ function foldRest(){
   restFolded=!restFolded;
   showRestPreview();
 }
+let resumeAfterRest=false;
+function finishRest(){
+  stopRest();
+  if(resumeAfterRest)playGymFilm();
+  resumeAfterRest=false;
+}
 function renderRest(){
+  const current=document.querySelector('#workout.gym video');
+  resumeAfterRest=!!current&&!current.paused;
   const el=document.getElementById('rest');
   pausePreview();
   restFolded=false;
@@ -72,7 +80,7 @@ function renderRest(){
     <div><small>Descanso</small><strong id="restTime"></strong></div>
     <button onclick="changeRest(-15)" aria-label="15 segundos menos">−15</button>
     <button onclick="changeRest(15)" aria-label="15 segundos más">+15</button>
-    <button class="skip" onclick="stopRest()">Saltar</button>`;
+    <button class="skip" onclick="finishRest()">Saltar</button>`;
   el.classList.remove('hidden');
   document.body.classList.add('resting');
   showRestPreview();

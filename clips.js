@@ -7,11 +7,14 @@ const clips = {
   227
  ],
  "cable-curl": [
-  133
+  133,
+  226
  ],
  "bench-press": [
   195,
-  194
+  194,
+  196,
+  197
  ],
  "incline-press": [
   200,
@@ -32,11 +35,13 @@ const clips = {
  ],
  "cable-row": [
   105,
-  106
+  106,
+  179
  ],
  "straight-pulldown": [
   107,
-  108
+  108,
+  109
  ],
  "pullup": [
   244
@@ -45,10 +50,12 @@ const clips = {
   136
  ],
  "one-cable-triceps": [
-  138
+  138,
+  235
  ],
  "db-overhead-triceps": [
-  140
+  140,
+  233
  ],
  "lying-triceps": [
   141,
@@ -142,6 +149,28 @@ const clips = {
  ],
  "arm-circles": [
   5513560
+ ],
+ "cable-front": [
+  122
+ ],
+ "shrug": [
+  129
+ ],
+ "triceps-cable-back": [
+  143,
+  144
+ ],
+ "low-fly": [
+  90
+ ],
+ "pullover": [
+  99
+ ],
+ "overhead-single": [
+  234
+ ],
+ "body-reverse": [
+  6928570
  ]
 };
 const publicFilms = {
@@ -231,6 +260,10 @@ const publicFilms = {
  ],
  "6369271": [
   "https://www.dvidshub.net/video/636927/dumbbell-incline-bench-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6928570": [
+  "https://www.dvidshub.net/video/692857/reverse-lunge",
   "CPT Matthew Holfinger"
  ]
 };

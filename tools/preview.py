@@ -21,7 +21,7 @@ html = html.replace('Mi Coach <span>Fitness</span>', 'Mi Coach <span>V8 · Prueb
 def script(match):
     js = (root / match[1]).read_text()
     js = js.replace("'assets/video/'+n+'.'+ext", "previewMedia[n+'.'+ext]")
-    js = js.replace('href="assets/video/CREDITS.md"', 'href="https://github.com/robertovaldes2332-dot/fitness-coach-beta/blob/main/assets/video/CREDITS.md"')
+    js = js.replace('assets/video/CREDITS.md', 'https://github.com/robertovaldes2332-dot/fitness-coach-beta/blob/main/assets/video/CREDITS.md')
     js = js.replace('assets/muscles/${g}.webp', '${previewImages[g]}')
     js = js.replace("if('serviceWorker'in navigator)", "if(false)")
     js = re.sub(r"""(['"])fitcoach(?=['"-])""", r'\1preview-v82-fitcoach', js)

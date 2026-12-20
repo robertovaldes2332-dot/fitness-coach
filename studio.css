@@ -100,3 +100,37 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
 .media-box progress{width:100%;accent-color:var(--accent)}
 .media-box .remove-media{background:none;padding:9px;border:0;text-decoration:underline}
 .media-box summary{cursor:pointer;padding:4px 0}
+
+.gym-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:22px;min-height:44px;padding:0 12px;font-weight:750;font-size:13px;white-space:nowrap}
+.gym-toggle[aria-pressed=true]{color:#151211;background:var(--flame);border-color:transparent}
+.workout-bar:has(.gym-toggle){gap:8px;padding-inline:12px}
+.coach-card{background:var(--accent-soft);border-radius:14px;padding:0 13px;margin:10px 0;font-size:14px;line-height:1.4}
+.coach-card summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;font-weight:650}
+.coach-card summary::-webkit-details-marker{display:none}
+.coach-card summary b{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.coach-card summary:after{content:'+';margin-left:auto;font-size:21px}
+.coach-card[open] summary:after{content:'−'}
+.coach-card[open]{padding-bottom:12px}
+.coach-card p{margin:0 0 10px}
+.coach-row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:8px 0;font-variant-numeric:tabular-nums;text-align:right}
+.gym .workout-bar{height:calc(56px + var(--top))}
+.gym .workout-main{padding:10px 12px calc(35px + env(safe-area-inset-bottom));max-width:580px}
+.gym .workout-main>.meta,.gym .goal{display:none}
+.gym .workout-main h1{font-size:clamp(22px,6vw,30px);margin:3px 0}
+.gym .guide-tools{margin:0;min-height:32px;font-size:13px}
+.gym .film{margin:3px -12px 0}
+.gym .film video{width:100%;max-height:36dvh;border-radius:0;object-fit:contain}
+.gym .film-tools,.gym .film p{padding-inline:12px}
+.gym .coach-card{margin:4px 0 8px}
+.gym .series{padding:12px}
+.gym .series>strong{font-size:15px}
+.set-track{display:flex;gap:5px;margin-bottom:10px}
+.set-track i{flex:1;height:5px;background:var(--line);border-radius:4px}
+.set-track .filled{background:var(--flame)}
+.gym .series-fields{margin:8px 0;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.gym .stepper button{flex:0 0 44px;min-height:54px;font-size:26px}
+.gym .stepper input{font-size:23px}
+.gym .series .btn.wide{font-size:18px;min-height:56px}
+.gym .intensity input{height:32px}
+.gym .quick-links button{min-height:44px}
+@media(max-width:360px){.workout-bar:has(.gym-toggle) .progress{display:none}.gym-toggle{margin:auto}.gym .film-tools{gap:2px}}

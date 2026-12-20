@@ -82,24 +82,73 @@ function openSwap(where,i){
 }
 function applySwap(id){const{where,i}=swapTarget;if(where==='plan'){selected[i]=id;save();refreshPage();openPlan();return}const old=active.exercises[i];active.exercises[i]=makeExercise(id,old.r===WARMUP_REPS?WARMUP_REPS:null);save();detail.close();renderWorkout();toast('Ejercicio cambiado')}
 
-// ---------- Sugerencia de carga ----------
-function suggestion(e,prior){
-  const def=byId(e.id);if(!def||!usesWeight(def)||!prior)return null;
-  const sets=prior.sets.filter(s=>s.done),weights=sets.map(s=>Number(s.w)).filter(n=>n>0);if(!weights.length)return null;
-  const top=repRange(e.r).pop();
-  const uniform=weights.length===sets.length && weights.every(w=>w===weights[0]);
-  if(!uniform) return {w:'',text:'Cargas variables o incompletas. Revisa cada serie antes de elegir el peso.'};
-  const w=weights[0];
-  if(sets.length<def.sets || prior.status==='parcial' || sets.some(s=>!(s.effort>=1&&s.effort<=10))) {
-    return {w,text:'Última carga registrada. Faltan series o datos de esfuerzo para valorar una subida.'};
+// Una observación por sesión. Varias apariciones del mismo ejercicio se evalúan juntas.
+function coachHistory(id){
+  const rows=[];
+  for(let i=state.sessions.length-1;i>=0&&rows.length<2;i--){
+    const session=state.sessions[i];
+    if(session.id&&rows.some(row=>row.id===session.id))continue;
+    const matches=(session.exercises||[]).filter(e=>e.id===id&&e.sets?.some(s=>s.done));
+    if(!matches.length)continue;
+    rows.push({id:session.id,date:session.date,sets:matches.flatMap(e=>e.sets),
+      partial:matches.some(e=>e.status==='parcial'||e.sets.some(s=>!s.done)||e.base>e.sets.length)});
   }
-  const reached=top && sets.every(s=>Number(s.r)>=top&&Number(s.effort)<9);
-  const older=state.sessions.slice().reverse().flatMap(x=>x.exercises||[])
-    .filter(x=>x.id===e.id && x.sets?.some(s=>s.done))[1];
-  const previous=older?.sets.filter(s=>s.done)||[];
-  const repeated=previous.length>=def.sets && older?.status!=='parcial' &&
-    previous.every(s=>Number(s.w)===w&&s.r>=top&&s.effort>=1&&s.effort<9);
-  return {w,text:reached&&repeated?'Objetivo alcanzado dos veces. Puedes revisar el siguiente peso disponible.':'Referencia de la sesión anterior. Ajusta el peso de cada serie.'};
+  return rows;
+}
+function suggestion(e,prior){
+  const def=byId(e.id);
+  if(!def||def.g==='cardio'||amountLabel(e.r)!=='Reps')return null;
+  const rows=coachHistory(e.id);
+  if(!rows.length&&prior&&(!prior.id||prior.id===e.id))rows.push({...prior,partial:prior.status==='parcial'});
+  const weighted=usesWeight(def), range=repRange(e.r), top=range.at(-1), low=range[0];
+  const done=row=>row?.sets.filter(s=>s.done)||[];
+  const sets=done(rows[0]),older=done(rows[1]);
+  const weight=Number(sets[0]?.w);
+  const same=s=>!weighted||(weight>0&&Number(s.w)===weight);
+  const tip=(title,text,w='',r=null)=>({title,text,w,r,rows});
+  if(!sets.length)return tip('Establece tu referencia','Anota las repeticiones y el esfuerzo de cada serie para comparar la próxima sesión.');
+  if(!sets.every(same))return tip('Revisa la carga por serie','Hay pesos distintos o sin registrar. Elige la carga de cada serie.');
+  const w=weighted?weight:'';
+  const complete=(row,list)=>!row.partial&&list.length>=Math.max(def.sets,e.sets?.length||0)
+    &&list.every(s=>s.r>0&&s.r<=200&&s.effort>=1&&s.effort<=10&&same(s));
+  const recent=row=>{
+    const day=dayNumber(row.date);
+    if(day===null)return false;
+    const age=dayNumber(localDate())-day;
+    return age>=0&&age<=28;
+  };
+  if(rows[0].date&&!recent(rows[0]))return tip('Renueva tu referencia','La última sesión queda fuera de los 28 días recientes. Registra una nueva referencia.');
+  if(!complete(rows[0],sets)||!top)return tip('Faltan datos','Registra todas las series y el esfuerzo para comparar resultados.',w);
+  if(sets.some(s=>s.effort>=9||s.r<low))return tip('Revisa el objetivo','Hubo esfuerzo de 9–10 o series por debajo del rango. No se propone un aumento.',w);
+  if(!recent(rows[0]))return tip('Renueva tu referencia','No hay una fecha reciente válida en los últimos 28 días. Vuelve a registrar tus series.');
+  const floor=Math.min(...sets.map(s=>Number(s.r)));
+  if(floor<top)return tip('Propuesta · '+floor+' reps','Es el mínimo que completaste en todas las series de la última sesión.',w,floor);
+  const repeated=rows[1]&&recent(rows[1])&&dayNumber(rows[1].date)<dayNumber(rows[0].date)&&complete(rows[1],older)
+    &&older.every(s=>s.r>=top&&s.effort<9);
+  if(repeated&&weighted)return tip('Revisa el siguiente peso','Dos días con todas las series en el máximo del rango o por encima, a igual carga y esfuerzo inferior a 9. Tú decides si cambias el peso.',w);
+  return tip('Repite '+top+' reps',repeated?'Alcanzaste el objetivo en dos sesiones.':'Alcanzaste el objetivo. Busca repetirlo en otra sesión con buena técnica.',w,top);
+}
+function coachCard(e,tip){
+  if(!tip||!e.sets.some(s=>!s.done))return '';
+  const last=e.sets.findLast(s=>s.done);
+  const review=last?.effort>=9;
+  const index=e.sets.findIndex(s=>!s.done),s=e.sets[index];
+  const canApply=!review&&tip.r&&s.r===''&&(tip.w===''||s.w===''||Number(s.w)===tip.w)
+    &&(!last||tip.w===''||last.w===tip.w);
+  return `<details class="coach-card"><summary><b>Coach</b><span>${review?'Esfuerzo alto · revisa la serie':tip.title}</span></summary>
+    <p>${review?'Última serie de hoy con esfuerzo '+Number(last.effort)+'/10. Revisa la carga y las repeticiones antes de seguir.':tip.text}</p>
+    ${tip.rows.map(row=>`<div class="coach-row"><b>${shortDate(row.date)||'Anterior'}</b><span>${row.sets.filter(s=>s.done).map(s=>
+      (usesWeight(byId(e.id))&&s.w>0?displayWeight(s.w)+' '+state.unit+' × ':'')+(Number(s.r)||'—')+' · '+(s.effort>0?Number(s.effort)+'/10':'sin esfuerzo anotado')).join('<br>')}</span></div>`).join('')}
+    ${canApply?`<button class="btn secondary small" onclick="applyTarget(${index})">Usar ${tip.w?displayWeight(tip.w)+' '+state.unit+' × ':''}${tip.r} reps en esta serie</button>`:''}
+  </details>`;
+}
+function applyTarget(i){
+  const e=active.exercises[workoutIndex],s=e.sets[i],tip=suggestion(e);
+  if(!tip?.r||!s||s.done||s.r!==''||e.sets.findLast(x=>x.done)?.effort>=9)return;
+  if(tip.w!==''&&s.w!==''&&s.w!==tip.w){toast('Ya cambiaste el peso. Revisa la serie.');return}
+  if(s.w==='')s.w=tip.w;
+  s.r=tip.r;
+  save();renderWorkout();
 }
 // Lo que se registra al marcar una serie vacía: lo mismo que se ve en gris en la casilla.
 function setHint(e,i,tip){const before=e.sets.slice(0,i).reverse().find(s=>s.done);const def=byId(e.id);return{w:!usesWeight(def)?'':before&&before.w!==''?before.w:tip?tip.w:'',r:before&&before.r!==''?before.r:repRange(e.r)[0]??''}}
@@ -117,7 +166,7 @@ function startRest(){
   restEnd=Date.now()+restSeconds()*1000;clearInterval(restTick);restTick=setInterval(drawRest,250);
   renderRest();
 }
-function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){stopRest();beep();toast('Descanso terminado');if(active)strengthCue('Descanso terminado. '+nextLabel());return}document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){finishRest();beep();toast('Descanso terminado');if(active)strengthCue('Descanso terminado. '+nextLabel());return}document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
 function changeRest(d){restEnd=Math.min(Date.now()+300000,restEnd+d*1000);drawRest()}
 function stopRest(){
   pausePreview();

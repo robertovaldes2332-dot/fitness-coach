@@ -48,7 +48,7 @@ function seriesPanel(e,weighted,tip) {
   const last=e.sets.findLastIndex(x=>x.done);
   const switchAction=guidedNext(e);
   return `<div class="series">
-    ${switchAction?`<strong>Serie registrada</strong>${switchAction}`:s?`<strong>Serie ${i+1} de ${e.sets.length}</strong>
+    ${switchAction?`<strong>Serie registrada</strong>${switchAction}`:s?`<strong>Serie ${i+1} de ${e.sets.length}${state.gymMode?` · ${e.r} ${amountLabel(e.r)==='Reps'?'reps':''}`: ''}</strong>
     <div class="series-fields">${weighted?stepField(i,'w','Peso en '+state.unit,displayWeight(s.w),displayWeight(hint.w)||0,state.unit==='kg'?0.5:1):''}
     ${stepField(i,'r',amountLabel(e.r),s.r,hint.r,1)}</div>
     ${effortControl(s,i)}
@@ -71,17 +71,17 @@ const patterns = [
   'one-row cable-row trx-row two-db-row incline-row',
   'pulldown pullup one-pulldown chinup',
   'bench-press incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
-  'db-fly incline-fly cable-cross',
+  'db-fly low-fly incline-fly cable-cross',
   'db-squat goblet body-squat sumo-squat',
-  'lunge reverse-lunge walking-lunge split-squat body-split',
+  'lunge body-reverse reverse-lunge walking-lunge split-squat body-split',
   'rdl single-kb-deadlift pullthrough',
   'floor-bridge single-bridge ball-bridge',
   'shoulder-press arnold',
   'lateral cable-lateral',
   'hammer cross-hammer',
   'db-curl cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
-  'rope-overhead db-overhead-triceps lying-triceps',
-  'kickback one-cable-triceps rope-push',
+  'rope-overhead overhead-single db-overhead-triceps lying-triceps',
+  'kickback triceps-cable-back one-cable-triceps rope-push',
   'med-twist ball-rotation woodchop',
   'ball-crunch cable-crunch',
   'walk run jog'

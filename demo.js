@@ -1,6 +1,13 @@
 // Demostración animada (dos fotos: posición inicial y movimiento), pasos y consejos de cada ejercicio.
 // TIPS: id -> [consejo, error común]. Todo ejercicio nuevo de CAT necesita su entrada aquí.
 const TIPS={
+'cable-front':['Usa un recorrido cómodo.','Tomar impulso con la cadera.'],
+'shrug':['Mira al frente.','Girar los hombros en círculos.'],
+'triceps-cable-back':['Mantén quieto el brazo superior.','Girar el tronco para tirar del cable.'],
+'low-fly':['Conserva la misma flexión de codos.','Elevar los hombros al acercar las manos.'],
+'pullover':['Mantén la cadera estable.','Forzar el recorrido detrás de la cabeza.'],
+'overhead-single':['Mantén estable el tronco.','Abrir el codo hacia fuera.'],
+'body-reverse':['Apoya todo el pie delantero.','Perder el equilibrio al juntar los pies.'],
 'db-curl':['Deja los codos pegados a las costillas toda la serie.','Adelantar los codos para terminar la subida.'],
 'hammer':['Mantén los pulgares hacia arriba de principio a fin.','Girar las muñecas a mitad del recorrido.'],
 'cable-curl':['Da un paso atrás para que el cable siga tenso abajo.','Dejar que las placas golpeen entre repeticiones.'],
@@ -88,7 +95,7 @@ const TIPS={
 };
 const VIDEO_NAMES={'trx-curl':'TRX biceps curl','trx-row':'TRX row','diamond-pushup':'diamond push up'};
 let demoPlaying=null;
-const videoUrl=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent((VIDEO_NAMES[e.id]||String(e.img).replace(/[_-]+/g,' '))+' proper form');
+const videoUrl=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent((VIDEO_NAMES[e.id]||(Array.isArray(e.img)?e.n:String(e.img)).replace(/[_-]+/g,' '))+' proper form');
 
 function photoBlock(e){
   const on=demoPlaying===e.id,[a,b]=imgUrls(e);

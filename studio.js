@@ -8,7 +8,7 @@ function clipCard(e){
 }
 function filmShelf(){
   const list=clipList();
-  const first=['hammer','trx-curl','goblet','med-twist','swing','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
+  const first=['hammer','body-reverse','shrug','low-fly','pullover','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
   return `<section class="studio"><div class="studio-head"><h2>Técnica en video</h2><button onclick="allFilms()">Ver los ${list.length} ›</button></div>
     <div class="reel">${first.map(id=>clipCard(byId(id))).join('')}</div>
     <small class="credit"><a href="assets/video/CREDITS.md" target="_blank" rel="noopener">Fuentes · Goulart / wger y DVIDS</a></small></section>`;
@@ -60,6 +60,7 @@ function otherTake(btn){
   const box=btn.closest('.film');
   const e=byId(box.dataset.id);
   box.outerHTML=filmBlock(e,(Number(box.dataset.take)+1)%clips[e.id].length);
+  if(!detail.open)playGymFilm();
 }
 function showPhotos(btn){
   const box=btn.closest('.film');
@@ -94,4 +95,20 @@ function clipCredit(n){
   const source=publicFilms[n];
   if(!source)return `Goulart · <a href="https://wger.de/api/v2/video/${n}/" target="_blank" rel="noopener">wger #${n}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Fragmento sin audio, comprimido y con fotograma de portada.`;
   return `${source[1]} · <a href="${source[0]}" target="_blank" rel="noopener">DVIDS</a> · Fragmento sin audio. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.`;
+}
+
+function playGymFilm(){
+  if(!state.gymMode||restTick||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const video=document.querySelector('#workout.gym:not(.hidden) video');
+  if(video){
+    video.muted=true;
+    video.play().catch(()=>{}); // El reproductor nativo sigue disponible.
+  }
+}
+function toggleGym(){
+  state.gymMode=!state.gymMode;
+  renderWorkout();
+  document.getElementById('workout').scrollTop=0;
+  if(state.gymMode)playGymFilm();
+  else document.querySelector('#workout video')?.pause();
 }

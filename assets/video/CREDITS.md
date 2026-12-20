@@ -40,6 +40,20 @@ Grabaciones de Goulart vía [wger](https://wger.de/). Originales, clips y fotogr
 - lying-triceps · [Goulart](https://wger.de/media/exercise-video/245/aa9632d2-91b1-4d6a-a07e-926a312a93c6.mp4) · [ficha 236](https://wger.de/api/v2/video/236/)
 - kickback · [Goulart](https://wger.de/media/exercise-video/655/ccc244f4-5963-40f0-9135-b215c3b173cb.mp4) · [ficha 249](https://wger.de/api/v2/video/249/)
 - shoulder-press · [Goulart](https://wger.de/media/exercise-video/567/ef747529-03d3-4cf1-8054-681b6913df44.mp4) · [ficha 189](https://wger.de/api/v2/video/189/)
+- cable-front · [Goulart](https://wger.de/media/exercise-video/1731/9b6c6282-b62a-43aa-98a4-98f236e3a7ee.mp4) · [ficha 122](https://wger.de/api/v2/video/122/)
+- shrug · [Goulart](https://wger.de/media/exercise-video/572/06aa0297-4619-45d5-bc25-90cce4979d1a.mp4) · [ficha 129](https://wger.de/api/v2/video/129/)
+- triceps-cable-back · [Goulart](https://wger.de/media/exercise-video/1509/2a423950-1004-4f5c-a36c-a94d66e40749.MP4) · [ficha 143](https://wger.de/api/v2/video/143/)
+- triceps-cable-back · [Goulart](https://wger.de/media/exercise-video/1509/95db3ece-0c67-401a-b1c2-8cb347912765.MP4) · [ficha 144](https://wger.de/api/v2/video/144/)
+- low-fly · [Goulart](https://wger.de/media/exercise-video/1270/ba908bfe-ce54-4d14-be88-f5f5827761f0.MP4) · [ficha 90](https://wger.de/api/v2/video/90/)
+- pullover · [Goulart](https://wger.de/media/exercise-video/161/3d9b72f6-22da-49f1-93eb-3d09ba7070e4.mp4) · [ficha 99](https://wger.de/api/v2/video/99/)
+- overhead-single · [Goulart](https://wger.de/media/exercise-video/803/1fddad2d-5db2-410c-bab4-e7de13de676b.mp4) · [ficha 234](https://wger.de/api/v2/video/234/)
+- one-cable-triceps · [Goulart](https://wger.de/media/exercise-video/803/73b90025-3e1e-4edf-bc40-95e94a5680c6.mp4) · [ficha 235](https://wger.de/api/v2/video/235/)
+- db-overhead-triceps · [Goulart](https://wger.de/media/exercise-video/211/51160514-031e-45ef-a526-385b7d76dfbd.mp4) · [ficha 233](https://wger.de/api/v2/video/233/)
+- cable-curl · [Goulart](https://wger.de/media/exercise-video/95/0cee0adc-4317-4e86-8c98-260bdcac4a79.mp4) · [ficha 226](https://wger.de/api/v2/video/226/)
+- cable-row · [Goulart](https://wger.de/media/exercise-video/512/ab5212dc-7bd7-499e-9cc1-c6449948fe1b.mp4) · [ficha 179](https://wger.de/api/v2/video/179/)
+- straight-pulldown · [Goulart](https://wger.de/media/exercise-video/1726/ab84fb49-1811-4fb4-a1bb-e13dd25d3d01.mp4) · [ficha 109](https://wger.de/api/v2/video/109/)
+- bench-press · [Goulart](https://wger.de/media/exercise-video/75/2cfbe1d5-69d0-402f-98c7-73206fe4b234.mp4) · [ficha 196](https://wger.de/api/v2/video/196/)
+- bench-press · [Goulart](https://wger.de/media/exercise-video/75/e0877b54-4a5a-483f-8783-173a836b6fba.mp4) · [ficha 197](https://wger.de/api/v2/video/197/)
 
 ## DVIDS
 
@@ -63,3 +77,4 @@ The appearance of U.S. Department of War (DoW) visual information does not imply
 - med-twist · [Med Ball Russian Twist](https://www.dvidshub.net/video/692500/med-ball-russian-twist) · CPT Matthew Holfinger
 - arm-circles · [Arm Circles](https://www.dvidshub.net/video/551356/arm-circles) · CPT Matthew Holfinger
 - incline-press · [Dumbbell Incline Bench Press](https://www.dvidshub.net/video/636927/dumbbell-incline-bench-press) · CPT Matthew Holfinger
+- body-reverse · [Reverse Lunge](https://www.dvidshub.net/video/692857/reverse-lunge) · CPT Matthew Holfinger
