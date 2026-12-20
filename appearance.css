@@ -26,3 +26,11 @@ dialog{color:var(--ink)}
 [data-theme=dark] .demo{background:#273a30}
 [data-theme=dark] .btn.secondary:not(.today-card *){color:var(--ink)}
 @media(max-width:360px){.today-card .hero-actions .btn{flex-basis:100%}.series-fields{grid-template-columns:1fr}.builder{padding-inline:10px;gap:5px}.builder .btn{padding-inline:10px}}
+.week-preview{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.week-preview summary,#omitGroups summary{font-weight:650;cursor:pointer;font-size:15px}
+.week-preview ol{list-style:none;padding:0;margin-bottom:0}
+.week-preview li{font-size:14px;line-height:1.5;padding:10px 0;border-top:1px solid var(--line)}
+.week-preview li b{color:var(--accent);display:block;font-size:12px}
+.week-preview p{font-size:14px}
+#omitGroups{padding:14px;border-radius:14px;background:var(--paper)}
+#omitGroups small{color:var(--muted)}

@@ -18,7 +18,7 @@ function todayPanel() {
     <div class="hero-actions">
     ${active?'<button class="btn accent" onclick="resumeWorkout()">Continuar sesión</button>':
       `<button class="btn accent" onclick="beginToday()">${selected.length?'Revisar selección':ids.length?'Empezar ahora':'Ver equipo'}</button>
-       <button class="btn secondary" onclick="openGenerator()">Personalizar</button>`}
+       <button class="btn secondary" onclick="customize()">Personalizar</button>`}
     </div>
     <div class="quick-links">${active?'':'<button onclick="openCardioPicker()">Cardio guiado</button>'}
     <button onclick="document.getElementById('muscles').scrollIntoView()">Elegir músculo ↓</button></div></section>`;
@@ -110,6 +110,7 @@ function repeatSession(id) {
   const ids=session.exercises.filter(e=>e.done&&byId(e.id)&&e.r!==WARMUP_REPS).map(e=>e.id);
   if(!ids.length)return toast('Sin ejercicios compatibles para repetir.');
   if(selected.length&&!confirm('¿Reemplazar la selección actual?'))return;
+  delete state.planExcluded;
   selected=ids;
   save();
   updateBuilder();
