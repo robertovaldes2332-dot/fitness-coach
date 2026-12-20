@@ -41,7 +41,7 @@ function showRestPreview(option=0){
   tabs.innerHTML=indices.length===2?`<button aria-pressed="${!option}" onclick="showRestPreview(0)">Próxima serie</button>
     <button aria-pressed="${!!option}" onclick="showRestPreview(1)">Ejercicio siguiente</button>`:'';
   document.getElementById('restViewer').hidden=restFolded;
-  document.getElementById('laterName').textContent=option?e.n:'';
+  document.getElementById('laterName').textContent=[option?e.n:'',['calf','rope-overhead'].includes(e.id)?variations[e.id]:''].filter(Boolean).join(' · ');
   if(!restFolded && host.dataset.id===e.id)return;
   pausePreview();
   host.replaceChildren();
@@ -65,6 +65,7 @@ function foldRest(){
 let resumeAfterRest=false;
 function finishRest(){
   stopRest();
+  speakNext();
   if(resumeAfterRest)playGymFilm();
   resumeAfterRest=false;
 }

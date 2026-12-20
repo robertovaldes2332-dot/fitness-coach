@@ -91,7 +91,7 @@ function startDraft(){
   active={id:crypto.randomUUID(),date:localDate(),excluded:state.planExcluded||[],mode,
     ...(course?{course:{...course}}:{}),
     routine:course?programs[course.goal].name+' · '+FOCUS[course.focus][0]:formats[state.strengthMode]||'Sesión libre',startedAt:Date.now(),finished:false,exercises};
-  selected=[];workoutIndex=0;save();if(detail.open)detail.close();refreshPage();renderWorkout();
+  selected=[];workoutIndex=0;save();if(detail.open)detail.close();refreshPage();renderWorkout();speakCurrent();
 }
 function discardSession(){if(!confirm('Se borrará el avance de esta sesión. ¿Descartarla?'))return;active=null;save();toast('Sesión descartada');go('explore')}
 
@@ -144,10 +144,15 @@ function suggestion(e,prior){
   if(sets.some(s=>s.effort>=9||s.r<low))return tip('Revisa el objetivo','Hubo esfuerzo de 9–10 o series por debajo del rango. No se propone un aumento.',w);
   if(!recent(rows[0]))return tip('Renueva tu referencia','No hay una fecha reciente válida en los últimos 28 días. Vuelve a registrar tus series.');
   const floor=Math.min(...sets.map(s=>Number(s.r)));
+  if(typeof weeklyReview==='function'){
+    const weekly=weeklyReview(state.sessions,dayNumber(localDate())).find(row=>row.id===e.id);
+    if(weekly?.target&&weekly.weight===w&&weekly.target<=top&&weekly.target<=floor+1)
+      return tip('Objetivo semanal · '+weekly.target+' reps',weekly.comparison+'. Dos semanas completas y esfuerzo de hasta 7 en la última. Tú decides si aplicarlo.',w,weekly.target);
+  }
   if(floor<top)return tip('Propuesta · '+floor+' reps','Es el mínimo que completaste en todas las series de la última sesión.',w,floor);
   const repeated=rows[1]&&recent(rows[1])&&dayNumber(rows[1].date)<dayNumber(rows[0].date)&&complete(rows[1],older)
     &&older.every(s=>s.r>=top&&s.effort<9);
-  if(repeated&&weighted)return tip('Revisa el siguiente peso','Dos días con todas las series en el máximo del rango o por encima, a igual carga y esfuerzo inferior a 9. Tú decides si cambias el peso.',w);
+  if(repeated&&weighted&&(typeof reducedDay!=='function'||(!reducedDay()&&!restingGroups().includes(def.g))))return tip('Revisa el siguiente peso','Dos días con todas las series en el máximo del rango o por encima, a igual carga y esfuerzo inferior a 9. Tú decides si cambias el peso.',w);
   return tip('Repite '+top+' reps',repeated?'Alcanzaste el objetivo en dos sesiones.':'Alcanzaste el objetivo. Busca repetirlo en otra sesión con buena técnica.',w,top);
 }
 function coachCard(e,tip){
@@ -185,10 +190,10 @@ function markSet(i,checked){
 // ---------- Descanso ----------
 function startRest(){
   try{audioCtx||=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=='running')audioCtx.resume()}catch(e){}
-  restEnd=Date.now()+restSeconds()*1000;clearInterval(restTick);restTick=setInterval(drawRest,250);
+  restWarning=false;restEnd=Date.now()+restSeconds()*1000;clearInterval(restTick);restTick=setInterval(drawRest,250);
   renderRest();
 }
-function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){finishRest();beep();toast('Descanso terminado');if(active)strengthCue('Descanso terminado. '+nextLabel());return}document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){finishRest();beep();toast('Descanso terminado');return}warnRest(left);document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
 function changeRest(d){restEnd=Math.min(Date.now()+300000,restEnd+d*1000);drawRest()}
 function stopRest(){
   pausePreview();

@@ -66,12 +66,16 @@ const clips = {
  ],
  "kickback": [
   97,
-  249
+  249,
+  248,
+  250
  ],
  "shoulder-press": [
   111,
   112,
-  189
+  189,
+  113,
+  114
  ],
  "lateral": [
   184
@@ -94,7 +98,9 @@ const clips = {
   126
  ],
  "front-raise": [
-  121
+  121,
+  80,
+  170
  ],
  "goblet": [
   5487330
@@ -135,7 +141,9 @@ const clips = {
  ],
  "rear-fly": [
   187,
-  186
+  186,
+  178,
+  185
  ],
  "cable-lateral": [
   183
@@ -226,6 +234,14 @@ const clips = {
  ],
  "trx-split": [
   5488280
+ ],
+ "rope-overhead": [
+  231,
+  232
+ ],
+ "calf": [
+  191,
+  192
  ]
 };
 const publicFilms = {

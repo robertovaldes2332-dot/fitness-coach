@@ -18,10 +18,10 @@ function todayPanel() {
   const title = current?.n || (!ids.length ? (restingGroups().length?'Revisa tus pausas':'Revisa el equipo') : scheduled ? p.name+' · '+FOCUS[p.focus][0] : selected.length ? 'Tu selección' : 'Entreno de hoy');
   const line = current ? 'En pausa · ' + current.sets.filter(s => s.done).length + ' de ' + current.sets.length + ' series'
     : ids.length ? [planMinutes(ids)+' min aprox.',ids.length+' ejercicios',warmupFor(ids)?.n].filter(Boolean).join(' · ') : restingGroups().length?'No hay grupos disponibles con los ajustes actuales.':'Marca los equipos que tienes libres.';
-  const cover=clips[current?.id]?.[0]||[227,111,184,251,172,98,96,155].find(n=>ids.some(id=>clips[id]?.includes(n)))||227;
-  return `<section class="hero today-card" style="--cover:url('${filmPath(cover,'jpg')}')"><div class="eyebrow">${greeting}, Roberto</div><h1>${escapeHtml(title)}</h1>
+  const cover=clips[current?.id]?.[0]||[111,184,227,251,172,98,96,155,80].find(n=>ids.some(id=>clips[id]?.includes(n)))||111;
+  return `<section class="hero today-card launch" style="--cover:url('${filmPath(cover,'jpg')}')"><div class="eyebrow">${greeting}, Roberto</div><div class="launch-head"><span>${active?"En curso":scheduled?"Mi programa":selected.length?"Plan guardado":"Recomendado"}</span></div><h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(line)}</p>
-    ${current?'':`<div class="focus-tags">${[...new Set(ids.map(id=>GROUPS[byId(id).g][0]))].map(n=>`<span>${n}</span>`).join('')}</div>`}
+    ${current?'':`<div class="focus-tags">${[...new Set(ids.map(id=>GROUPS[byId(id).g][0]))].slice(0,3).map(n=>`<span>${n}</span>`).join('')}</div>`}
     ${!current && (scheduled||state.strengthMode&&state.strengthMode!=='classic')?`<p class="mode-line">${scheduled?'Semana '+p.week+' · Sesión '+(p.slot+1)+' · '+formats[p.mode]:formats[state.strengthMode]}</p>`:''}<div class="hero-actions">
     ${active?'<button class="btn accent" onclick="resumeWorkout()">Continuar sesión</button>':
       `<button class="btn accent" onclick="beginToday()">${selected.length?'Revisar selección':ids.length?(scheduled?'Revisar programa':'Empezar ahora'):restingGroups().length?'Revisar descanso':'Ver equipo'}</button>

@@ -29,10 +29,10 @@ function courseDraft(){
 function programCard(){
   const p=programStep(),daily=dailyCheck();
   const label=p?p.finished?'Programa completado':p.name+' · Semana '+p.week+' de '+p.weeks:'Programas de entrenamiento';
-  return `<section class="course-box">
-    <button class="course-link" onclick="openCourse()"><span><small>${p?p.step+' de '+p.total+' sesiones':'4, 6 u 8 semanas'}</small><strong>${label}</strong></span><b>›</b></button>
+  return `<section class="course-box launch-options">
+    <button class="course-link" onclick="openCourse()"><span>${homeSymbol("plan")}<small>${p?p.step+' de '+p.total+' sesiones':'4, 6 u 8 semanas'}</small><strong>${label}</strong></span><b>›</b></button>
     ${p?`<progress max="${p.total}" value="${p.step}" aria-label="Progreso del programa"></progress>`:''}
-    <button class="course-link" onclick="checkInView()"><span><strong>Evaluación diaria</strong><small>${daily?(reducedDay()?'Hoy · Tiempo reducido':'Hoy · Ritmo habitual'):'Energía, sueño, fatiga y molestias'}</small></span><b>${daily?'Editar':'Evaluar'}</b></button>
+    <button class="course-link" onclick="checkInView()"><span>${homeSymbol("check")}<strong>Evaluación diaria</strong><small>${daily?(reducedDay()?'Hoy · Tiempo reducido':'Hoy · Ritmo habitual'):'Energía, sueño, fatiga y molestias'}</small></span><b>${daily?'Editar':'Evaluar'}</b></button>
     </section>`;
 }
 function courseSetup(goal='strength',weeks=4){
