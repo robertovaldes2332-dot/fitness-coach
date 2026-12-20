@@ -10,7 +10,7 @@ target = Path(sys.argv[1]).resolve()
 assert target != root
 target.mkdir(parents=True, exist_ok=True)
 html = (root/'index.html').read_text().replace('Mi Coach Fitness</title>', 'Coach Beta</title><meta name="apple-mobile-web-app-title" content="Coach Beta"><meta name="robots" content="noindex,nofollow">')
-html = html.replace('Mi Coach <span>Fitness</span>', 'Mi Coach <span>Beta 8.4</span>')
+html = html.replace('Mi Coach <span>Fitness</span>', 'Mi Coach <span>Beta 8.5</span>')
 (target/'index.html').write_text(html)
 (target/'.nojekyll').touch()
 for name in re.findall(r'(?:href|src)="([\w.-]+\.(?:css|js))\?',html)+['sw.js']:

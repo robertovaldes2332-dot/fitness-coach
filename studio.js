@@ -8,10 +8,10 @@ function clipCard(e){
 }
 function filmShelf(){
   const list=clipList();
-  const first=['hammer','split-squat','shoulder-press','two-db-row','incline-press','lateral'];
+  const first=['hammer','goblet','plank','trx-row','swing','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
   return `<section class="studio"><div class="studio-head"><h2>Técnica en video</h2><button onclick="allFilms()">Ver los ${list.length} ›</button></div>
     <div class="reel">${first.map(id=>clipCard(byId(id))).join('')}</div>
-    <small class="credit">Goulart · <a href="assets/video/CREDITS.md" target="_blank" rel="noopener">wger y créditos</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></section>`;
+    <small class="credit"><a href="assets/video/CREDITS.md" target="_blank" rel="noopener">Fuentes · Goulart / wger y DVIDS</a></small></section>`;
 }
 function allFilms(){
   openSheet('Técnica en video',`<div class="detail-body"><input class="search" placeholder="Buscar ejercicio o músculo" aria-label="Buscar videos" oninput="filterFilms(this.value)">
@@ -23,9 +23,13 @@ function filterFilms(query){
   document.getElementById('films').innerHTML=results.map(clipCard).join('')||'<p>Sin videos para esta búsqueda.</p>';
 }
 const variations={
+  'squat-jump':'El video muestra la variante con las manos detrás de la cabeza.',
+  'front-raise':'En el video se elevan ambos brazos juntos.',
+  'swing':'La demostración utiliza las dos manos.',
+  'walking-lunge':'En la demostración las manos se apoyan en la cintura.',
   'one-row':'En el video, ambos pies quedan en el suelo. La guía muestra la variante con rodilla apoyada.',
   'kickback':'El video muestra apoyo de una mano y ambos pies en el suelo.',
-  'db-curl':'El video muestra la variante con brazos alternos.'
+  'db-curl':'La primera toma muestra la variante con brazos alternos.'
 };
 function filmBlock(e,index=0){
   const ids=clips[e.id], n=ids[index];
@@ -37,7 +41,7 @@ function filmBlock(e,index=0){
       <button onclick="showPhotos(this)">Fotos</button>
       <button onclick="filmCredits(this)">Créditos</button></div>
     ${variations[e.id]?`<p class="variant">${variations[e.id]}</p>`:''}
-    <p hidden class="credit">Goulart · <a href="https://wger.de/api/v2/video/${n}/" target="_blank" rel="noopener">wger #${n}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Fragmento sin audio, comprimido y con fotograma de portada.</p>
+    <p hidden class="credit">${clipCredit(n)}</p>
     </div>`;
 }
 function setSpeed(btn){
@@ -82,4 +86,10 @@ function effortControl(s,i){
 }
 function effortLabel(v){
   return v?v+'/10 · '+(v<4?'Fácil':v<8?'Moderado':'Difícil'):'Sin indicar';
+}
+
+function clipCredit(n){
+  const source=publicFilms[n];
+  if(!source)return `Goulart · <a href="https://wger.de/api/v2/video/${n}/" target="_blank" rel="noopener">wger #${n}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Fragmento sin audio, comprimido y con fotograma de portada.`;
+  return `${source[1]} · <a href="${source[0]}" target="_blank" rel="noopener">DVIDS</a> · Fragmento sin audio. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.`;
 }

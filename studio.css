@@ -66,3 +66,31 @@
 .workout-main .wo-tools{display:flex;justify-content:flex-start}
 .workout-main .wo-tools button{font-size:13px}
 #workout:not(.hidden)~.toast{bottom:auto;top:calc(72px + env(safe-area-inset-top));max-width:calc(100% - 24px);width:max-content}
+.rest{width:min(520px,calc(100% - 18px));padding:12px 14px;gap:10px 8px;background:#212229;color:#fff;border:1px solid #41424a}
+.rest-heading,#restViewer{grid-column:1/-1}
+.rest-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rest-heading small{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#ff9968}
+#restNext{display:block;font-size:15px;margin-top:4px;line-height:1.22}
+.rest #restFold{padding-inline:10px;color:#eeeeef;font-size:12px;background:transparent}
+#restViewer{min-width:0;max-height:44vh;overflow:auto;overscroll-behavior:contain}
+#restTabs:not(:empty){display:flex;gap:6px;margin-bottom:8px}
+#rest #restTabs button{flex:1;padding:4px;min-height:36px;font-size:12px;color:#eee;background:#34363e;border-radius:10px}
+#rest #restTabs [aria-pressed=true]{background:#ff672f;color:#1a100c}
+#laterName:not(:empty){display:block;font-size:14px;margin-bottom:6px}
+#restMedia{position:relative}
+#restMedia video{display:block;width:100%;max-height:30vh;aspect-ratio:16/9;background:#08090b;border-radius:12px;object-fit:contain}
+#restMedia .rest-stills{display:flex;justify-content:center;gap:4px;margin:0}
+.rest-stills img{width:49%;min-width:0;max-height:19vh;object-fit:contain;background:#111216;border-radius:10px}
+#restMedia p,.rest-credit{font-size:12px;line-height:1.4;color:#d8d8df;margin:6px 0 0}
+.rest-credit summary{cursor:pointer}
+.rest-credit a{color:#ffad86}
+#rest .skip{background:#ff672f;color:#1a100c}
+.resting #workout{bottom:calc(var(--rest-h,120px) + 18px + env(safe-area-inset-bottom))}
+.resting .workout-main{padding-bottom:25px}
+@media(max-height:520px){#restViewer{max-height:32vh}#restMedia video{max-height:25vh}.rest{padding:6px 10px;gap:4px}}
+body:has(#restViewer:not([hidden])) #workout .workout-main > :is(.demo,.film,.still){display:none}
+body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
+.rest-heading b{overflow-wrap:anywhere}
+#restMedia .no-media{color:#ffaf8b;font-weight:650}
+.resting #workout{background:var(--paper);box-shadow:0 22px 0 var(--paper)}
+.resting .workout-main>.wo-actions+.notice{display:none}

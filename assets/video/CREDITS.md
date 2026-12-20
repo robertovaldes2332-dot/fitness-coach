@@ -29,3 +29,24 @@ Grabaciones de Goulart vía [wger](https://wger.de/). Originales, clips y fotogr
 - rdl · [Romanian Deadlift](https://wger.de/media/exercise-video/507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4) · [ficha 180](https://wger.de/api/v2/video/180/)
 - lunge · [Dumbbell Lunges Standing](https://wger.de/media/exercise-video/205/8b5acf7e-0e22-46d8-b5a9-6f7b4b94cfc5.mp4) · [ficha 207](https://wger.de/api/v2/video/207/)
 - lunge · [Dumbbell Lunges Standing](https://wger.de/media/exercise-video/205/93b5f6bd-bddc-4a47-9a7c-f1be45c52b1c.mp4) · [ficha 208](https://wger.de/api/v2/video/208/)
+- cable-cross · [Goulart](https://wger.de/media/exercise-video/1691/d6f679ac-5ab1-489b-97e5-2425d4606698.MP4) · [ficha 126](https://wger.de/api/v2/video/126/)
+- front-raise · [Goulart](https://wger.de/media/exercise-video/256/3883f9b7-fa88-40b5-8d55-8e30b4c7da73.mp4) · [ficha 121](https://wger.de/api/v2/video/121/)
+- db-curl · [Goulart](https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4) · [ficha 224](https://wger.de/api/v2/video/224/)
+
+## DVIDS
+
+The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
+
+[Condiciones de DVIDS](https://www.dvidshub.net/about/copyright). Fragmentos sin audio, comprimidos. En tomas simultáneas se separan los encuadres. Los fotogramas de portada proceden del mismo material. Estas piezas no forman parte de la colección de wger.
+
+- goblet · [Kettlebell Goblet Squat](https://www.dvidshub.net/video/548733/kettlebell-goblet-squat) · CPT Matthew Holfinger
+- swing · [Kettlebell Swing](https://www.dvidshub.net/video/548744/kettlebell-swing) · CPT Matthew Holfinger
+- body-squat · [Body Weight Squat](https://www.dvidshub.net/video/548443/body-weight-squat) · CPT Matthew Holfinger
+- plank · [Plank](https://www.dvidshub.net/video/640237/plank) · CPT Matthew Holfinger
+- side-plank · [Side Plank](https://www.dvidshub.net/video/640254/side-plank) · CPT Matthew Holfinger
+- walking-lunge · [Walking Lunge](https://www.dvidshub.net/video/551862/walking-lunge) · CPT Matthew Holfinger
+- mountain · [Mountain Climbers](https://www.dvidshub.net/video/558587/mountain-climbers) · CPT Matthew Holfinger
+- superman · [Prone Superman](https://www.dvidshub.net/video/640241/prone-superman) · CPT Matthew Holfinger
+- pushup · [Follow Me Fitness Normal Base Push-Up](https://www.dvidshub.net/video/590723/follow-me-fitness-normal-base-push-up) · Sgt David Delgadillo
+- trx-row · [TRX Low Row](https://www.dvidshub.net/video/640277/trx-low-row) · CPT Matthew Holfinger
+- squat-jump · [Prisoner Squat Jump](https://www.dvidshub.net/video/549351/prisoner-squat-jump) · CPT Matthew Holfinger

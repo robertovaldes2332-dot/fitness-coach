@@ -27,3 +27,9 @@ test('series normales y cardio separados',()=>{
  assert.deepEqual(track('classic',[2,2]),{order:[0,0,1,1],rest:[1,2,3]});
  assert.equal(api.strengthBlocks([{cat:'cardio'},{cat:'pesas'},{cat:'pesas'}],'circuit').length,2);
 });
+test('la siguiente serie ignora ejercicios ya cerrados al volver hacia atrás',()=>{
+ const session={mode:'classic',exercises:[{sets:[{done:true}]},{closed:true,sets:[{done:false}]},{sets:[{done:false}]}]};
+ assert.equal(api.nextStep(session,0).index,2);
+ session.exercises[2].closed=true;
+ assert.equal(api.nextStep(session,0),null);
+});

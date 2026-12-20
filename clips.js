@@ -1,6 +1,7 @@
 const clips = {
  "db-curl": [
-  172
+  172,
+  224
  ],
  "hammer": [
   227
@@ -71,5 +72,110 @@ const clips = {
  "lunge": [
   207,
   208
+ ],
+ "cable-cross": [
+  126
+ ],
+ "front-raise": [
+  121
+ ],
+ "goblet": [
+  5487330
+ ],
+ "swing": [
+  5487440
+ ],
+ "body-squat": [
+  5484430
+ ],
+ "plank": [
+  6402370,
+  6402371
+ ],
+ "side-plank": [
+  6402540,
+  6402541
+ ],
+ "walking-lunge": [
+  5518620
+ ],
+ "mountain": [
+  5585870
+ ],
+ "superman": [
+  6402410,
+  6402411
+ ],
+ "pushup": [
+  5907230
+ ],
+ "trx-row": [
+  6402770,
+  6402771
+ ],
+ "squat-jump": [
+  5493510
+ ]
+};
+const publicFilms = {
+ "5487330": [
+  "https://www.dvidshub.net/video/548733/kettlebell-goblet-squat",
+  "CPT Matthew Holfinger"
+ ],
+ "5487440": [
+  "https://www.dvidshub.net/video/548744/kettlebell-swing",
+  "CPT Matthew Holfinger"
+ ],
+ "5484430": [
+  "https://www.dvidshub.net/video/548443/body-weight-squat",
+  "CPT Matthew Holfinger"
+ ],
+ "6402370": [
+  "https://www.dvidshub.net/video/640237/plank",
+  "CPT Matthew Holfinger"
+ ],
+ "6402371": [
+  "https://www.dvidshub.net/video/640237/plank",
+  "CPT Matthew Holfinger"
+ ],
+ "6402540": [
+  "https://www.dvidshub.net/video/640254/side-plank",
+  "CPT Matthew Holfinger"
+ ],
+ "6402541": [
+  "https://www.dvidshub.net/video/640254/side-plank",
+  "CPT Matthew Holfinger"
+ ],
+ "5518620": [
+  "https://www.dvidshub.net/video/551862/walking-lunge",
+  "CPT Matthew Holfinger"
+ ],
+ "5585870": [
+  "https://www.dvidshub.net/video/558587/mountain-climbers",
+  "CPT Matthew Holfinger"
+ ],
+ "6402410": [
+  "https://www.dvidshub.net/video/640241/prone-superman",
+  "CPT Matthew Holfinger"
+ ],
+ "6402411": [
+  "https://www.dvidshub.net/video/640241/prone-superman",
+  "CPT Matthew Holfinger"
+ ],
+ "5907230": [
+  "https://www.dvidshub.net/video/590723/follow-me-fitness-normal-base-push-up",
+  "Sgt David Delgadillo"
+ ],
+ "6402770": [
+  "https://www.dvidshub.net/video/640277/trx-low-row",
+  "CPT Matthew Holfinger"
+ ],
+ "6402771": [
+  "https://www.dvidshub.net/video/640277/trx-low-row",
+  "CPT Matthew Holfinger"
+ ],
+ "5493510": [
+  "https://www.dvidshub.net/video/549351/prisoner-squat-jump",
+  "CPT Matthew Holfinger"
  ]
 };

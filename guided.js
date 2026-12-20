@@ -33,7 +33,7 @@ function nextStep(session,index) {
   const block=blocks.find(b=>b.includes(index));
   const pending=block.filter(i=>pendingExercise(ex[i]));
   const first=i=>ex[i].sets.findIndex(s=>!s.done);
-  const next=pending.sort((a,b)=>first(a)-first(b))[0] ?? block.at(-1)+1;
+  const next=pending.sort((a,b)=>first(a)-first(b))[0] ?? ex.findIndex((e,i)=>i>block.at(-1)&&pendingExercise(e));
   if(!ex[next])return null;
   return {index:next,series:first(next)+1,rest:next<=index||!block.includes(next)};
 }
