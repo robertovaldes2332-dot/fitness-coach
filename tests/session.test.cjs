@@ -37,3 +37,11 @@ test('una pausa larga y varias salidas no inflan los minutos',()=>{
   api.resumeClock(s,3730000);
   assert.equal(api.sessionMinutes(s,3780000),3);
 });
+test('cargas variables o sin esfuerzo no generan incrementos',()=>{
+ const env={document:{addEventListener(){}},state:{sessions:[]},CAT:[{id:'press',eq:['mancuernas'],sets:3}]};
+ vm.runInNewContext(fs.readFileSync('coach.js','utf8'),env);
+ const tip=(weights,effort)=>env.suggestion({id:'press',r:'10–12'},{sets:weights.map(w=>({done:true,r:12,w,effort}))});
+ assert.equal(tip([15,20,25],'').w,'');
+ assert.equal(tip([25,25,25],'').w,25);
+ assert.equal(tip([25,25,25],10).w,25);
+});

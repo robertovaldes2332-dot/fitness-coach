@@ -64,3 +64,61 @@ function changeSets(delta) {
   syncExercise(e);
   renderWorkout();
 }
+
+const patterns = [
+  'one-row cable-row trx-row two-db-row incline-row',
+  'pulldown pullup one-pulldown chinup',
+  'bench-press incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
+  'db-fly incline-fly cable-cross',
+  'db-squat goblet body-squat sumo-squat',
+  'lunge reverse-lunge walking-lunge split-squat body-split',
+  'rdl single-kb-deadlift pullthrough',
+  'floor-bridge single-bridge ball-bridge',
+  'shoulder-press arnold',
+  'lateral cable-lateral',
+  'hammer cross-hammer',
+  'db-curl cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
+  'rope-overhead db-overhead-triceps lying-triceps',
+  'kickback one-cable-triceps rope-push',
+  'med-twist ball-rotation woodchop',
+  'ball-crunch cable-crunch',
+  'walk run jog'
+].map(ids=>ids.split(' '));
+function sameMovement(a,b) {
+  return patterns.some(ids=>ids.includes(a.id)&&ids.includes(b.id));
+}
+function substitutions(current,list) {
+  return CAT.filter(e=>isFree(e)&&!list.includes(e.id)&&!state.avoid.includes(e.n)
+    &&(sameMovement(current,e)||e.g===current.g))
+    .sort((a,b)=>Number(sameMovement(current,b))-Number(sameMovement(current,a)));
+}
+function preferences(e) {
+  return `<div class="quick-links">${[['favorites','★ Favorito'],['avoid','Excluir del plan']].map(([key,label])=>
+    `<button aria-pressed="${state[key].includes(e.n)}" onclick="togglePreference('${e.id}','${key}')">${state[key].includes(e.n)?'✓ ':''}${label}</button>`).join('')}</div>`;
+}
+function togglePreference(id,key) {
+  const name=byId(id).n, add=!state[key].includes(name);
+  for(const k of ['favorites','avoid']) state[k]=state[k].filter(v=>v!==name);
+  if(add)state[key].push(name);
+  save();
+  refreshPage();
+  openDetail(id);
+}
+function repeatSession(id) {
+  if(active) return toast('Termina la sesión actual antes de repetir otra.');
+  const session=state.sessions.find(s=>s.id===id);
+  const ids=session.exercises.filter(e=>e.done&&byId(e.id)&&e.r!==WARMUP_REPS).map(e=>e.id);
+  if(!ids.length)return toast('Sin ejercicios compatibles para repetir.');
+  if(selected.length&&!confirm('¿Reemplazar la selección actual?'))return;
+  selected=ids;
+  save();
+  updateBuilder();
+  openPlan();
+}
+function moveExercise(i,delta) {
+  const j=i+delta;
+  if(!selected[j])return;
+  [selected[i],selected[j]]=[selected[j],selected[i]];
+  save();
+  openPlan();
+}

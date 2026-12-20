@@ -45,3 +45,8 @@
 .workout-main h1{font-size:28px}
 .workout-main{padding-top:14px}
 .wo-actions .btn{padding-inline:10px}
+.plan-row:has([aria-label^="Subir"]){display:grid;grid-template-columns:54px 1fr auto auto}
+.plan-row:has([aria-label^="Subir"])>div{grid-column:2/-1}
+.plan-row [aria-label^="Subir"]{grid-column:2;justify-self:end}
+.plan-row button:disabled{opacity:.35}
+.quick-links [aria-pressed=true]{color:var(--accent);background:var(--accent-soft);border-radius:12px;padding:0 9px}
