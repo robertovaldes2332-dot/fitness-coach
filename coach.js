@@ -52,7 +52,7 @@ function createPlan(){const ids=draftIds();if(!ids.length){detail.querySelector(
 function refreshPage(){if(page==='explore')renderExplore();else updateBuilder()}
 
 // ---------- Plan antes de empezar ----------
-function planRow(e,meta,buttons){return`<div class="plan-row"><img src="${imgUrls(e)[0]}" alt="" loading="lazy"><div><b>${e.n}</b><small>${meta}</small></div>${buttons}</div>`}
+function planRow(e,meta,buttons){return`<div class="plan-row"><img src="${posterFor(e)}" alt="" loading="lazy"><div><b>${e.n}</b><small>${meta}</small></div>${buttons}</div>`}
 function openPlan(generated=false){
   if(!selected.length){detail.close();return}
   const w=warmupFor(selected),hasCardio=selected.some(id=>byId(id).g==='cardio');
@@ -63,6 +63,7 @@ function regenerate(){const ids=draftIds();if(!ids.length)return;selected=ids;sa
 function removeFromPlan(i,generated){selected.splice(i,1);save();refreshPage();openPlan(generated)}
 function builderAction(){if(!active){openPlan();return}const have=new Set(active.exercises.map(e=>e.id)),add=selected.filter(id=>!have.has(id));active.exercises.push(...add.map(id=>makeExercise(id)));selected=[];save();refreshPage();toast(add.length?`${add.length} añadido${add.length===1?'':'s'} a tu sesión en curso`:'Ya estaban en tu sesión');resumeWorkout()}
 function startDraft(){
+  document.getElementById('toast').classList.remove('show');
   if(active){toast('Ya tienes una sesión en curso');detail.close();resumeWorkout();return}
   if(!selected.length)return;
   if(selected.some(id=>!isFree(byId(id)))&&!confirm('Hay equipo marcado como ocupado. ¿Empezar de todos modos?'))return;

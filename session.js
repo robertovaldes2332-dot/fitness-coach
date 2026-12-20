@@ -75,6 +75,7 @@ function finishSession() {
     renderWorkout();
     return;
   }
+  document.querySelector('#workout video')?.pause();
   hush();
   stopRest();
   letSleep();

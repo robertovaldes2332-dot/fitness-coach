@@ -90,11 +90,11 @@ const VIDEO_NAMES={'trx-curl':'TRX biceps curl','trx-row':'TRX row','diamond-pus
 let demoPlaying=null;
 const videoUrl=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent((VIDEO_NAMES[e.id]||String(e.img).replace(/[_-]+/g,' '))+' proper form');
 
-function demoBlock(e){
+function photoBlock(e){
   const on=demoPlaying===e.id,[a,b]=imgUrls(e);
   return`<div class="demo ${on?'playing':''}" data-id="${e.id}"><img src="${a}" alt="${escapeHtml(e.n)}: posición inicial" onerror="demoFailed(this)"><img class="b" src="${b}" alt="${escapeHtml(e.n)}: movimiento" onerror="demoFailed(this)"><span class="demo-tag">1 · Inicio</span><span class="demo-tag b">2 · Movimiento</span><button onclick="toggleDemo(this)" aria-label="${on?'Pausar':'Reproducir'} demostración">${demoIcon(on)}</button></div>`;
 }
-const demoIcon=on=>on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Ver cómo se hace</span>';
+const demoIcon=on=>on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Ver dos posiciones</span>';
 function toggleDemo(button){const box=button.closest('.demo'),on=!box.classList.contains('playing');box.classList.toggle('playing',on);demoPlaying=on?box.dataset.id:null;button.innerHTML=demoIcon(on);button.setAttribute('aria-label',(on?'Pausar':'Reproducir')+' demostración')}
 function demoFailed(img){const box=img.closest('.demo');if(box){box.className='demo failed';box.innerHTML='<p>Las fotos necesitan internet la primera vez.</p>'}}
 function guideBlock(e){const t=TIPS[e.id];return`<section class="guide"><h3>Cómo se hace</h3><div class="steps">${e.steps.map(s=>`<div class="step">${s}</div>`).join('')}</div>${t?`<div class="tip"><b>Consejo</b>${t[0]}</div><div class="tip warn"><b>Evita esto</b>${t[1]}</div>`:''}<a class="source" href="${videoUrl(e)}" target="_blank" rel="noopener">Buscar un video en YouTube ↗</a></section>`}

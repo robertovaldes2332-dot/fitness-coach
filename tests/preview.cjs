@@ -29,7 +29,7 @@ const {pathToFileURL}=require('node:url');
  assert.equal(await page.evaluate(()=>localStorage.getItem('fitcoach')),null);
  await click('Empezar');
  await click('Omitir cardio');
- await page.waitForFunction(()=>document.querySelector('.demo.failed')||document.querySelector('.demo img')?.naturalWidth>0,null,{timeout:10000});
+ await page.waitForFunction(()=>document.querySelector('#workout video')||document.querySelector('.demo.failed')||document.querySelector('.demo img')?.naturalWidth>0,null,{timeout:10000});
  await shot('serie-oscura');
  for(const width of [320,375,430]){
    await page.setViewportSize({width,height:780});

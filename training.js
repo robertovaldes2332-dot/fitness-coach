@@ -12,7 +12,8 @@ function todayPanel() {
   const title = current?.n || (!ids.length ? 'Revisa el equipo' : selected.length ? 'Tu selección' : 'Entreno de hoy');
   const line = current ? 'En pausa · ' + current.sets.filter(s => s.done).length + ' de ' + current.sets.length + ' series'
     : ids.length ? [planMinutes(ids)+' min aprox.',ids.length+' ejercicios',warmupFor(ids)?.n].filter(Boolean).join(' · ') : 'Marca los equipos que tienes libres.';
-  return `<section class="hero today-card"><div class="eyebrow">${greeting}, Roberto</div><h1>${escapeHtml(title)}</h1>
+  const cover=clips[current?.id]?.[0]||[227,111,184,251,172,98,96,155].find(n=>ids.some(id=>clips[id]?.includes(n)))||227;
+  return `<section class="hero today-card" style="--cover:url('${filmPath(cover,'jpg')}')"><div class="eyebrow">${greeting}, Roberto</div><h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(line)}</p>
     ${current?'':`<div class="focus-tags">${[...new Set(ids.map(id=>GROUPS[byId(id).g][0]))].map(n=>`<span>${n}</span>`).join('')}</div>`}
     ${!current && state.strengthMode && state.strengthMode!=='classic'?`<p class="mode-line">${formats[state.strengthMode]}</p>`:''}<div class="hero-actions">
@@ -50,7 +51,7 @@ function seriesPanel(e,weighted,tip) {
     ${switchAction?`<strong>Serie registrada</strong>${switchAction}`:s?`<strong>Serie ${i+1} de ${e.sets.length}</strong>
     <div class="series-fields">${weighted?stepField(i,'w','Peso en '+state.unit,displayWeight(s.w),displayWeight(hint.w)||0,state.unit==='kg'?0.5:1):''}
     ${stepField(i,'r',amountLabel(e.r),s.r,hint.r,1)}</div>
-    <label>Esfuerzo opcional <select aria-label="Esfuerzo" onchange="updateSet(${i},'effort',this.value)"><option value="">Sin indicar</option>${Array.from({length:10},(_,j)=>`<option ${s.effort===j+1?'selected':''}>${j+1}</option>`).join('')}</select></label>
+    ${effortControl(s,i)}
     <button class="btn accent wide" onclick="markSet(${i},true)">Completar serie</button>`:'<strong>✓ Series completas</strong>'}
     <div class="quick-links">${last>=0?`<button onclick="markSet(${last},false)">Deshacer serie ${last+1}</button>`:''}
     <button onclick="changeSets(1)">+ Serie</button>
