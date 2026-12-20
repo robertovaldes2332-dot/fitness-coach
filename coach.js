@@ -26,7 +26,7 @@ function groupsFor(focus){return adaptiveOrder(FOCUS[focus][1]||ROTATION,signals
 function exerciseMinutes(e){return(e.sets*(45+restSeconds())+45)/60}
 function planMinutes(ids){return Math.round(ids.reduce((n,id)=>{const e=byId(id);return n+(e.g==='cardio'?(repRange(e.reps)[0]||10):exerciseMinutes(e))},0)+(warmupFor(ids)?WARMUP_MIN:0))}
 function warmupFor(ids){if(state.warmup===''||ids.some(id=>byId(id).g==='cardio'))return null;const w=byId(state.warmup||'bike');if(w&&isFree(w)&&!state.avoid.includes(w.n))return w;return CAT.find(e=>e.g==='cardio'&&isFree(e)&&!state.avoid.includes(e.n))||null}
-function generateIds(minutes,focus,excluded=[]){
+function generateIds(minutes,focus,excluded=[],goal=null){
   const groups=groupsFor(focus).filter(g=>!excluded.includes(g));
   const today=dayNumber(localDate()),signals=signalsToday();
   const history=state.sessions.filter(s=>{
@@ -40,7 +40,9 @@ function generateIds(minutes,focus,excluded=[]){
   const picked=[],used={};
   let budget=minutes-(warmupFor([])?WARMUP_MIN:0);
   const candidates=CAT.filter(e=>groups.includes(e.g)&&autoEligible(e)&&isFree(e)&&!avoid.has(e.n));
-  const score=e=>(difficult.has(e.id)?-6:0)+(COMPOUND.has(e.id)&&!used[e.g]?3:0)+(fav.has(e.n)?2:0)-(recent.has(e.id)?2:0)+Math.random();
+  const goalBonus=e=>goal==='strength'&&COMPOUND.has(e.id)&&usesWeight(e)?2:
+    goal==='fitness'&&e.eq.includes('body')?4:goal==='muscle'&&usesWeight(e)&&!COMPOUND.has(e.id)&&used[e.g]?2:0;
+  const score=e=>goalBonus(e)+(difficult.has(e.id)?-6:0)+(COMPOUND.has(e.id)&&!used[e.g]?3:0)+(fav.has(e.n)?2:0)-(recent.has(e.id)?2:0)+Math.random();
   // Primero se reparte el trabajo entre grupos menos recientes. Limitar las repeticiones
   // del mismo grupo evita que un filtro deje toda la sesión en un único músculo.
   for(const light of [false,true]){
@@ -65,7 +67,7 @@ function openGenerator(){
   if(expanded)document.getElementById('omitGroups').open=true;
   detail.scrollTop=top;
 }
-function createPlan(){const ids=draftIds();if(!ids.length){detail.querySelector('[role=status]').textContent='No cabe un ejercicio con estos ajustes. Amplía el tiempo o cambia los filtros.';return}if(selected.length&&!confirm('Esto reemplaza los ejercicios que ya habías elegido. ¿Continuar?'))return;state.duration=genMinutes;state.planExcluded=[...draftPrefs.excluded];selected=ids;save();refreshPage();openPlan(true)}
+function createPlan(){const ids=draftIds();if(!ids.length){detail.querySelector('[role=status]').textContent='No cabe un ejercicio con estos ajustes. Amplía el tiempo o cambia los filtros.';return}if(selected.length&&!confirm('Esto reemplaza los ejercicios que ya habías elegido. ¿Continuar?'))return;delete state.courseDraft;state.duration=genMinutes;state.planExcluded=[...draftPrefs.excluded];selected=ids;save();refreshPage();openPlan(true)}
 function refreshPage(){if(page==='explore')renderExplore();else updateBuilder()}
 
 // ---------- Plan antes de empezar ----------
@@ -74,7 +76,7 @@ function openPlan(generated=false){
   if(!selected.length){detail.close();return}
   const w=warmupFor(selected),hasCardio=selected.some(id=>byId(id).g==='cardio');
   const options=CAT.filter(e=>e.g==='cardio'&&isFree(e));
-  openSheet('Tu entreno',`<div class="detail-body"><h2>${selected.length} ejercicio${selected.length===1?'':'s'} · unos ${planMinutes(selected)} min</h2>${hasCardio?'':`<label class="field">Cardio para empezar<select onchange="state.warmup=this.value;save();openPlan(${generated})">${options.map(e=>`<option value="${e.id}" ${w?.id===e.id?'selected':''}>${e.n}</option>`).join('')}<option value="" ${w?'':'selected'}>Sin cardio inicial</option></select></label>`}<p class="notice">Formato · ${formats[state.strengthMode]||formats.classic}</p>${offlinePanel()}<div class="plan">${selected.map((id,i)=>{const e=byId(id);return planRow(e,`${GROUPS[e.g][0]} · ${e.sets} × ${e.reps}${isFree(e)?'':' · equipo ocupado'}`,`<button class="close" aria-label="Subir ${e.n}" ${i?'':'disabled'} onclick="moveExercise(${i},-1)">↑</button><button class="btn secondary small" onclick="openSwap('plan',${i})">Cambiar</button><button class="close" aria-label="Quitar ${e.n}" onclick="removeFromPlan(${i},${generated})">×</button>`)}).join('')}</div><div class="hero-actions">${generated?'<button class="btn secondary" onclick="regenerate()">Otra opción</button>':''}<button class="btn accent" onclick="startDraft()">Empezar</button></div></div>`);
+  openSheet('Tu entreno',`<div class="detail-body"><h2>${selected.length} ejercicio${selected.length===1?'':'s'} · unos ${planMinutes(selected)} min</h2>${hasCardio?'':`<label class="field">Cardio para empezar<select onchange="state.warmup=this.value;save();openPlan(${generated})">${options.map(e=>`<option value="${e.id}" ${w?.id===e.id?'selected':''}>${e.n}</option>`).join('')}<option value="" ${w?'':'selected'}>Sin cardio inicial</option></select></label>`}<p class="notice">${courseDraft()?programs[courseDraft().goal].name+' · Semana '+courseDraft().week:'Formato'} · ${formats[courseDraft()?.mode||state.strengthMode]||formats.classic}</p>${offlinePanel()}<div class="plan">${selected.map((id,i)=>{const e=byId(id);return planRow(e,`${GROUPS[e.g][0]} · ${e.sets} × ${e.reps}${isFree(e)?'':' · equipo ocupado'}`,`<button class="close" aria-label="Subir ${e.n}" ${i?'':'disabled'} onclick="moveExercise(${i},-1)">↑</button><button class="btn secondary small" onclick="openSwap('plan',${i})">Cambiar</button><button class="close" aria-label="Quitar ${e.n}" onclick="removeFromPlan(${i},${generated})">×</button>`)}).join('')}</div><div class="hero-actions">${generated?'<button class="btn secondary" onclick="regenerate()">Otra opción</button>':''}<button class="btn accent" onclick="startDraft()">Empezar</button></div></div>`);
 }
 function regenerate(){const ids=draftIds();if(!ids.length)return;selected=ids;save();refreshPage();openPlan(true)}
 function removeFromPlan(i,generated){selected.splice(i,1);save();refreshPage();openPlan(generated)}
@@ -85,7 +87,10 @@ function startDraft(){
   if(!selected.length)return;
   if(selected.some(id=>!isFree(byId(id)))&&!confirm('Hay equipo marcado como ocupado. ¿Empezar de todos modos?'))return;
   const w=warmupFor(selected),exercises=selected.map(id=>makeExercise(id));if(w)exercises.unshift(makeExercise(w.id,WARMUP_REPS));
-  active={id:crypto.randomUUID(),date:localDate(),excluded:state.planExcluded||[],mode:state.strengthMode||'classic',routine:formats[state.strengthMode]||'Sesión libre',startedAt:Date.now(),finished:false,exercises};
+  const course=courseDraft(),mode=course?.mode||state.strengthMode||'classic';
+  active={id:crypto.randomUUID(),date:localDate(),excluded:state.planExcluded||[],mode,
+    ...(course?{course:{...course}}:{}),
+    routine:course?programs[course.goal].name+' · '+FOCUS[course.focus][0]:formats[state.strengthMode]||'Sesión libre',startedAt:Date.now(),finished:false,exercises};
   selected=[];workoutIndex=0;save();if(detail.open)detail.close();refreshPage();renderWorkout();
 }
 function discardSession(){if(!confirm('Se borrará el avance de esta sesión. ¿Descartarla?'))return;active=null;save();toast('Sesión descartada');go('explore')}

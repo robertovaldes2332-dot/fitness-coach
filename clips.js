@@ -8,7 +8,8 @@ const clips = {
  ],
  "cable-curl": [
   133,
-  226
+  226,
+  174
  ],
  "bench-press": [
   195,
@@ -198,6 +199,33 @@ const clips = {
  "trx-burpee": [
   6402640,
   6402641
+ ],
+ "trx-chest": [
+  6402660,
+  6402661
+ ],
+ "trx-triceps": [
+  6402860,
+  6402861
+ ],
+ "trx-squat": [
+  5488310
+ ],
+ "trx-pushup": [
+  6944230
+ ],
+ "plank-hand": [
+  6402330
+ ],
+ "kb-lateral": [
+  5493410
+ ],
+ "trx-plank": [
+  6420520,
+  6420521
+ ],
+ "trx-split": [
+  5488280
  ]
 };
 const publicFilms = {
@@ -343,6 +371,50 @@ const publicFilms = {
  ],
  "6402641": [
   "https://www.dvidshub.net/video/640264/trx-burpee",
+  "CPT Matthew Holfinger"
+ ],
+ "6402660": [
+  "https://www.dvidshub.net/video/640266/trx-chest-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6402661": [
+  "https://www.dvidshub.net/video/640266/trx-chest-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6402860": [
+  "https://www.dvidshub.net/video/640286/trx-tricep-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6402861": [
+  "https://www.dvidshub.net/video/640286/trx-tricep-press",
+  "CPT Matthew Holfinger"
+ ],
+ "5488310": [
+  "https://www.dvidshub.net/video/548831/trx-squat",
+  "CPT Matthew Holfinger"
+ ],
+ "6944230": [
+  "https://www.dvidshub.net/video/694423/trx-push-up",
+  "CPT Matthew Holfinger"
+ ],
+ "6402330": [
+  "https://www.dvidshub.net/video/640233/plank-with-hand-raise",
+  "CPT Matthew Holfinger"
+ ],
+ "5493410": [
+  "https://www.dvidshub.net/video/549341/kettlebell-lateral-lunge",
+  "CPT Matthew Holfinger"
+ ],
+ "6420520": [
+  "https://www.dvidshub.net/video/642052/trx-plank-elbow",
+  "CPT Matthew Holfinger"
+ ],
+ "6420521": [
+  "https://www.dvidshub.net/video/642052/trx-plank-elbow",
+  "CPT Matthew Holfinger"
+ ],
+ "5488280": [
+  "https://www.dvidshub.net/video/548828/trx-split-squat",
   "CPT Matthew Holfinger"
  ]
 };

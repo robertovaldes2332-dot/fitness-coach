@@ -18,7 +18,7 @@ function rankGroups(groups,work,last,excluded=[]) {
   return groups.filter(g=>!excluded.includes(g)).sort((a,b)=>
     (work[a]||0)-(work[b]||0) || last[a]-last[b]);
 }
-const autoEligible=e=>!['arm-circles','trx-burpee','trx-side'].includes(e.id);
+const autoEligible=e=>!['arm-circles','trx-burpee','trx-side','trx-pushup','trx-plank'].includes(e.id);
 function weeklyOrder() {
   const work = recentWork(state.sessions,dayNumber(localDate()),byId);
   const last = Object.fromEntries(ROTATION.map(g=>[g,lastTrained(g)]));
@@ -47,6 +47,7 @@ function customize() {
   genMinutes=state.duration||45;
   genFocus='auto';
   draftPrefs=newPreferences();
+  draftPrefs.short=reducedDay();
   openGenerator();
 }
 function toggleGroup(group) {

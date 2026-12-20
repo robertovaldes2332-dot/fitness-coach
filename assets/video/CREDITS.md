@@ -55,6 +55,8 @@ Grabaciones de Goulart vía [wger](https://wger.de/). Originales, clips y fotogr
 - bench-press · [Goulart](https://wger.de/media/exercise-video/75/2cfbe1d5-69d0-402f-98c7-73206fe4b234.mp4) · [ficha 196](https://wger.de/api/v2/video/196/)
 - bench-press · [Goulart](https://wger.de/media/exercise-video/75/e0877b54-4a5a-483f-8783-173a836b6fba.mp4) · [ficha 197](https://wger.de/api/v2/video/197/)
 
+- cable-curl · [Goulart](https://wger.de/media/exercise-video/95/22181867-591a-4e3a-a548-f6ac18c1df8e.mp4) · [ficha 174](https://wger.de/api/v2/video/174/)
+
 ## DVIDS
 
 The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
@@ -87,3 +89,11 @@ The appearance of U.S. Department of War (DoW) visual information does not imply
 - db-single · [Dumbbell Single Leg Deadlift](https://www.dvidshub.net/video/548720/dumbbell-single-leg-deadlift) · CPT Matthew Holfinger
 - bench-press · [Dumbbell Bench Press](https://www.dvidshub.net/video/636920/dumbbell-bench-press) · CPT Matthew Holfinger
 - trx-burpee · [TRX Burpee](https://www.dvidshub.net/video/640264/trx-burpee) · CPT Matthew Holfinger
+- trx-chest · [TRX Chest Press](https://www.dvidshub.net/video/640266/trx-chest-press) · CPT Matthew Holfinger
+- trx-triceps · [TRX Tricep Press](https://www.dvidshub.net/video/640286/trx-tricep-press) · CPT Matthew Holfinger
+- trx-squat · [TRX Squat](https://www.dvidshub.net/video/548831/trx-squat) · CPT Matthew Holfinger
+- trx-pushup · [TRX Push Up](https://www.dvidshub.net/video/694423/trx-push-up) · CPT Matthew Holfinger
+- plank-hand · [Plank with Hand Raise](https://www.dvidshub.net/video/640233/plank-with-hand-raise) · CPT Matthew Holfinger
+- kb-lateral · [Kettlebell Lateral Lunge](https://www.dvidshub.net/video/549341/kettlebell-lateral-lunge) · CPT Matthew Holfinger
+- trx-plank · [TRX Plank on Elbow](https://www.dvidshub.net/video/642052/trx-plank-elbow) · CPT Matthew Holfinger
+- trx-split · [TRX Split Squat](https://www.dvidshub.net/video/548828/trx-split-squat) · CPT Matthew Holfinger

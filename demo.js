@@ -1,6 +1,14 @@
 // Demostración animada (dos fotos: posición inicial y movimiento), pasos y consejos de cada ejercicio.
 // TIPS: id -> [consejo, error común]. Todo ejercicio nuevo de CAT necesita su entrada aquí.
 const TIPS={
+'trx-chest':['Mantén las correas tensas.','Dejar caer la cadera.'],
+'trx-triceps':['Ajusta la inclinación con los pies.','Abrir demasiado los codos.'],
+'trx-squat':['Usa las asas como apoyo.','Tirar de las correas para levantarte.'],
+'trx-pushup':['Elige la flexión en el suelo si necesitas más estabilidad.','Arquear la espalda.'],
+'plank-hand':['Mantén la pelvis estable.','Rotar la cadera.'],
+'kb-lateral':['Mantén el pie apoyado al bajar.','Alejar la pesa del pecho.'],
+'trx-plank':['Usa una plancha en suelo si necesitas más estabilidad.','Dejar caer la pelvis.'],
+'trx-split':['Mantén el apoyo del pie delantero.','Impulsarte con los brazos.'],
 'trx-ham':['Mantén la pelvis estable.','Dejar caer la cadera.'],
 'lateral-lunge':['Mantén ambos pies apoyados al bajar.','Perder el apoyo del talón.'],
 'db-lateral':['Controla el descenso.','Balancear las pesas.'],

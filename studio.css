@@ -175,3 +175,49 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
 @media(max-width:360px){.trend-tabs{grid-template-columns:1fr 1fr}.trend-head h3{font-size:17px}.trend-head select{width:48%}}
 
 .anatomy [data-group]{cursor:pointer}
+
+/* Programa, evaluación y cierre de sesión */
+.course-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;padding:0 16px}
+.course-link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:66px;background:none;text-align:left;padding:13px 0;border:0;color:var(--ink)}
+.course-link:last-child{border-top:1px solid var(--line)}
+.course-link b{color:var(--accent);font-size:14px}
+.course-link:first-child b{font-size:28px}
+.course-link strong,.course-link small,.goal-option small,.finish-metrics small{display:block}
+.course-link strong{font-size:16px;letter-spacing:-.02em}
+.course-link small,.goal-option small,.finish-metrics small,.course-body p,.finish-note{font-size:13px;line-height:1.45;color:var(--muted)}
+.course-box progress,.course-banner progress{width:100%;height:9px;accent-color:var(--flame);margin-bottom:10px}
+.course-body fieldset{padding:0;border:0;margin:16px 0;min-width:0}
+.course-body legend,.course-body h3{font-size:16px;font-weight:750;padding:0;margin:6px 0}
+.goal-option,.daily-options span{display:block;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:13px;min-height:44px}
+.goal-option{width:100%;padding:12px 14px;text-align:left;margin:7px 0;font-size:16px}
+.goal-option[aria-pressed=true],.daily-options input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.daily-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.daily-options label{position:relative;cursor:pointer}
+.daily-options input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.daily-options input:focus-visible+span{outline:2px solid var(--ink)}
+.daily-options span{display:grid;place-items:center;font-size:14px;font-weight:650}
+.muscles-today{grid-template-columns:repeat(2,1fr)}
+.course-body .wide,.course-body details{margin-top:12px}
+.course-banner,.finish-hero{background:linear-gradient(120deg,#151519 45%,#542e23);color:white;padding:18px;border-radius:18px}
+.course-banner small,.finish-hero small{color:#ffa579;font-weight:750;letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+.course-banner h2,.finish-hero h2{margin:7px 0 12px;color:white;font-size:25px;letter-spacing:-.04em;line-height:1.07}
+.course-banner b,.course-steps small{font-size:13px}
+.course-steps>div{display:flex;gap:8px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:15px;font-weight:650}
+.course-steps span{display:grid;place-items:center;border-radius:50%;height:28px;width:28px;background:var(--paper)}
+.course-steps .current{color:var(--accent)}
+.course-steps small{margin-left:auto}
+.finish-hero{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.finish-hero p{margin:0;font-size:14px;color:#eee}
+.finish-ring{background:conic-gradient(var(--flame) var(--pct),#ffffff25 0);border-radius:50%;padding:6px;flex:none}
+.finish-ring b{display:grid;place-items:center;border-radius:50%;width:62px;height:62px;background:#19181c;font-size:19px}
+.finish-metrics{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.finish-metrics b{font-size:20px;font-variant-numeric:tabular-nums}
+.course-result,.finish-records{background:var(--accent-soft);border-radius:14px;font-size:14px;padding:14px;margin:12px 0}
+.finish-records h3,.course-result{color:var(--accent);font-weight:750}
+.finish-records p,.finish-records h3{margin:6px 0}
+.finish-group{display:grid;grid-template-columns:80px 1fr 24px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.finish-group i{background:linear-gradient(to right,var(--flame) var(--share),var(--line) 0);height:9px;border-radius:9px}
+.finish-group b{text-align:right}
+.course-body .check-save{position:sticky;bottom:0;z-index:2;box-shadow:0 8px 0 8px var(--surface)}
+.course-body .chips{gap:6px}
+.course-body .chip{padding-inline:9px;font-size:14px}

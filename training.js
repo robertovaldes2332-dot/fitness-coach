@@ -1,24 +1,30 @@
-let todayIds = [], todayKey = '';
+let todayIds = [], todayKey = '', renderedDay='';
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&page==='explore'&&!active&&renderedDay!==localDate())renderExplore();
+});
 function todayPanel() {
+  renderedDay=localDate();
   const hour = new Date().getHours();
   const greeting = hour < 6 || hour >= 19 ? 'Buenas noches' : hour < 12 ? 'Buenos días' : 'Buenas tardes';
-  const key = JSON.stringify([localDate(),restingGroups(),eqStatus,state.sessions.length,state.favorites,state.avoid,state.rest,state.warmup, state.duration]);
+  const p=programStep();
+  const scheduled=p&&!p.finished&&(!selected.length||courseDraft());
+  const key = JSON.stringify([localDate(),p?.id,p?.step,reducedDay(),restingGroups(),eqStatus,state.sessions.length,state.favorites,state.avoid,state.rest,state.warmup, state.duration]);
   if (todayKey !== key && !active) {
-    todayIds = generateIds(state.duration || 45, 'auto');
+    todayIds = p&&!p.finished?generateIds(p.minutes,p.focus,[],p.goal):generateIds(timeBudget(state.duration || 45,reducedDay()), 'auto');
     todayKey = key;
   }
   const ids = selected.length ? selected : todayIds;
   const current = active?.exercises[currentIndex(active)];
-  const title = current?.n || (!ids.length ? (restingGroups().length?'Revisa tus pausas':'Revisa el equipo') : selected.length ? 'Tu selección' : 'Entreno de hoy');
+  const title = current?.n || (!ids.length ? (restingGroups().length?'Revisa tus pausas':'Revisa el equipo') : scheduled ? p.name+' · '+FOCUS[p.focus][0] : selected.length ? 'Tu selección' : 'Entreno de hoy');
   const line = current ? 'En pausa · ' + current.sets.filter(s => s.done).length + ' de ' + current.sets.length + ' series'
     : ids.length ? [planMinutes(ids)+' min aprox.',ids.length+' ejercicios',warmupFor(ids)?.n].filter(Boolean).join(' · ') : restingGroups().length?'No hay grupos disponibles con los ajustes actuales.':'Marca los equipos que tienes libres.';
   const cover=clips[current?.id]?.[0]||[227,111,184,251,172,98,96,155].find(n=>ids.some(id=>clips[id]?.includes(n)))||227;
   return `<section class="hero today-card" style="--cover:url('${filmPath(cover,'jpg')}')"><div class="eyebrow">${greeting}, Roberto</div><h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(line)}</p>
     ${current?'':`<div class="focus-tags">${[...new Set(ids.map(id=>GROUPS[byId(id).g][0]))].map(n=>`<span>${n}</span>`).join('')}</div>`}
-    ${!current && state.strengthMode && state.strengthMode!=='classic'?`<p class="mode-line">${formats[state.strengthMode]}</p>`:''}<div class="hero-actions">
+    ${!current && (scheduled||state.strengthMode&&state.strengthMode!=='classic')?`<p class="mode-line">${scheduled?'Semana '+p.week+' · Sesión '+(p.slot+1)+' · '+formats[p.mode]:formats[state.strengthMode]}</p>`:''}<div class="hero-actions">
     ${active?'<button class="btn accent" onclick="resumeWorkout()">Continuar sesión</button>':
-      `<button class="btn accent" onclick="beginToday()">${selected.length?'Revisar selección':ids.length?'Empezar ahora':restingGroups().length?'Revisar descanso':'Ver equipo'}</button>
+      `<button class="btn accent" onclick="beginToday()">${selected.length?'Revisar selección':ids.length?(scheduled?'Revisar programa':'Empezar ahora'):restingGroups().length?'Revisar descanso':'Ver equipo'}</button>
        <button class="btn secondary" onclick="customize()">Personalizar</button>`}
     </div>
     <div class="quick-links">${active?'':'<button onclick="openCardioPicker()">Cardio guiado</button>'}
@@ -28,6 +34,8 @@ function beginToday() {
   if (selected.length) return openPlan();
   if(!todayIds.length&&restingGroups().length)return recoveryView();
   if (!todayIds.length || todayIds.some(id=>!isFree(byId(id)))) return go('equipment');
+  const p=programStep();
+  if(p&&!p.finished)return prepareCourse();
   selected = todayIds.slice();
   startDraft();
 }
@@ -71,22 +79,23 @@ function changeSets(delta) {
 const patterns = [
   'one-row cable-row trx-row two-db-row incline-row',
   'pulldown pullup one-pulldown chinup',
-  'bench-press incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
+  'bench-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
   'db-fly low-fly incline-fly cable-cross',
-  'db-squat goblet body-squat sumo-squat',
-  'lunge lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
+  'db-squat trx-squat goblet body-squat sumo-squat',
+  'lunge trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
   'rdl kb-rdl db-single single-kb-deadlift pullthrough',
   'floor-bridge single-bridge ball-bridge',
   'shoulder-press arnold',
   'lateral cable-lateral',
   'hammer cross-hammer',
   'db-curl cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
-  'rope-overhead overhead-single db-overhead-triceps lying-triceps',
+  'rope-overhead trx-triceps overhead-single db-overhead-triceps lying-triceps',
   'kickback triceps-cable-back one-cable-triceps rope-push',
   'med-twist ball-rotation woodchop',
   'ball-crunch cable-crunch',
   'ball-curl trx-ham',
   'side-plank trx-side',
+  'plank trx-plank plank-hand',
   'walk run jog'
 ].map(ids=>ids.split(' '));
 function sameMovement(a,b) {
@@ -115,7 +124,7 @@ function repeatSession(id) {
   const ids=session.exercises.filter(e=>e.done&&byId(e.id)&&e.r!==WARMUP_REPS).map(e=>e.id);
   if(!ids.length)return toast('Sin ejercicios compatibles para repetir.');
   if(selected.length&&!confirm('¿Reemplazar la selección actual?'))return;
-  delete state.planExcluded;
+  delete state.courseDraft;delete state.planExcluded;
   selected=ids;
   save();
   updateBuilder();

@@ -72,8 +72,8 @@ async function downloadRoutine(){
   downloadError='';
   try{
     if(!active&&!selected.length){
-      selected=ids;
-      if(!save()){selected=[];throw new Error('selection')}
+      selected=ids;pinCourse();
+      if(!save()){selected=[];delete state.courseDraft;throw new Error('selection')}
       refreshPage();
     }
     refreshDownloads();

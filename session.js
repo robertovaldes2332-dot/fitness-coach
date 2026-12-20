@@ -88,6 +88,7 @@ function finishSession() {
   finished.finished = true;
   finished.finishedAt = Date.now();
   finished.minutes = sessionMinutes(active, finished.finishedAt);
+  if(finished.course)finished.course.complete=courseCompleted(finished);
   state.sessions.push(finished);
   const sets = recorded.reduce((n,e) => n + e.sets.filter(s => s.done).length, 0);
   const {id,date,routine,minutes} = finished;
