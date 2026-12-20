@@ -1,0 +1,61 @@
+// Ejecutar con Playwright disponible y la copia local en el puerto 47862.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try {
+ const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ page.setDefaultTimeout(3000);
+ const errors=[];
+ page.on('pageerror',err=>{errors.push(err);console.error(err)});
+ page.on('dialog',d=>d.accept());
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ const active=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('fitcoach-v3-active')));
+ const shot=async name=>{
+   if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+name+'.png'});
+ };
+ await page.goto('http://127.0.0.1:47862/',{waitUntil:'domcontentloaded'});
+ await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+ await shot('inicio');
+ await click('Empezar ahora');
+ await click('Omitir cardio');
+ assert.equal((await active()).exercises[0].done,false);
+ await page.locator(".stepper").last().locator("button").last().click();
+ await click('Completar serie');
+ const saved=await active();
+ assert.equal(saved.exercises[1].done,false);
+ assert.equal(saved.exercises[1].status,'en curso');
+ await click('15 segundos más');
+ await shot('serie');
+ await click('Pausar entrenamiento');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await click('Continuar sesión');
+ assert.equal((await active()).cursor,1);
+ await page.getByText('Serie 2 de '+saved.exercises[1].sets.length,{exact:true}).waitFor();
+ await click('Deshacer serie 1');
+ await click('+ Serie');
+ await click('− Serie');
+ await click('Completar serie');
+ await click('Cerrar parcial');
+ for(let i=2;i<saved.exercises.length;i++)await click('Omitir');
+ assert.equal(await active(),null);
+ const data=await page.evaluate(()=>JSON.parse(localStorage.getItem('fitcoach')));
+ assert.equal(data.sessions[0].exercises[1].status,'parcial');
+ assert.equal(data.history[0].sets,1);
+ assert.ok(!data.rest);
+ await shot('historial');
+ await click('Inicio');
+ await click('Empezar ahora');
+ await page.getByLabel('Minutos realizados').fill('8');
+ await page.getByLabel('Minutos realizados').blur();
+ await click('Guardar minutos');
+ assert.equal((await active()).exercises[0].done,true);
+ await click('Pausar entrenamiento');
+ await page.context().setOffline(true);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await click('Continuar sesión');
+ assert.equal((await active()).cursor,1);
+ assert.deepEqual(errors,[]);
+ console.log('OK: cardio, serie parcial, pausa, recarga, deshacer, historial, descanso y reanudación offline');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

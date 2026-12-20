@@ -12,7 +12,7 @@ function todayPanel() {
   const title = current?.n || (!ids.length ? 'Revisa el equipo' : selected.length ? 'Tu selección' : 'Entreno de hoy');
   const line = current ? 'En pausa · ' + current.sets.filter(s => s.done).length + ' de ' + current.sets.length + ' series'
     : ids.length ? [planMinutes(ids)+' min aprox.',ids.length+' ejercicios',warmupFor(ids)?.n].filter(Boolean).join(' · ') : 'Marca los equipos que tienes libres.';
-  return `<section class="hero today"><div class="eyebrow">${greeting}, Roberto</div><h1>${escapeHtml(title)}</h1>
+  return `<section class="hero today-card"><div class="eyebrow">${greeting}, Roberto</div><h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(line)}</p>
     ${current?'':`<div class="focus-tags">${[...new Set(ids.map(id=>GROUPS[byId(id).g][0]))].map(n=>`<span>${n}</span>`).join('')}</div>`}
     <div class="hero-actions">
