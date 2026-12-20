@@ -35,7 +35,7 @@ function weekPreview() {
     for (const g of next) work[g]=(work[g]||0)+3;
   }
   return `<details class="week-preview"><summary>Plan flexible de la semana</summary>
-    <p>${remaining?'Prioridades orientativas según las series de los últimos 7 días y el equipo libre. Se recalculan tras cada sesión.':'Ya alcanzaste tu meta de días esta semana.'}</p>
+    <p>${remaining?'Prioridades orientativas según las series de los últimos 7 días y el equipo libre. La proyección supone tres series por grupo y se recalcula al guardar tu sesión.':'Ya alcanzaste tu meta de días esta semana.'}</p>
     ${rows.length?`<ol>${rows.join('')}</ol>`:remaining?'Revisa el equipo disponible.':''}</details>`;
 }
 function newPreferences() {

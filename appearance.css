@@ -34,3 +34,11 @@ dialog{color:var(--ink)}
 .week-preview p{font-size:14px}
 #omitGroups{padding:14px;border-radius:14px;background:var(--paper)}
 #omitGroups small{color:var(--muted)}
+.bests summary{font-weight:700;cursor:pointer}
+.bests p{font-size:14px}
+.best{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.best small,.body-grid small{display:block;margin-top:4px;color:var(--muted)}
+.best strong{color:var(--accent);white-space:nowrap}
+.body-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.body-grid button{background:var(--paper);border-radius:16px;padding:10px 0;border:1px solid var(--line)}
+.body-grid .muscle-art{width:88px;height:88px;margin:0 auto 8px}
