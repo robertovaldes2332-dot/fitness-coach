@@ -1,0 +1,28 @@
+#theme{font:inherit;font-size:13px;font-weight:650;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;min-height:40px;padding:0 10px}
+.navbtn svg{display:block;width:22px;height:22px;margin:0 auto 5px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
+.navbtn.on{color:var(--accent)}
+.navbtn.on svg{stroke-width:2.4}
+dialog{color:var(--ink)}
+.topin{gap:8px}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#101614;--surface:#1b2420;--ink:#eef4ef;--muted:#b2c0b8;--line:#36443d;
+  --accent:#bceb95;--accent-soft:#283e30;--shadow:0 12px 32px #0004;
+}
+[data-theme=dark] :is(.top,.workout-bar,.bottom,.modal-head){background:#101614f5;border-color:var(--line)}
+[data-theme=dark] .today-card{background:linear-gradient(120deg,#16372d,#254837);box-shadow:inset 0 0 0 1px #a1d7a329}
+[data-theme=dark] :is(.btn:not(.secondary),.chip.on,.week-days .on,.demo-tag,.photo .num,.rest .skip,.builder .btn){color:#102117}
+[data-theme=dark] .today-card .btn.secondary{color:white}
+[data-theme=dark] :is(.seg,.week-days span:not(.on),.progress,.kind){background:#303c35;color:var(--muted)}
+[data-theme=dark] :is(.notice,.tip:not(.warn),.cardio-next small){color:#d7eedb}
+[data-theme=dark] :is(.tip.warn,.status.busy,.toggle.busy,.z3 .cardio-targets div,.z4 .cardio-targets div){background:#482e23;color:#ffcfb6;border-color:#83503d}
+[data-theme=dark] :is(.z3,.z4) .cardio-targets :is(small,span){color:#ffcfb6}
+[data-theme=dark] .set-table input{background:var(--paper);color:var(--ink)}
+[data-theme=dark] :is(.rest,.builder,.toast){background:#25372e;border:1px solid #537061}
+[data-theme=dark] .rest button:not(.skip){background:#40564b}
+[data-theme=dark] .muscle-art{background:#252e29}
+[data-theme=dark] .muscle-art img{filter:brightness(.84)}
+[data-theme=dark] .chip.on{background:var(--accent);border-color:var(--accent)}
+[data-theme=dark] .demo{background:#273a30}
+[data-theme=dark] .btn.secondary:not(.today-card *){color:var(--ink)}
+@media(max-width:360px){.today-card .hero-actions .btn{flex-basis:100%}.series-fields{grid-template-columns:1fr}.builder{padding-inline:10px;gap:5px}.builder .btn{padding-inline:10px}}
