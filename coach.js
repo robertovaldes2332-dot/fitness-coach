@@ -88,8 +88,9 @@ function suggestion(e,prior){
 function setHint(e,i,tip){const before=e.sets.slice(0,i).reverse().find(s=>s.done);const def=byId(e.id);return{w:!usesWeight(def)?'':before&&before.w!==''?before.w:tip?tip.w:'',r:before&&before.r!==''?before.r:repRange(e.r)[0]??''}}
 function markSet(i,checked){
   const e=active.exercises[workoutIndex],s=e.sets[i],hint=setHint(e,i,suggestion(e,previousFor(e.n)));
-  s.done=checked;if(checked){if(s.w==='')s.w=hint.w;if(s.r===''&&e.cat!=='cardio')s.r=hint.r}
-  e.done=e.sets.some(x=>x.done);save();renderWorkout();
+  if(checked&&e.cat==='cardio'&&!(Number(s.r)>0)){toast('Indica los minutos realizados');renderWorkout();return}
+  e.closed=false;s.done=checked;if(checked){if(s.w==='')s.w=hint.w;if(s.r===''&&e.cat!=='cardio')s.r=hint.r}
+  syncExercise(e);save();renderWorkout();
   if(checked&&e.cat!=='cardio'&&active.exercises.some(x=>x.sets.some(y=>!y.done)))startRest();else stopRest();
 }
 
@@ -100,7 +101,7 @@ function startRest(){
   const el=document.getElementById('rest');el.innerHTML=`<div><small>Descanso</small><strong id="restTime"></strong></div><button onclick="changeRest(-15)" aria-label="15 segundos menos">−15</button><button onclick="changeRest(15)" aria-label="15 segundos más">+15</button><button class="skip" onclick="stopRest()">Saltar</button>`;el.classList.remove('hidden');document.body.classList.add('resting');drawRest();
 }
 function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){stopRest();beep();toast('Descanso terminado. ¡Siguiente serie!');return}document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
-function changeRest(d){const now=restSeconds(),next=Math.min(300,Math.max(15,now+d));state.rest=next;save();restEnd+=(next-now)*1000;drawRest()}
+function changeRest(d){restEnd=Math.min(Date.now()+300000,restEnd+d*1000);drawRest()}
 function stopRest(){clearInterval(restTick);restTick=null;document.getElementById('rest').classList.add('hidden');document.body.classList.remove('resting')}
 function beep(){if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!audioCtx)return;[0,.25].forEach(t=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),at=audioCtx.currentTime+t;o.frequency.value=880;g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+.2);o.connect(g).connect(audioCtx.destination);o.start(at);o.stop(at+.2)})}
 async function keepAwake(){if(wakeLock||!navigator.wakeLock||document.hidden)return;try{const lock=await navigator.wakeLock.request('screen');if(!isPlainWorkoutOpen()){lock.release();return}wakeLock=lock;lock.addEventListener('release',()=>{if(wakeLock===lock)wakeLock=null})}catch(e){}}

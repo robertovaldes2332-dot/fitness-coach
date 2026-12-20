@@ -58,7 +58,7 @@ function startCardio(){
   const{id,key,cfg}=cardioSetup;state.cardio={...(state.cardio||{}),[key]:{...cfg}};
   if(!active)active={id:crypto.randomUUID(),date:localDate(),routine:'Cardio guiado',startedAt:Date.now(),finished:false,exercises:[]};
   let i=active.exercises.findIndex(e=>e.id===id);if(i<0){active.exercises.push(makeExercise(id));i=active.exercises.length-1}
-  workoutIndex=i;active.exercises[i].run={key,cfg:{...cfg},segs:cardioSegments(cfg).segs,elapsed:0};
+  resumeClock(active);workoutIndex=i;active.exercises[i].run={key,cfg:{...cfg},segs:cardioSegments(cfg).segs,elapsed:0};
   save();detail.close();refreshPage();renderWorkout();openCardioPlayer(true);
 }
 function resumeCardio(){openCardioPlayer(true)}
@@ -94,7 +94,7 @@ function leaveCardio(){storeCardio();cardio.from=null;hush();save();closeCardioP
 function endCardio(){if(cardio.from)pauseCardio();if(cardioElapsed()<30){if(confirm('Llevas menos de 30 segundos, así que no se registrará. ¿Salir?')){delete cardio.e.run;save();closeCardioPlayer()}return}if(confirm('¿Terminar el cardio y guardar el tiempo que llevas?'))finishCardio(false)}
 function finishCardio(full){
   const{e,run}=cardio,total=run.segs.reduce((n,s)=>n+s.s,0),seconds=Math.min(total,cardioElapsed()),minutes=Math.max(1,Math.round(seconds/60));
-  e.sets[0]={...e.sets[0],r:minutes,done:true};e.done=true;e.program=`${CARDIO_PROGRAMS[run.cfg.program][0]} · ${LEVELS[run.cfg.level]}`;delete e.run;save();
+  e.sets[0]={...e.sets[0],r:minutes,done:true};e.closed=false;syncExercise(e);e.program=`${CARDIO_PROGRAMS[run.cfg.program][0]} · ${LEVELS[run.cfg.level]}`;delete e.run;save();
   if(full){tone(880,.2);tone(1175,.5,.25);say(`Cardio terminado. Hiciste ${minutes===1?'un minuto':minutes+' minutos'}. ¡Buen trabajo!`)}else hush();
   closeCardioPlayer();toast(`Cardio guardado: ${minutes} min`);
 }
