@@ -44,7 +44,7 @@ function openGenerator(){
   const next=groupsFor('auto').slice(0,3).map(g=>GROUPS[g][0]).join(', ');
   openSheet('Crear mi entreno',`<div class="detail-body"><h2>¿Cuánto tiempo tienes?</h2>${chips([20,30,45,60].map(m=>[m,m+' min']),genMinutes,"genMinutes=$V;openGenerator()")}<h3>Enfoque</h3>${chips(Object.entries(FOCUS).map(([k,v])=>[k,v[0]]),genFocus,"genFocus='$V';openGenerator()")}<p class="notice">${genFocus==='auto'?`Empieza por lo que llevas más tiempo sin entrenar: ${next}.`:'Solo usa el equipo que tienes marcado como libre.'}</p><button class="btn accent wide" onclick="createPlan()">Crear entreno</button></div>`);
 }
-function createPlan(){const ids=generateIds(genMinutes,genFocus);if(!ids.length){toast('No hay ejercicios con el equipo libre');return}if(selected.length&&!confirm('Esto reemplaza los ejercicios que ya habías elegido. ¿Continuar?'))return;selected=ids;save();refreshPage();openPlan(true)}
+function createPlan(){const ids=generateIds(genMinutes,genFocus);if(!ids.length){toast('No hay ejercicios con el equipo libre');return}if(selected.length&&!confirm('Esto reemplaza los ejercicios que ya habías elegido. ¿Continuar?'))return;state.duration=genMinutes;selected=ids;save();refreshPage();openPlan(true)}
 function refreshPage(){if(page==='explore')renderExplore();else updateBuilder()}
 
 // ---------- Plan antes de empezar ----------

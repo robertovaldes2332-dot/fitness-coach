@@ -21,3 +21,27 @@
 .guide{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.guide h3{margin:0;font-size:20px;letter-spacing:-.03em}.tip{background:var(--accent-soft);color:#2f4836;border-radius:16px;padding:13px 15px;font-size:14px;line-height:1.45;margin-bottom:8px}.tip b{display:block;font-size:12px;margin-bottom:2px}.tip.warn{background:#f4e8e2;color:#7d4329}.guide .source{min-height:44px;padding-top:8px}.detail-body .guide{border:0;margin:0;padding:8px 0}
 .detail-demo{padding:0 14px}.detail-demo .demo{margin-bottom:0}
 #storageWarning{position:fixed;top:0;z-index:9999;background:#9f2918;color:white;padding:14px;width:100%}
+.today{background:linear-gradient(130deg,#18382e,#285546);color:white;border-radius:26px;padding:clamp(20px,4vw,38px);margin:18px 0}
+.today .eyebrow,.today p{color:#d6e6d9}
+.today h1{font-size:clamp(32px,7vw,56px);margin:12px 0}
+.today .btn.accent{background:#cdf39e;color:#15392b}
+.today .btn.secondary{background:transparent;color:white;border-color:#ffffff55}
+.today .hero-actions .btn{min-width:0;padding-inline:14px}
+.focus-tags,.quick-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.focus-tags span{font-size:12px;padding:6px 10px;background:#ffffff19;border-radius:14px}
+.quick-links{justify-content:space-between;margin-top:6px}
+.quick-links button{background:none;color:inherit;font-size:14px;font-weight:600;min-height:44px;border:none;padding:0 4px}
+.series{padding:16px;border-radius:20px;background:var(--surface)}
+.series-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:10px;margin:12px 0}
+.series label,.all-sets{font-size:14px;font-weight:600}
+.stepper{margin-top:6px;display:flex;align-items:center;background:var(--paper);border-radius:14px}
+.stepper input,.stepper button{color:inherit;font-size:21px;font-weight:700;min-width:0;width:100%;padding:0;border:none;background:none;text-align:center;min-height:48px;appearance:textfield}
+.stepper input::-webkit-inner-spin-button{appearance:none}
+.stepper button{flex:0 0 40px;color:var(--accent)}
+.series select,.manual{border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--paper);font-size:16px}
+.manual{width:100px;margin:0 0 18px}
+.all-sets summary{padding:16px 0;cursor:pointer}
+.workout-bar{z-index:4}
+.workout-main h1{font-size:28px}
+.workout-main{padding-top:14px}
+.wo-actions .btn{padding-inline:10px}
