@@ -1,12 +1,14 @@
 // Al publicar cambios: subir VERSION aquí y los ?v= de index.html (deben coincidir).
-const VERSION='8-5',CACHE='mi-coach-v'+VERSION;
-const SHELL=['./','./index.html',`./appearance.js?v=${VERSION}`,`./appearance.css?v=${VERSION}`,`./modern.css?v=${VERSION}`,`./demo.js?v=${VERSION}`,`./session.js?v=${VERSION}`,`./guided.js?v=${VERSION}`,`./coach.js?v=${VERSION}`,`./cardio.js?v=${VERSION}`,`./planner.js?v=${VERSION}`,`./training.js?v=${VERSION}`,`./progress.js?v=${VERSION}`,`./clips.js?v=${VERSION}`,`./studio.js?v=${VERSION}`,`./studio.css?v=${VERSION}`,`./rest.js?v=${VERSION}`,`./modern.js?v=${VERSION}`,'./manifest.webmanifest','./icon-192.png','./icon-512.png',...['biceps','triceps','pecho','espalda','hombros','piernas','gluteos','core','cardio'].map(name=>`./assets/muscles/${name}.webp`)];
+const VERSION='8-6',CACHE='mi-coach-v'+VERSION;
+const SHELL=['./','./index.html',`./appearance.js?v=${VERSION}`,`./appearance.css?v=${VERSION}`,`./modern.css?v=${VERSION}`,`./demo.js?v=${VERSION}`,`./session.js?v=${VERSION}`,`./guided.js?v=${VERSION}`,`./coach.js?v=${VERSION}`,`./cardio.js?v=${VERSION}`,`./planner.js?v=${VERSION}`,`./training.js?v=${VERSION}`,`./progress.js?v=${VERSION}`,`./clips.js?v=${VERSION}`,`./studio.js?v=${VERSION}`,`./studio.css?v=${VERSION}`,`./rest.js?v=${VERSION}`,`./media-sizes.js?v=${VERSION}`,`./offline.js?v=${VERSION}`,`./modern.js?v=${VERSION}`,'./manifest.webmanifest','./icon-192.png','./icon-512.png',...['biceps','triceps','pecho','espalda','hombros','piernas','gluteos','core','cardio'].map(name=>`./assets/muscles/${name}.webp`)];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('mi-coach-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
   const url=new URL(event.request.url);
-  if(url.href.startsWith(self.registration.scope+'assets/video/')&&url.pathname.endsWith('.mp4')){
+  if(url.href.startsWith(self.registration.scope+'assets/video/')&&/\.(mp4|jpg)$/.test(url.pathname)){
+    // La descarga explícita comprueba y guarda la respuesta completa en su propia caché.
+    if(event.request.headers.has('X-Coach-Download'))return;
     event.respondWith(videoResponse(event.request));
     return;
   }
@@ -21,7 +23,13 @@ self.addEventListener('fetch',event=>{
 async function videoResponse(request){
   const store=await caches.open(CACHE);
   const url=request.url;
-  let full=await store.match(url);
+  let full=await (await caches.open('routine-fitcoach-media')).match(url) || await store.match(url);
+  if(!url.endsWith('.mp4')){
+    if(full)return full;
+    const response=await fetch(request);
+    if(response.ok)try{await store.put(url,response.clone())}catch{}
+    return response;
+  }
   if(!full){
     full=await fetch(url);
     if(full.status!==200||!full.headers.get('content-type')?.startsWith('video/'))return full;

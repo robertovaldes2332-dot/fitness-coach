@@ -94,3 +94,9 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
 #restMedia .no-media{color:#ffaf8b;font-weight:650}
 .resting #workout{background:var(--paper);box-shadow:0 22px 0 var(--paper)}
 .resting .workout-main>.wo-actions+.notice{display:none}
+.media-box{display:grid;gap:9px;margin:14px 0;padding:15px 16px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px}
+.media-box span,.media-box small,.media-box details,.media-box .remove-media{color:var(--muted);font-size:13px;line-height:1.45}
+.media-box strong:before{content:'↓';color:var(--accent);margin-right:8px}
+.media-box progress{width:100%;accent-color:var(--accent)}
+.media-box .remove-media{background:none;padding:9px;border:0;text-decoration:underline}
+.media-box summary{cursor:pointer;padding:4px 0}

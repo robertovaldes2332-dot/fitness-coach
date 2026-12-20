@@ -8,7 +8,7 @@ function clipCard(e){
 }
 function filmShelf(){
   const list=clipList();
-  const first=['hammer','goblet','plank','trx-row','swing','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
+  const first=['hammer','trx-curl','goblet','med-twist','swing','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
   return `<section class="studio"><div class="studio-head"><h2>Técnica en video</h2><button onclick="allFilms()">Ver los ${list.length} ›</button></div>
     <div class="reel">${first.map(id=>clipCard(byId(id))).join('')}</div>
     <small class="credit"><a href="assets/video/CREDITS.md" target="_blank" rel="noopener">Fuentes · Goulart / wger y DVIDS</a></small></section>`;
@@ -23,6 +23,8 @@ function filterFilms(query){
   document.getElementById('films').innerHTML=results.map(clipCard).join('')||'<p>Sin videos para esta búsqueda.</p>';
 }
 const variations={
+  'rear-fly':'La demostración se realiza sentado, con el torso inclinado sobre los muslos.',
+  'db-squat':'El video muestra la variante con las mancuernas a la altura de los hombros.',
   'squat-jump':'El video muestra la variante con las manos detrás de la cabeza.',
   'front-raise':'En el video se elevan ambos brazos juntos.',
   'swing':'La demostración utiliza las dos manos.',

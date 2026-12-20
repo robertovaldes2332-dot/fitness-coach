@@ -32,6 +32,14 @@ Grabaciones de Goulart vía [wger](https://wger.de/). Originales, clips y fotogr
 - cable-cross · [Goulart](https://wger.de/media/exercise-video/1691/d6f679ac-5ab1-489b-97e5-2425d4606698.MP4) · [ficha 126](https://wger.de/api/v2/video/126/)
 - front-raise · [Goulart](https://wger.de/media/exercise-video/256/3883f9b7-fa88-40b5-8d55-8e30b4c7da73.mp4) · [ficha 121](https://wger.de/api/v2/video/121/)
 - db-curl · [Goulart](https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4) · [ficha 224](https://wger.de/api/v2/video/224/)
+- rear-fly · [Goulart](https://wger.de/media/exercise-video/82/4ed0996f-7dcc-49b6-bb17-71a39e29e3bc.mp4) · [ficha 187](https://wger.de/api/v2/video/187/)
+- rear-fly · [Goulart](https://wger.de/media/exercise-video/82/9f73d70f-3a98-4217-8721-1497b033e224.mp4) · [ficha 186](https://wger.de/api/v2/video/186/)
+- cable-lateral · [Goulart](https://wger.de/media/exercise-video/349/c4f0a4e3-fac5-427e-952e-32f68f759730.mp4) · [ficha 183](https://wger.de/api/v2/video/183/)
+- cable-row · [Goulart](https://wger.de/media/exercise-video/1117/b81d062c-e1ce-461d-8c1e-c7761e97a14d.mp4) · [ficha 106](https://wger.de/api/v2/video/106/)
+- straight-pulldown · [Goulart](https://wger.de/media/exercise-video/1726/5225e2d2-7491-46d6-8fe4-935dadee9342.mp4) · [ficha 108](https://wger.de/api/v2/video/108/)
+- lying-triceps · [Goulart](https://wger.de/media/exercise-video/245/aa9632d2-91b1-4d6a-a07e-926a312a93c6.mp4) · [ficha 236](https://wger.de/api/v2/video/236/)
+- kickback · [Goulart](https://wger.de/media/exercise-video/655/ccc244f4-5963-40f0-9135-b215c3b173cb.mp4) · [ficha 249](https://wger.de/api/v2/video/249/)
+- shoulder-press · [Goulart](https://wger.de/media/exercise-video/567/ef747529-03d3-4cf1-8054-681b6913df44.mp4) · [ficha 189](https://wger.de/api/v2/video/189/)
 
 ## DVIDS
 
@@ -50,3 +58,8 @@ The appearance of U.S. Department of War (DoW) visual information does not imply
 - pushup · [Follow Me Fitness Normal Base Push-Up](https://www.dvidshub.net/video/590723/follow-me-fitness-normal-base-push-up) · Sgt David Delgadillo
 - trx-row · [TRX Low Row](https://www.dvidshub.net/video/640277/trx-low-row) · CPT Matthew Holfinger
 - squat-jump · [Prisoner Squat Jump](https://www.dvidshub.net/video/549351/prisoner-squat-jump) · CPT Matthew Holfinger
+- trx-curl · [TRX Bicep Curls](https://www.dvidshub.net/video/640262/trx-bicep-curls) · CPT Matthew Holfinger
+- db-squat · [Dumbbell Squat](https://www.dvidshub.net/video/549336/dumbbell-squat) · CPT Matthew Holfinger
+- med-twist · [Med Ball Russian Twist](https://www.dvidshub.net/video/692500/med-ball-russian-twist) · CPT Matthew Holfinger
+- arm-circles · [Arm Circles](https://www.dvidshub.net/video/551356/arm-circles) · CPT Matthew Holfinger
+- incline-press · [Dumbbell Incline Bench Press](https://www.dvidshub.net/video/636927/dumbbell-incline-bench-press) · CPT Matthew Holfinger

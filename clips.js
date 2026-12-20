@@ -14,7 +14,9 @@ const clips = {
   194
  ],
  "incline-press": [
-  200
+  200,
+  6369270,
+  6369271
  ],
  "db-fly": [
   85
@@ -29,10 +31,12 @@ const clips = {
   104
  ],
  "cable-row": [
-  105
+  105,
+  106
  ],
  "straight-pulldown": [
-  107
+  107,
+  108
  ],
  "pullup": [
   244
@@ -47,14 +51,17 @@ const clips = {
   140
  ],
  "lying-triceps": [
-  141
+  141,
+  236
  ],
  "kickback": [
-  97
+  97,
+  249
  ],
  "shoulder-press": [
   111,
-  112
+  112,
+  189
  ],
  "lateral": [
   184
@@ -115,6 +122,26 @@ const clips = {
  ],
  "squat-jump": [
   5493510
+ ],
+ "rear-fly": [
+  187,
+  186
+ ],
+ "cable-lateral": [
+  183
+ ],
+ "trx-curl": [
+  6402620,
+  6402621
+ ],
+ "db-squat": [
+  5493360
+ ],
+ "med-twist": [
+  6925000
+ ],
+ "arm-circles": [
+  5513560
  ]
 };
 const publicFilms = {
@@ -176,6 +203,34 @@ const publicFilms = {
  ],
  "5493510": [
   "https://www.dvidshub.net/video/549351/prisoner-squat-jump",
+  "CPT Matthew Holfinger"
+ ],
+ "6402620": [
+  "https://www.dvidshub.net/video/640262/trx-bicep-curls",
+  "CPT Matthew Holfinger"
+ ],
+ "6402621": [
+  "https://www.dvidshub.net/video/640262/trx-bicep-curls",
+  "CPT Matthew Holfinger"
+ ],
+ "5493360": [
+  "https://www.dvidshub.net/video/549336/dumbbell-squat",
+  "CPT Matthew Holfinger"
+ ],
+ "6925000": [
+  "https://www.dvidshub.net/video/692500/med-ball-russian-twist",
+  "CPT Matthew Holfinger"
+ ],
+ "5513560": [
+  "https://www.dvidshub.net/video/551356/arm-circles",
+  "CPT Matthew Holfinger"
+ ],
+ "6369270": [
+  "https://www.dvidshub.net/video/636927/dumbbell-incline-bench-press",
+  "CPT Matthew Holfinger"
+ ],
+ "6369271": [
+  "https://www.dvidshub.net/video/636927/dumbbell-incline-bench-press",
   "CPT Matthew Holfinger"
  ]
 };
