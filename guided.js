@@ -65,13 +65,13 @@ function toggleStrengthVoice(){
 }
 function afterStrengthSet() {
   const step=nextStep(active,workoutIndex);
-  if(!step){stopRest();strengthCue('Última serie registrada. Puedes terminar.');return}
+  if(!step){stopRest();strengthCue('Última serie registrada. Puedes terminar.'+encouragement());return}
   if(step.rest) {
     startRest();
-    strengthCue('Descansa '+restSeconds()+' segundos. Después, '+nextLabel());
+    strengthCue('Descansa '+restSeconds()+' segundos. Después, '+nextLabel()+'.'+encouragement());
   } else {
     stopRest();
-    strengthCue('Sigue con '+nextLabel());
+    strengthCue('Sigue con '+nextLabel()+'.'+encouragement());
   }
 }
 function followStep() {
@@ -92,7 +92,7 @@ function guidedNext(e) {
 function cueText(e,series){
   const count=series||e.sets.findIndex(s=>!s.done)+1;
   const intro=e.n+'. '+(count?'Serie '+count+' de '+e.sets.length+'. ':'');
-  if(e.cat==='cardio'||!count)return intro;
+  if(e.cat==='cardio'||!count||state.cueStyle==='brief')return intro;
   const target=String(e.r).replace(/[–-]/g,' a ').replace(/(\d)\s*s\b/,'$1 segundos').replace(/ por lado/,'');
   const side=String(e.r).includes('por lado')?' por lado':'';
   return intro+target+(amountLabel(e.r)==='Reps'?' repeticiones':'')+side+'. '+
@@ -113,9 +113,10 @@ function voiceSettings(){
   openSheet('Entrenador por voz',`<div class="detail-body cal-body">
     ${supported?`<p>Guía en español para las series de fuerza. El cardio conserva su propio control de voz.</p>
     ${[['strengthVoice','Activar guía de fuerza'],['voiceTechnique','Consejo al empezar el ejercicio'],['voiceCountdown','Aviso a 10 segundos del final del descanso']].map(([key,label])=>`<label class="voice-choice">${label}<input type="checkbox" ${(key==='voiceCountdown'?state[key]!==false:state[key])?'checked':''} onchange="setSpeechOption('${key}',this.checked)"></label>`).join('')}
-    <label class="voice-choice">Velocidad<select onchange="setSpeechOption('voiceRate',+this.value)">${[[.85,'Pausada'],[1,'Normal'],[1.15,'Rápida']].map(([r,label])=>`<option value="${r}" ${(state.voiceRate||1)===r?'selected':''}>${label}</option>`).join('')}</select></label>
+    ${trainerFields()}<label class="voice-choice">Velocidad<select onchange="setSpeechOption('voiceRate',+this.value)">${[[.85,'Pausada'],[1,'Normal'],[1.15,'Rápida']].map(([r,label])=>`<option value="${r}" ${(state.voiceRate||1)===r?'selected':''}>${label}</option>`).join('')}</select></label>
     <button class="btn accent wide" onclick="say('Curl martillo. Serie uno de tres. Diez a doce repeticiones.',true)">Probar voz</button>
     <p>La voz depende del dispositivo. Para usarla sin conexión, prueba antes una voz española instalada. Mantén la app en primer plano.</p>`:'<p>La voz no está disponible en este navegador. Las indicaciones seguirán en pantalla.</p>'}</div>`);
+  if(supported)listVoices();
 }
 function setSpeechOption(key,value){
   state[key]=value;save();

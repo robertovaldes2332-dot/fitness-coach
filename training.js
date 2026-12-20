@@ -8,9 +8,9 @@ function todayPanel() {
   const greeting = hour < 6 || hour >= 19 ? 'Buenas noches' : hour < 12 ? 'Buenos días' : 'Buenas tardes';
   const p=programStep();
   const scheduled=p&&!p.finished&&(!selected.length||courseDraft());
-  const key = JSON.stringify([localDate(),p?.id,p?.step,reducedDay(),restingGroups(),eqStatus,state.sessions.length,state.favorites,state.avoid,state.rest,state.warmup, state.duration]);
+  const key = JSON.stringify([localDate(),p?.id,p?.step,state.profile,reducedDay(),restingGroups(),eqStatus,state.sessions.length,state.favorites,state.avoid,state.rest,state.warmup, state.duration]);
   if (todayKey !== key && !active) {
-    todayIds = p&&!p.finished?generateIds(p.minutes,p.focus,[],p.goal):generateIds(timeBudget(state.duration || 45,reducedDay()), 'auto');
+    todayIds = p&&!p.finished?generateIds(p.minutes,p.focus,[],p.goal):generateIds(timeBudget(state.duration || 45,reducedDay()), 'auto',[],state.profile?.goal);
     todayKey = key;
   }
   const ids = selected.length ? selected : todayIds;
@@ -77,20 +77,20 @@ function changeSets(delta) {
 }
 
 const patterns = [
-  'one-row cable-row trx-row two-db-row incline-row',
-  'pulldown pullup one-pulldown chinup',
-  'bench-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
-  'db-fly low-fly incline-fly cable-cross',
+  'one-row v-row cable-row trx-row two-db-row incline-row',
+  'pulldown incline-pulldown pullup one-pulldown chinup',
+  'bench-press incline-cable-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
+  'db-fly incline-cable-fly low-fly incline-fly cable-cross',
   'db-squat trx-squat goblet body-squat sumo-squat',
-  'lunge trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
+  'lunge weighted-walk trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
   'rdl kb-rdl db-single single-kb-deadlift pullthrough',
   'floor-bridge single-bridge ball-bridge',
   'shoulder-press arnold',
   'lateral cable-lateral',
-  'hammer cross-hammer',
+  'hammer rope-hammer cross-hammer',
   'db-curl cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
   'rope-overhead trx-triceps overhead-single db-overhead-triceps lying-triceps',
-  'kickback triceps-cable-back one-cable-triceps rope-push',
+  'kickback bar-push triceps-cable-back one-cable-triceps rope-push',
   'med-twist ball-rotation woodchop',
   'ball-crunch cable-crunch',
   'ball-curl trx-ham',

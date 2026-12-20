@@ -108,6 +108,7 @@ function finishSession() {
     }
     return;
   }
+  autoSnapshot();
   document.getElementById('workout').classList.add('hidden');
   go('history');
   showSession(id,true);

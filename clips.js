@@ -50,7 +50,8 @@ const clips = {
   244
  ],
  "rope-push": [
-  136
+  136,
+  137
  ],
  "one-cable-triceps": [
   138,
@@ -242,6 +243,31 @@ const clips = {
  "calf": [
   191,
   192
+ ],
+ "rope-hammer": [
+  134,
+  223
+ ],
+ "bar-push": [
+  135,
+  175
+ ],
+ "incline-cable-press": [
+  160
+ ],
+ "incline-pulldown": [
+  165
+ ],
+ "v-row": [
+  166,
+  167,
+  168
+ ],
+ "incline-cable-fly": [
+  86
+ ],
+ "weighted-walk": [
+  209
  ]
 };
 const publicFilms = {

@@ -42,7 +42,7 @@ function generateIds(minutes,focus,excluded=[],goal=null){
   const candidates=CAT.filter(e=>groups.includes(e.g)&&autoEligible(e)&&isFree(e)&&!avoid.has(e.n));
   const goalBonus=e=>goal==='strength'&&COMPOUND.has(e.id)&&usesWeight(e)?2:
     goal==='fitness'&&e.eq.includes('body')?4:goal==='muscle'&&usesWeight(e)&&!COMPOUND.has(e.id)&&used[e.g]?2:0;
-  const score=e=>goalBonus(e)+(difficult.has(e.id)?-6:0)+(COMPOUND.has(e.id)&&!used[e.g]?3:0)+(fav.has(e.n)?2:0)-(recent.has(e.id)?2:0)+Math.random();
+  const score=e=>(state.profile?.film&&clips[e.id]?2:0)+goalBonus(e)+(difficult.has(e.id)?-6:0)+(COMPOUND.has(e.id)&&!used[e.g]?3:0)+(fav.has(e.n)?2:0)-(recent.has(e.id)?2:0)+Math.random();
   // Primero se reparte el trabajo entre grupos menos recientes. Limitar las repeticiones
   // del mismo grupo evita que un filtro deje toda la sesión en un único músculo.
   for(const light of [false,true]){

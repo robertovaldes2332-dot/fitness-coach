@@ -70,6 +70,19 @@ Grabaciones de Goulart vía [wger](https://wger.de/). Originales, clips y fotogr
 - front-raise · [Goulart](https://wger.de/media/exercise-video/256/c45375e3-e0a6-4d1b-ac0d-0364c97e399f.mp4) · [ficha 80](https://wger.de/api/v2/video/80/)
 - front-raise · [Goulart](https://wger.de/media/exercise-video/256/d89c8ebc-60dc-49ac-a10d-fdfb6e14ee9f.mp4) · [ficha 170](https://wger.de/api/v2/video/170/)
 
+- rope-hammer · [Goulart](https://wger.de/media/exercise-video/275/aa8b1e86-f7ab-45c1-8bc7-19275b47cacb.mp4) · [ficha 134](https://wger.de/api/v2/video/134/)
+- rope-hammer · [Goulart](https://wger.de/media/exercise-video/275/380b6f5a-73ca-4a8f-afaa-1cca5740599c.mp4) · [ficha 223](https://wger.de/api/v2/video/223/)
+- bar-push · [Goulart](https://wger.de/media/exercise-video/660/8dd24e01-ea03-4140-9ffd-361f74ebe38f.MP4) · [ficha 135](https://wger.de/api/v2/video/135/)
+- bar-push · [Goulart](https://wger.de/media/exercise-video/660/be6eded8-0bbb-4590-8240-07fc3f1fee36.MP4) · [ficha 175](https://wger.de/api/v2/video/175/)
+- incline-cable-press · [Goulart](https://wger.de/media/exercise-video/1660/af97b9ee-c20c-48d1-9618-c660cf9627c3.MP4) · [ficha 160](https://wger.de/api/v2/video/160/)
+- incline-pulldown · [Goulart](https://wger.de/media/exercise-video/1138/2000c007-1e08-4999-9515-da5b84f277b9.mp4) · [ficha 165](https://wger.de/api/v2/video/165/)
+- v-row · [Goulart](https://wger.de/media/exercise-video/1928/8548f3aa-ea45-46ed-99d0-ebdf1b5c2dd1.mp4) · [ficha 166](https://wger.de/api/v2/video/166/)
+- v-row · [Goulart](https://wger.de/media/exercise-video/1928/d8be6b5f-b1c1-4ba2-9f78-2b9ac23556bb.mp4) · [ficha 167](https://wger.de/api/v2/video/167/)
+- v-row · [Goulart](https://wger.de/media/exercise-video/1928/15baaad5-e272-4c98-8141-ad4d07ed6fee.mp4) · [ficha 168](https://wger.de/api/v2/video/168/)
+- incline-cable-fly · [Goulart](https://wger.de/media/exercise-video/1690/b1e020da-fd83-4953-b3b0-248cdfae675b.MP4) · [ficha 86](https://wger.de/api/v2/video/86/)
+- weighted-walk · [Goulart](https://wger.de/media/exercise-video/206/bbf28534-6771-4bb3-934a-e8a7cb7961b8.mp4) · [ficha 209](https://wger.de/api/v2/video/209/)
+- rope-push · [Goulart](https://wger.de/media/exercise-video/1900/007caf9d-6be0-4e9e-8b72-577a666d23e5.MP4) · [ficha 137](https://wger.de/api/v2/video/137/)
+
 ## DVIDS
 
 The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.

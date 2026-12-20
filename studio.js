@@ -8,7 +8,7 @@ function clipCard(e){
 }
 function filmShelf(){
   const list=clipList();
-  const first=['hammer','rope-overhead','calf','front-raise','rear-fly','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
+  const first=['hammer','rope-hammer','incline-cable-press','v-row','weighted-walk','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
   return `<section class="studio"><div class="studio-head"><h2>Técnica en video</h2><button onclick="allFilms()">Ver los ${list.length} ›</button></div>
     <div class="reel">${first.map(id=>clipCard(byId(id))).join('')}</div>
     <small class="credit"><a href="assets/video/CREDITS.md" target="_blank" rel="noopener">Fuentes · Goulart / wger y DVIDS</a></small></section>`;
@@ -63,12 +63,13 @@ function otherTake(btn){
   const box=btn.closest('.film');
   const e=byId(box.dataset.id);
   box.outerHTML=filmBlock(e,(Number(box.dataset.take)+1)%clips[e.id].length);
-  if(!detail.open)playGymFilm();
+  if(!detail.open){gymFocus(active.exercises[workoutIndex]);playGymFilm()}
 }
 function showPhotos(btn){
   const box=btn.closest('.film');
   const e=byId(box.dataset.id);
-  box.outerHTML=`<div class="still">${photoBlock(e)}<button class="btn small secondary" onclick="this.parentNode.outerHTML=filmBlock(byId('${e.id}'))">Volver al video</button></div>`;
+  box.outerHTML=`<div class="still">${photoBlock(e)}<button class="btn small secondary" onclick="this.parentNode.outerHTML=filmBlock(byId('${e.id}'));if(!detail.open){gymFocus(active.exercises[workoutIndex]);playGymFilm()}">Volver al video</button></div>`;
+  if(!detail.open)gymFocus(active.exercises[workoutIndex]);
 }
 function filmError(v){
   const box=v.closest('.film');

@@ -1,6 +1,13 @@
 // Demostración animada (dos fotos: posición inicial y movimiento), pasos y consejos de cada ejercicio.
 // TIPS: id -> [consejo, error común]. Todo ejercicio nuevo de CAT necesita su entrada aquí.
 const TIPS={
+'rope-hammer':['Mantén los codos junto al torso.','Balancear la espalda.'],
+'bar-push':['Deja los hombros estables.','Impulsar la barra con el torso.'],
+'incline-cable-press':['Apoya la espalda en el banco.','Perder el control al bajar.'],
+'incline-pulldown':['Conserva el contacto con el respaldo.','Levantar el pecho para tomar impulso.'],
+'v-row':['Mantén la espalda estable.','Balancear el torso para tirar.'],
+'incline-cable-fly':['Conserva una ligera flexión de codos.','Convertir la apertura en un press.'],
+'weighted-walk':['Mantén estable el torso.','Juntar los pies en una misma línea.'],
 'trx-chest':['Mantén las correas tensas.','Dejar caer la cadera.'],
 'trx-triceps':['Ajusta la inclinación con los pies.','Abrir demasiado los codos.'],
 'trx-squat':['Usa las asas como apoyo.','Tirar de las correas para levantarte.'],

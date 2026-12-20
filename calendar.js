@@ -16,7 +16,7 @@ function dayButton(d,chosen,mini=false){
 }
 function weekStrip(){
   const d=todayNumber(),m=mondayOf(d);
-  return `<section class="agenda-strip"><button class="agenda-title" onclick="openCalendar()"><span>${calName(d,{weekday:'long',day:'numeric',month:'long'})}</span><b>Calendario ›</b></button>
+  return `<section class="agenda-strip"><button class="agenda-title" onclick="openCalendar()"><span>${state.profile?.name?escapeHtml(state.profile.name)+' · ':''}${calName(d,{weekday:'long',day:'numeric',month:'long'})}</span><b>Calendario ›</b></button>
     <div class="date-grid">${Array.from({length:7},(_,i)=>dayButton(m+i,d,true)).join('')}</div>
     ${plannedDay(d)&&dateStatus(d)!=='done'?`<button class="day-note" onclick="openCalendar()">${agendaLabel[plannedDay(d)]} para hoy · Editar</button>`:''}</section>`;
 }
