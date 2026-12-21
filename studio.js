@@ -8,7 +8,7 @@ function clipCard(e){
 }
 function filmShelf(){
   const list=clipList();
-  const first=['hammer','iso-row','plate-pull','machine-shoulder','machine-lateral','machine-rear','machine-row','machine-chest','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
+  const first=['hammer','bar-row','bar-curl','bar-rdl','standing-curl','bar-hip','dips','calf-seat','assist-pull','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
   return `<section class="studio"><div class="studio-head"><h2>Técnica en video</h2><button onclick="allFilms()">Ver los ${list.length} ›</button></div>
     <div class="reel">${first.map(id=>clipCard(byId(id))).join('')}</div>
     <small class="credit"><a href="assets/video/CREDITS.md" target="_blank" rel="noopener">Fuentes · Goulart / wger y DVIDS</a></small></section>`;
@@ -44,7 +44,7 @@ function filmBlock(e,index=0){
     <div class="film-tools"><button onclick="setSpeed(this)" aria-label="Cámara lenta" aria-pressed="false">1×</button>
       ${ids.length>1?`<button onclick="otherTake(this)">Toma ${index+1}/${ids.length} ↻</button>`:''}
       <button onclick="showPhotos(this)">Fotos</button>
-      <button onclick="filmCredits(this)">Créditos</button></div>
+      <button onclick="filmCredits(this)">Créditos</button><button class="expand-film" title="Pantalla completa" aria-label="Pantalla completa" onclick="expandFilm(this)">⛶</button></div>
     ${variations[e.id]?`<p class="variant">${variations[e.id]}</p>`:''}
     <p hidden class="credit">${clipCredit(n)}</p>
     </div>`;
@@ -115,4 +115,73 @@ function toggleGym(){
   document.getElementById('workout').scrollTop=0;
   if(state.gymMode)playGymFilm();
   else document.querySelector('#workout video')?.pause();
+}
+
+// Un visor sobre la página mantiene los controles cuando el navegador no admite Fullscreen.
+function expandFilm(button){
+  const film=button.closest('.film'),id=film.dataset.id,def=byId(id);
+  const original=film.querySelector('video'),wasPlaying=!original.paused;
+  const exercise=film.closest('#workout')&&!restTick?active?.exercises[workoutIndex]:null;
+  const index=exercise?.sets.findIndex(s=>!s.done);
+  const viewer=document.createElement('dialog');
+  viewer.id='cinema';
+  viewer.setAttribute('aria-label','Video a pantalla completa');
+  viewer.innerHTML=`<div class="screen">
+    <video muted loop playsinline aria-label="Demostración ampliada"></video>
+    <div class="screen-head"><button aria-label="Salir de pantalla completa">×</button><div><small>${GROUPS[def.g][0]}</small><strong>${escapeHtml(def.n)}</strong></div></div>
+    <div class="screen-panel"><div class="screen-tools">
+    <button data-cmd="play">Pausa</button><button data-cmd="speed">1×</button>
+    ${clips[id].length>1?'<button data-cmd="angle">Toma</button>':''}
+    <button data-cmd="reset" aria-label="Reiniciar video">↻</button></div></div>
+    <div class="screen-error" role="status"></div></div>`;
+  document.body.append(viewer);
+  const screen=viewer.firstElementChild,v=screen.querySelector('video');
+  const cmd=name=>screen.querySelector('[data-cmd="'+name+'"]');
+  let take=Number(film.dataset.take),rate=original.playbackRate;
+  original.pause();
+  function play(){v.play().catch(()=>{cmd('play').textContent='Reproducir'})}
+  function load(at=0){
+    screen.querySelector('.screen-error').textContent='';
+    if(cmd('angle'))cmd('angle').textContent='Toma '+(take+1)+'/'+clips[id].length;
+    v.poster=filmPath(clips[id][take],'jpg');
+    v.src=filmPath(clips[id][take]);
+    v.onloadedmetadata=()=>{v.currentTime=Math.min(at,v.duration);v.playbackRate=rate};
+    play();
+  }
+  v.onplay=()=>cmd('play').textContent='Pausa';
+  v.onpause=()=>cmd('play').textContent='Reproducir';
+  v.onerror=()=>screen.querySelector('.screen-error').textContent='Video no disponible. Prueba otra toma o vuelve a la guía.';
+  v.onclick=()=>screen.classList.toggle('clear-screen');
+  cmd('play').onclick=()=>v.paused?play():v.pause();
+  cmd('reset').onclick=()=>{v.currentTime=0;play()};
+  cmd('speed').onclick=()=>{
+    rate=rate===1?.5:1;v.playbackRate=rate;
+    cmd('speed').textContent=rate===1?'1×':'0,5×';
+  };
+  cmd('speed').textContent=rate===1?'1×':'0,5×';
+  if(cmd('angle'))cmd('angle').onclick=()=>{take=(take+1)%clips[id].length;load()};
+  async function close(record=false){
+    if(!viewer.open)return;
+    if(document.fullscreenElement===screen)await document.exitFullscreen().catch(()=>{});
+    if(!viewer.open)return;
+    v.pause();
+    if(take===Number(film.dataset.take)&&original.readyState)original.currentTime=v.currentTime;
+    viewer.close();viewer.remove();
+    if(record&&exercise===active?.exercises[workoutIndex]&&!exercise.sets[index].done)markSet(index,true);
+    else if(wasPlaying&&original.isConnected&&!restTick)original.play().catch(()=>{});
+  }
+  if(exercise?.id===id&&index>=0&&!guidedNext(exercise)){
+    const set=exercise.sets[index],hint=setHint(exercise,index,suggestion(exercise,previousFor(def.n)));
+    const w=displayWeight(set.w===''?hint.w:set.w),r=set.r||hint.r;
+    const summary='Serie '+(index+1)+'/'+exercise.sets.length+' · '+(w?w+' '+state.unit+' × ':'')+r+' '+amountLabel(exercise.r).toLowerCase();
+    const finish=document.createElement('button');
+    finish.className='screen-set';
+    finish.textContent=summary+' · Completar ✓';
+    finish.onclick=()=>close(true);
+    screen.querySelector('.screen-panel').append(finish);
+  }
+  viewer.oncancel=e=>{e.preventDefault();close()};
+  screen.querySelector('.screen-head button').onclick=()=>close();
+  viewer.showModal();load(original.currentTime);
+  if(document.fullscreenEnabled&&screen.requestFullscreen)screen.requestFullscreen().catch(()=>{});
 }

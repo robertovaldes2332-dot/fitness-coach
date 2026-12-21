@@ -1,6 +1,14 @@
 // Demostración animada (dos fotos: posición inicial y movimiento), pasos y consejos de cada ejercicio.
 // TIPS: id -> [consejo, error común]. Todo ejercicio nuevo de CAT necesita su entrada aquí.
 const TIPS={
+'bar-row':['Mantén fijo el ángulo del torso.','Balancear la espalda.'],
+'bar-curl':['Mantén los codos junto al cuerpo.','Impulsar la cadera.'],
+'bar-rdl':['Mantén la barra cerca del cuerpo.','Redondear la espalda.'],
+'standing-curl':['Mantén la cadera estable.','Girar la pelvis.'],
+'bar-hip':['Conserva el apoyo de ambos pies.','Arquear la zona lumbar.'],
+'dips':['Mantén el cuerpo estable.','Balancear las piernas.'],
+'calf-seat':['Haz una pausa arriba.','Rebotar al bajar.'],
+'assist-pull':['Mantén el tronco estable.','Impulsarte con las rodillas.'],
 'iso-row':['Mantén el pecho apoyado.','Impulsarte hacia atrás.'],
 'plate-pull':['Controla el retorno.','Balancear la espalda.'],
 'machine-shoulder':['Conserva el contacto con el respaldo.','Arquear la espalda.'],

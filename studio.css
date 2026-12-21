@@ -438,3 +438,31 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
  .workout-bar>b{font-size:12px}
 }
 @media(max-width:350px){.workout-bar .gym-toggle,.workout-bar .ask-coach,.workout-bar .exit{padding-inline:6px;font-size:11px}}
+
+.film-tools .expand-film{margin-left:0;padding:0;width:38px;font-size:22px;min-height:40px}
+.film-tools button:nth-last-child(2){margin-left:auto}
+#cinema{position:fixed;inset:0;padding:0;margin:0;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#030405;color:white;border-radius:0;overflow:hidden}
+#cinema::backdrop{background:black}
+.screen,.screen video{display:block;width:100%;height:100%;object-fit:contain;background:#030405}
+.screen{position:relative}
+.screen button{background:#202228e8;color:#fff;min-height:44px;min-width:44px;padding:0 14px;border:1px solid #ffffff33;border-radius:26px;font-weight:750;font-size:14px}
+.screen-head,.screen-panel{position:absolute;left:0;right:0;display:flex;gap:12px;align-items:center;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.screen-head{top:0;background:linear-gradient(#000b,transparent);padding-block:calc(14px + env(safe-area-inset-top)) 26px}
+.screen-head button{font-size:26px}
+.screen-head small{display:block;color:#ff995b;text-transform:uppercase;font-weight:850;letter-spacing:.1em;font-size:11px}
+.screen-head strong{font-size:clamp(19px,5vw,26px);letter-spacing:-.04em;line-height:1.05;text-shadow:0 1px 5px black}
+.screen-panel{bottom:0;background:linear-gradient(transparent,#000b);padding-block:28px calc(16px + env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:center}
+.screen-tools{display:flex;gap:5px;justify-content:center}
+.screen .screen-set{background:#ff783a;color:#181312;min-height:48px;border:0;font-size:15px}
+.screen-error{position:absolute;top:42%;padding:15px;background:#18191b}
+.screen-error:empty,.clear-screen .screen-panel,.clear-screen .screen-head{display:none}
+@media(max-width:380px){.screen-tools button{padding:0 10px;font-size:13px}.film-tools{gap:2px}.film-tools button{padding:0 5px}}
+@media(orientation:portrait){.screen .screen-set{width:min(100%,400px)}}
+.ai-config{background:var(--paper);padding:12px 14px;border-radius:15px;font-size:14px}
+.ai-config summary,.ai-config a{color:var(--accent);font-weight:750}
+.ai-config p{font-size:13px;line-height:1.4}
+.ai-config input{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.ai-config button{display:block;margin-top:10px;padding:11px 12px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.ai-config[open]~#thread{max-height:18dvh}
+.gym .film-tools .expand-film,.workout .film-tools .expand-film{font-size:21px;line-height:1;padding:0 3px;min-width:36px}
+.talk:has(.ai-config[open])>:is(#thread,.talk-options,form,.talk-clear){display:none}

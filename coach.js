@@ -9,7 +9,7 @@ let genMinutes=45,genFocus='auto',swapTarget=null,restEnd=0,restTick=null,audioC
 const byId=id=>CAT.find(e=>e.id===id);
 const isFree=e=>e.eq.every(k=>eqStatus[k]);
 const restSeconds=()=>state.rest||60;
-const usesWeight=e=>e.eq.some(k=>['isoRow','platePull','vertical','latRaise','reverseFly','rowSeat','chestPress','preacher','abduct','adduct','prone','seated','press'].includes(k))||['mancuernas','poleas','kettlebell','medball'].some(k=>e.eq.includes(k));
+const usesWeight=e=>e.eq.some(k=>['barbell','standingCurl','calfSeat','isoRow','platePull','vertical','latRaise','reverseFly','rowSeat','chestPress','preacher','abduct','adduct','prone','seated','press'].includes(k))||['mancuernas','poleas','kettlebell','medball'].some(k=>e.eq.includes(k));
 const amountLabel=r=>/min/.test(r)?'Min':/\d\s*s\b/.test(r)?'Seg':'Reps';
 const repRange=r=>(String(r).match(/\d+/g)||[]).map(Number);
 const dayNumber=str=>{const m=String(str||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):null};

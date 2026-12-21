@@ -96,10 +96,13 @@ async function backupView(){
     <details><summary>Copias automáticas locales</summary><p>Últimos tres guardados de sesión en este navegador. Se pierden si borras sus datos. Al recuperar se combinan los registros.</p><div id="restorePoints">Consultando…</div></details>
     <h3>Nube automática</h3>
     <p id="cloudStatus" role="status"></p>
-    <div id="cloudControls" hidden><button class="btn secondary wide" onclick="scheduleCloud(0)">Actualizar historial</button>
+    <div id="cloudControls" hidden>
+    <label class="account-check"><input type="checkbox" id="cloudPersonal" onchange="togglePersonal(this)">Sincronizar perfil y programa</label>
+    <small>Incluye nombre, nivel, objetivo, video preferente, días, duración, unidad y programa activo. Actívalo en cada dispositivo. Los avances se calculan a partir del historial. Si hay conflictos, pulsa Actualizar ahora. Desactivarlo no borra la copia remota.</small>
+    <button class="btn secondary wide" onclick="resolveNow()">Actualizar ahora</button>
     <button class="btn secondary wide" onclick="forgetCloud()">Desconectar y borrar claves</button></div>
     <details id="gitSetup"><summary>Conectar GitHub privado</summary>
-    <p>Usa la clave de copia de arriba en todos tus dispositivos. El historial se guarda cifrado en fitness-coach-cloud. GitHub conserva versiones anteriores. No se sincronizan eliminaciones, videos ni ajustes.</p>
+    <p>Usa la clave de copia de arriba en todos tus dispositivos. El historial se guarda cifrado en fitness-coach-cloud. GitHub conserva versiones anteriores. Tras conectar, puedes activar el perfil y el programa. No se replican eliminaciones del historial ni videos.</p>
     <p><a rel="noopener noreferrer" target="_blank" href="https://github.com/settings/personal-access-tokens/new?name=Mi%20Coach&amp;contents=write">Crear token en GitHub ↗</a> · Elige Only select repositories → fitness-coach-cloud y Contents → Read and write. Usa una fecha de caducidad.</p>
     <label>Token de GitHub<input id="gitToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
     <small>Solo para dispositivos personales. Este navegador recordará las claves cifradas para sincronizar al abrir, al guardar y al recuperar conexión. Puedes revocar el token en GitHub.</small>
@@ -200,17 +203,19 @@ async function syncDav(raw,user,secret,password,host,automatic=false,remember=fa
   }else if(res.status!==404)throw Error('No se pudo leer el historial · HTTP '+res.status);
   const merged=incoming?combineHistory(historyOnly(state),incoming):historyOnly(state);
   if(!host.isConnected)return;
-  if(automatic&&incoming&&sameHistory(historyOnly(incoming),merged)){
+  const transfer=personalTransfer(incoming,automatic);
+  if(automatic&&incoming&&sameHistory(historyOnly(incoming),merged)&&equalSetting(incoming.personal,transfer.payload)){
     if(JSON.stringify(historyOnly(state))!==JSON.stringify(merged))applyCopy(incoming);
-    return 'Al día';
+    transfer.finish();return 'Al día';
   }
-  const body=await protect({...merged,scope:'history'},password);
+  const body=await protect({...merged,personal:transfer.payload,scope:'history'},password);
   if(!host.isConnected)return;
   const put=await request({method:'PUT',headers:{...headers,...condition,'Content-Type':'application/json'},body});
   if(put.status===412)throw Error('Otro dispositivo cambió el archivo. Vuelve a sincronizar.');
   if(!put.ok)throw Error('No se pudo guardar el historial · HTTP '+put.status);
   if(!host.isConnected)return;
   const added=incoming&&JSON.stringify(historyOnly(state))!==JSON.stringify(merged)?applyCopy(incoming):0;
+  transfer.finish();
   return 'Sincronización completa · '+sessionCount(merged.sessions.length)+' en el servidor · '+added+(added===1?' nueva aquí.':' nuevas aquí.');
 }
 

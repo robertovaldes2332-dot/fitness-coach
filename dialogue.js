@@ -47,12 +47,14 @@ function readChat(text,prior){
 }
 function coachTalk(reset=false){
   const ex=active?.exercises[workoutIndex];
+  if(reset)pendingAI?.abort();
   if(reset||!talk||talk.context!==(ex?.id||'home')){
     talk={context:ex?.id||'home',prefs:{minutes:timeBudget(state.duration||45,reducedDay()),focus:[],skip:[],block:[],only:[],video:false},rows:[],ids:[]};
   }
   const samples=ex?['¿Cómo lo hago?','¿Qué sigue?','¿Qué hice antes?','Cambiar ejercicio']:['25 min sin poleas','Solo mancuernas','Sin piernas','¿Cómo voy esta semana?'];
   openSheet('Hablar con Coach',`<div class="detail-body talk">
-    <div class="talk-tag">EN ESTE DISPOSITIVO · SIN CONEXIÓN NECESARIA</div>
+    <div class="talk-tag">${inferenceKey?'COACH · IA EN LÍNEA':'COACH LOCAL · FUNCIONA SIN CONEXIÓN'}</div>
+    ${aiControls()}
     <div id="thread" role="log" aria-live="polite"></div>
     <div class="talk-options">${samples.map(q=>`<button onclick="chatAnswer(this.textContent)">${q}</button>`).join('')}</div>
     <form onsubmit="event.preventDefault();chatAnswer(this.words.value);this.reset()"><input name="words" aria-label="Mensaje para Coach" maxlength="240" placeholder="Escribe a Coach…" autocomplete="off"><button aria-label="Enviar mensaje">↑</button></form>
@@ -67,10 +69,20 @@ function drawChat(){
   log.scrollTop=log.scrollHeight;
 }
 function chatAnswer(raw){
-  const text=raw.trim();if(!text)return;
+  const text=raw.trim();if(!text||pendingAI)return;
+  if(/(?:hf_|github_pat_|ghp_|sk-)[a-z0-9_]{8,}/i.test(text)){
+    talk.rows.push([false,'No compartas claves en el chat. Usa el campo de configuración.']);drawChat();return;
+  }
   talk.rows.push([true,text]);talk.action='';
   const reply=answerCoach(plain(text));
-  talk.rows.push([false,reply]);drawChat();
+  const useAI=inferenceKey&&navigator.onLine&&!/dolor|lesion|mareo|me duele/.test(plain(text));
+  if(!useAI||talk.action||!reply.startsWith('Prueba con'))talk.rows.push([false,reply]);
+  if(inferenceKey&&!navigator.onLine)talk.rows.push([false,'Sin conexión · respuesta local.']);
+  drawChat();
+  if(useAI){
+    document.querySelectorAll('.talk form input,.talk form button,.talk-options button').forEach(b=>b.disabled=true);
+    askModel(text,reply.startsWith('Prueba con')?'':reply);
+  }
 }
 function answerCoach(q){
   if(/dolor|lesion|mareo|me duele/.test(q))return 'No puedo evaluar síntomas ni adaptar una rutina por una lesión. Consulta a un profesional antes de continuar.';
@@ -120,4 +132,69 @@ function useChat(){
   if(selected.length&&!confirm('¿Reemplazar tu selección actual por esta rutina libre?'))return;
   state.noWarmupPlan=talk.noWarm;selected=talk.ids.slice();state.planExcluded=talk.prefs.skip.slice();delete state.courseDraft;
   save();refreshPage();openPlan();
+}
+
+// La clave de inferencia vive solo en esta pestaña y no se mezcla con la nube.
+let inferenceKey='',pendingAI;
+function aiControls(){
+  return `<details class="ai-config"><summary>${inferenceKey?'IA activa · Qwen':'Activar IA generativa'}</summary>
+    <p>Hugging Face y su proveedor recibirán tus mensajes desde la activación, respuestas recientes, objetivo, nivel, resumen semanal, ejercicios y la respuesta local, que puede incluir tus últimas cargas. No adjuntamos el nombre del perfil ni el historial completo. Evita datos sensibles. Puede haber costes según tu cuenta.</p>
+    ${inferenceKey?'<button onclick="stopAI()">Desactivar IA y olvidar token</button>':`<a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">Crear token de Hugging Face ↗</a>
+    <p>Elige Fine-grained y únicamente Make calls to Inference Providers. La clave se olvida al recargar.</p>
+    <input id="aiToken" type="password" autocomplete="off" aria-label="Token de inferencia" placeholder="hf_…" spellcheck="false" autocapitalize="none">
+    <button onclick="startAI()">Aceptar y activar IA</button><small role="status"></small>`}
+    </details>`;
+}
+function startAI(){
+  const field=document.getElementById('aiToken');
+  if(!/^hf_[a-zA-Z0-9]{10,}$/.test(field.value.trim())){
+    field.parentElement.querySelector('small').textContent='Revisa el token de inferencia.';return;
+  }
+  inferenceKey=field.value.trim();field.value='';
+  talk.aiTurns=[];coachTalk();
+}
+function stopAI(){
+  pendingAI?.abort();inferenceKey='';talk.aiTurns=[];coachTalk();
+}
+document.getElementById('detail').addEventListener('close',()=>{
+  pendingAI?.abort();
+  const input=document.getElementById('aiToken');if(input)input.value='';
+});
+async function askModel(text,local){
+  const chat=talk,thread=document.getElementById('thread');
+  const pending=document.createElement('div');
+  pending.className='reply';pending.textContent='Consultando a Coach…';
+  thread.append(pending);thread.scrollTop=thread.scrollHeight;
+  const req=new AbortController();pendingAI=req;
+  const timeout=setTimeout(()=>req.abort(),30000);
+  const s=weekStats(),ex=active?.exercises[workoutIndex];
+  const context={objetivo:state.profile?.goal,nivel:state.profile?.level,
+    semana:{dias:s.days.size,meta:s.goal,minutos:s.minutes,series:s.sets},
+    actual:ex?{nombre:byId(ex.id).n,pasos:byId(ex.id).steps,series:ex.sets.length,hechas:ex.sets.filter(set=>set.done).length}:null,
+    propuesta:chat.ids.map(id=>byId(id).n),respuestaLocal:local};
+  const messages=[
+    {role:'system',content:'Eres Coach, asistente de entrenamiento. Habla en español natural, en menos de 85 palabras. Explica y responde a la pregunta con los datos adjuntos. Si existe una propuesta local, respétala y explica su lógica sin repetir la lista. Nunca digas que has cambiado registros. No inventes cargas ni datos. No diagnostiques, no prescribas tratamientos ni aconsejes seguir con dolor. Si hay síntomas deriva a un profesional. No solicites secretos.'},
+    ...(chat.aiTurns||[]).slice(-6),{role:'user',content:JSON.stringify({pregunta:text,contexto:context})}];
+  try{
+    const res=await fetch('https://router.huggingface.co/v1/chat/completions',{
+      method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:req.signal,
+      headers:{Authorization:'Bearer '+inferenceKey,'Content-Type':'application/json'},
+      body:JSON.stringify({model:'Qwen/Qwen3-30B-A3B-Instruct-2507',messages,temperature:0.35,max_tokens:360})
+    });
+    if(!res.ok)throw Error(String(res.status));
+    const reply=(await res.json()).choices?.[0]?.message?.content?.trim();
+    if(!reply)throw Error();
+    if(!inferenceKey||req.signal.aborted||talk!==chat)return;
+    chat.aiTurns=[...(chat.aiTurns||[]),{role:'user',content:text},{role:'assistant',content:reply}].slice(-6);
+    chat.rows.push([false,'IA · '+reply.slice(0,1800)]);
+  }catch(error){
+    if(thread.isConnected&&detail.open&&inferenceKey&&talk===chat){
+      const issue=['401','403'].includes(error.message)?'Revisa el permiso del token.':['402','429'].includes(error.message)?'Revisa la cuota del proveedor.':'Comprueba la conexión o inténtalo después.';
+      chat.rows.push([false,'IA no disponible. '+issue+' Sigo en modo local.']);
+      inferenceKey='';
+    }
+  }finally{
+    clearTimeout(timeout);if(pendingAI===req)pendingAI=null;
+    if(thread.isConnected&&detail.open&&talk===chat)coachTalk();
+  }
 }

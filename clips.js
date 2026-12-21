@@ -323,6 +323,39 @@ const clips = {
  ],
  "machine-chest": [
   87
+ ],
+ "bar-row": [
+  93,
+  94,
+  95
+ ],
+ "bar-curl": [
+  130,
+  131,
+  225
+ ],
+ "bar-rdl": [
+  181,
+  182
+ ],
+ "standing-curl": [
+  214,
+  215
+ ],
+ "bar-hip": [
+  245,
+  246
+ ],
+ "dips": [
+  64,
+  239,
+  240
+ ],
+ "calf-seat": [
+  190
+ ],
+ "assist-pull": [
+  243
  ]
 };
 const publicFilms = {
