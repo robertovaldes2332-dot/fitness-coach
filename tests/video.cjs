@@ -13,7 +13,7 @@ const assert=require('node:assert/strict');
  await page.goto(url,{waitUntil:'domcontentloaded'});
  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
- await page.getByText('Beta 9.5').waitFor();
+ await page.getByText('Beta 9.6').waitFor();
  await page.waitForFunction(()=>[...document.querySelectorAll('.reel img')].slice(0,3).every(i=>i.naturalWidth>0));
  await shot('inicio84');
  await click('Ver los 102 ›');

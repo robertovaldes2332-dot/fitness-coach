@@ -41,3 +41,13 @@ test('tendencia separa semanas, omite series pendientes, tiempo y cardio en volu
  assert.equal(rows[1].sets,4);
  assert.equal(rows[1].effort/rows[1].rated,7);
 });
+test('lunes de pecho y bíceps, martes rojo, miércoles amarillo, jueves verde',()=>{
+ const x=env(),monday=dayNumberForTest('2026-12-14');
+ function dayNumberForTest(date){return Date.parse(date)/86400000}
+ x.state.sessions=[{date:'2026-12-14',exercises:['hammer','bench-press'].map(id=>({id,sets:[{done:true},{done:false}]}))}];
+ for(const [n,color] of ['red','red','yellow','green'].entries()){
+   const s=x.trainingSignals(x.state.sessions,monday+n,id=>x.CAT.find(e=>e.id===id));
+   for(const g of ['biceps','pecho']){assert.equal(x.recoveryTone(s[g].age),color);assert.equal(s[g].last,1)}
+   assert.equal(x.recoveryTone(s.espalda.age),'none');
+ }
+});

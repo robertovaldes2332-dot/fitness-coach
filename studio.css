@@ -503,3 +503,24 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
 #backupCenter [hidden]{display:none!important}
 .guided-cloud #gitSetup summary{display:none}
 .guided-cloud #gitSetup a{display:block;margin:14px 0;color:var(--accent);font-size:16px;font-weight:800}
+
+.body-map{background:radial-gradient(ellipse at 50% 35%,#222c3a,#11151c 75%);color:#f6f8fa;padding:14px;border-radius:23px;border:1px solid #303945;margin:0 0 14px}
+.body-map .anatomy{height:clamp(285px,40dvh,410px);margin:10px auto 0}
+.recovery .anatomy{height:clamp(172px,26dvh,260px)}
+.anatomy [data-group]{cursor:pointer;stroke-linejoin:round}
+.anatomy [data-group]:hover{stroke:#fff;fill-opacity:1}
+.body-map .map-key{color:#e2e8f1;margin:12px auto;display:grid;grid-template-columns:1fr 1fr;max-width:292px;font-size:13px;gap:8px}
+.body-map .map-key span:before,.age-chip:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--tone,#ff5967)}
+.body-map .map-key span:nth-child(2){--tone:#ffd04f}
+.body-map .map-key span:nth-child(3){--tone:#43da99}
+.body-map .map-key span:nth-child(4){--tone:#818da3}
+.body-map strong{display:block;border-top:1px solid #ffffff20;padding-top:12px;font-size:15px;line-height:1.4}
+.body-map p{color:#c3ccdb;font-size:13px;margin:7px 0;line-height:1.42}
+.map-dates{display:flex;gap:3px;padding:3px;background:#090c11;border-radius:16px}
+.map-dates button,.all-regions{border:none;background:none;flex:1;font-size:13px;font-weight:700;min-height:40px;padding:3px;color:#d2daea;border-radius:13px}
+.map-dates [aria-pressed=true]{color:#11151c;background:#ff803f}
+.all-regions{background:#293141;color:white;width:100%;min-height:44px;margin-top:4px}
+.age-chip{display:block;font-size:13px;margin-top:5px;font-weight:650}
+.age-chip:before{box-shadow:0 0 0 1px #0002}
+@media(max-width:365px){.body-map{padding:10px}.body-map .map-key{font-size:12px}.map-dates button{font-size:12px}}
+.green-plan{background:#43da99;border:none;border-radius:13px;min-height:46px;padding:8px;width:100%;color:#092319;font-size:14px;font-weight:800;margin:5px 0}
