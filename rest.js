@@ -9,7 +9,7 @@ function restTargets(session,index){
   }
   return options;
 }
-let restFolded=false;
+let restFolded=false,restSpan=60;
 function pausePreview(){
   const video=document.querySelector('#rest video');
   if(video){video.pause();video.removeAttribute('src');video.load()}
@@ -35,6 +35,9 @@ function showRestPreview(option=0){
   const toggle=document.getElementById('restFold');
   if(!host)return;
   document.getElementById('restNext').textContent=nextLabel();
+  const hint=e.sets.find(s=>!s.done);
+  const info=document.getElementById('restPlan');
+  info.textContent=hint?[GROUPS[byId(e.id).g][0],e.r+' '+(amountLabel(e.r)==='Reps'?'reps':''),hint.w>0?displayWeight(hint.w)+' '+state.unit:''].filter(Boolean).join(' · '):'';
   toggle.textContent=restFolded?'Mostrar':'Ocultar';
   toggle.setAttribute('aria-expanded',String(!restFolded));
   const tabs=document.getElementById('restTabs');
@@ -74,11 +77,11 @@ function renderRest(){
   resumeAfterRest=!!current&&!current.paused;
   const el=document.getElementById('rest');
   pausePreview();
-  restFolded=false;
+  restFolded=false;restSpan=restSeconds();
   el.innerHTML=`<section class="rest-heading"><div><small>A continuación</small><b id="restNext"></b></div>
       <button id="restFold" aria-controls="restViewer" onclick="foldRest()"></button></section>
-    <section id="restViewer"><section id="restTabs"></section><b id="laterName"></b><section id="restMedia"></section></section>
-    <div><small>Descanso</small><strong id="restTime"></strong></div>
+    <section id="restViewer"><section id="restTabs"></section><b id="laterName"></b><span id="restPlan"></span><section id="restMedia"></section></section>
+    <div class="rest-clock"><div><small>Descanso</small><strong id="restTime"></strong></div></div>
     <button onclick="changeRest(-15)" aria-label="15 segundos menos">−15</button>
     <button onclick="changeRest(15)" aria-label="15 segundos más">+15</button>
     <button class="skip" onclick="finishRest()">Saltar</button>`;

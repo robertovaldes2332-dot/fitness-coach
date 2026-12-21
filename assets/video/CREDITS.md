@@ -130,6 +130,21 @@ Grabaciones de Goulart vía [wger](https://wger.de/). Originales, clips y fotogr
 - calf-seat · [Goulart](https://wger.de/media/exercise-video/590/aced4d22-1d08-49a0-90e8-09b2c07b7f00.mp4) · [ficha 190](https://wger.de/api/v2/video/190/)
 - assist-pull · [Goulart](https://wger.de/media/exercise-video/477/ad0da0a4-fe77-4c21-ba44-abb85a603f5f.mp4) · [ficha 243](https://wger.de/api/v2/video/243/)
 
+- bar-oh · [Goulart](https://wger.de/media/exercise-video/687/5f488060-d579-42f3-b9db-a74f533a92e4.mp4) · [ficha 117](https://wger.de/api/v2/video/117/)
+- bar-oh · [Goulart](https://wger.de/media/exercise-video/687/736a5e12-013b-4fdc-a053-c855757f706d.mp4) · [ficha 118](https://wger.de/api/v2/video/118/)
+- bar-oh · [Goulart](https://wger.de/media/exercise-video/687/77ecfab0-3141-4ffb-bfa2-fbb61b9c78a9.mp4) · [ficha 119](https://wger.de/api/v2/video/119/)
+- bar-squat · [Goulart](https://wger.de/media/exercise-video/615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4) · [ficha 145](https://wger.de/api/v2/video/145/)
+- bar-squat · [Goulart](https://wger.de/media/exercise-video/615/4a49b327-60a9-4e14-838f-42146a0f8c47.mp4) · [ficha 146](https://wger.de/api/v2/video/146/)
+- bar-squat · [Goulart](https://wger.de/media/exercise-video/615/85da86e9-0b89-49dc-b0ba-d7e19c9b6544.mp4) · [ficha 147](https://wger.de/api/v2/video/147/)
+- bar-squat · [Goulart](https://wger.de/media/exercise-video/615/dbc67ee7-f6a1-4805-acc4-3303365fa72d.mp4) · [ficha 177](https://wger.de/api/v2/video/177/)
+- bar-lunge · [Goulart](https://wger.de/media/exercise-video/46/c029b425-3331-480e-9c40-a68a7fc39c15.mp4) · [ficha 205](https://wger.de/api/v2/video/205/)
+- bar-lunge · [Goulart](https://wger.de/media/exercise-video/46/2c48bf6f-e1ba-406c-9a5e-48707abcf4c5.mp4) · [ficha 206](https://wger.de/api/v2/video/206/)
+- bar-walk · [Goulart](https://wger.de/media/exercise-video/802/9ebb6c1d-24d0-4ae5-a0ee-06ab7f9662e8.mp4) · [ficha 210](https://wger.de/api/v2/video/210/)
+- hack · [Goulart](https://wger.de/media/exercise-video/1414/c2928ee4-f89a-458c-aa44-eadc36049a17.mp4) · [ficha 157](https://wger.de/api/v2/video/157/)
+- hack-press · [Goulart](https://wger.de/media/exercise-video/375/1fcfdc66-ccf4-4561-aa19-d0713a0bb262.mp4) · [ficha 216](https://wger.de/api/v2/video/216/)
+- hack-press · [Goulart](https://wger.de/media/exercise-video/375/042c0c50-5186-439f-acd7-653880231508.mp4) · [ficha 217](https://wger.de/api/v2/video/217/)
+- wide-press · [Goulart](https://wger.de/media/exercise-video/374/4f1ab810-83fd-44c7-9587-71b569781102.mp4) · [ficha 219](https://wger.de/api/v2/video/219/)
+
 ## DVIDS
 
 The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.

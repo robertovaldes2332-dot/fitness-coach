@@ -466,3 +466,40 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
 .ai-config[open]~#thread{max-height:18dvh}
 .gym .film-tools .expand-film,.workout .film-tools .expand-film{font-size:21px;line-height:1;padding:0 3px;min-width:36px}
 .talk:has(.ai-config[open])>:is(#thread,.talk-options,form,.talk-clear){display:none}
+
+.mic-row{display:flex;gap:7px}
+.mic-row button,.series .quick-links .mic-set{background:var(--accent-soft);color:var(--accent);border-radius:22px;padding:10px 14px;font-size:14px}
+.mic-row [aria-pressed=true]{background:var(--flame);color:#140d09}
+.ai-config[open]~:is(.mic-row,#talkStatus){display:none}
+#talkStatus{font-size:12px;color:var(--muted)}
+.voice-log #setReview{font-size:18px;font-weight:750;color:var(--ink)}
+.voice-log button:disabled{opacity:.45}
+.setup95 h3{margin-bottom:6px}
+#rest{background:linear-gradient(150deg,#31241f,#16171c 33%);border-radius:26px;padding:16px;gap:12px 8px;box-shadow:0 10px 48px #0007;max-height:calc(95dvh - var(--top));overflow:auto}
+#restNext{font-size:19px;line-height:1.13;letter-spacing:-.03em}
+#restPlan{display:block;font-size:13px;color:#ffab80;margin:0 0 8px}
+#rest #restTabs button{border-radius:22px;font-weight:750}
+#rest .rest-clock{padding:4px;background:conic-gradient(#ff7738 var(--remaining),#39383c 0);border-radius:50%;height:90px;width:90px;display:grid}
+#rest .rest-clock div{display:grid;place-content:center;text-align:center;margin:0;border-radius:50%;background:#141519}
+#rest .rest-clock small{font-size:11px}
+#restTime{font-variant-numeric:tabular-nums;font-size:24px}
+#rest>button{border-radius:30px;min-height:46px;padding:0 16px}
+#rest .skip{background:#ff793b;color:#120d08;font-weight:850}
+#restMedia video{border-radius:16px}
+@media(max-width:370px),(max-height:500px){
+ #rest{gap:6px;padding:10px}
+ #rest .rest-clock{height:72px;width:72px}
+ #restTime{font-size:20px}
+ #rest>button{padding:0 11px}
+ #restNext{font-size:16px}
+}
+@media(orientation:landscape) and (min-width:660px){
+ #rest:has(#restViewer:not([hidden])){width:min(860px,96vw);grid-template-columns:1.3fr 1fr auto auto auto;grid-template-rows:auto auto;column-gap:8px}
+ #rest:has(#restViewer:not([hidden])) .rest-heading{grid-column:2/-1}
+ #restViewer{grid-column:1;grid-row:1/3;max-height:76dvh}
+ #restMedia video{max-height:43dvh}
+}
+.voice-log textarea{display:block;width:100%;margin-top:8px;padding:12px;line-height:1.4;color:var(--ink);background:var(--paper);border-radius:14px;font:inherit;font-size:16px;border:1px solid var(--line);resize:vertical}
+#backupCenter [hidden]{display:none!important}
+.guided-cloud #gitSetup summary{display:none}
+.guided-cloud #gitSetup a{display:block;margin:14px 0;color:var(--accent);font-size:16px;font-weight:800}

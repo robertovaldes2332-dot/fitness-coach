@@ -65,7 +65,7 @@ function seriesPanel(e,weighted,tip) {
     ${stepField(i,'r',amountLabel(e.r),s.r,hint.r,1)}</div>
     ${effortControl(s,i)}
     <button class="btn accent wide" onclick="markSet(${i},true)">Completar serie</button>`:'<strong>✓ Series completas</strong>'}
-    <div class="quick-links">${last>=0?`<button onclick="markSet(${last},false)">Deshacer serie ${last+1}</button>`:''}
+    <div class="quick-links">${s&&!switchAction&&amountLabel(e.r)==='Reps'?'<button class="mic-set" onclick="voiceSeries()">Registrar por voz</button>':''}${last>=0?`<button onclick="markSet(${last},false)">Deshacer serie ${last+1}</button>`:''}
     <button onclick="changeSets(1)">+ Serie</button>
     ${e.sets.length>1&&!e.sets.at(-1).done?'<button onclick="changeSets(-1)">− Serie</button>':''}</div></div>`;
 }
@@ -84,11 +84,11 @@ const patterns = [
   'pulldown assist-pull plate-pull incline-pulldown pullup one-pulldown chinup',
   'bench-press machine-chest incline-cable-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
   'db-fly seated-fly incline-cable-fly low-fly incline-fly cable-cross',
-  'db-squat trx-squat goblet body-squat sumo-squat',
-  'lunge weighted-walk trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
+  'db-squat bar-squat hack trx-squat goblet body-squat sumo-squat',
+  'lunge bar-lunge bar-walk weighted-walk trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
   'rdl bar-rdl kb-rdl db-single single-kb-deadlift pullthrough',
   'floor-bridge bar-hip single-bridge ball-bridge',
-  'shoulder-press machine-shoulder arnold',
+  'shoulder-press bar-oh machine-shoulder arnold',
   'lateral machine-lateral cable-lateral',
   'hammer rope-hammer cross-hammer',
   'db-curl bar-curl preacher cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',

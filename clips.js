@@ -356,6 +356,34 @@ const clips = {
  ],
  "assist-pull": [
   243
+ ],
+ "bar-oh": [
+  117,
+  118,
+  119
+ ],
+ "bar-squat": [
+  145,
+  146,
+  147,
+  177
+ ],
+ "bar-lunge": [
+  205,
+  206
+ ],
+ "bar-walk": [
+  210
+ ],
+ "hack": [
+  157
+ ],
+ "hack-press": [
+  216,
+  217
+ ],
+ "wide-press": [
+  219
  ]
 };
 const publicFilms = {

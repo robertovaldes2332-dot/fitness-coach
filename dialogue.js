@@ -57,6 +57,8 @@ function coachTalk(reset=false){
     ${aiControls()}
     <div id="thread" role="log" aria-live="polite"></div>
     <div class="talk-options">${samples.map(q=>`<button onclick="chatAnswer(this.textContent)">${q}</button>`).join('')}</div>
+    <div class="mic-row"><button onclick="dictate(detail.querySelector('.talk input[name=words]'),document.getElementById('talkStatus'))">Dictar</button><button aria-pressed="${readReplies}" onclick="readReplies=!readReplies;this.setAttribute('aria-pressed',readReplies);if(!readReplies)hush()">Leer respuestas</button></div>
+    <small role="status" id="talkStatus">El navegador puede procesar el audio en línea.</small>
     <form onsubmit="event.preventDefault();chatAnswer(this.words.value);this.reset()"><input name="words" aria-label="Mensaje para Coach" maxlength="240" placeholder="Escribe a Coach…" autocomplete="off"><button aria-label="Enviar mensaje">↑</button></form>
     <button class="talk-clear" onclick="coachTalk(true)">Nueva conversación</button></div>`);
   if(!talk.rows.length)talk.rows.push([false,ex?'Estamos en '+ex.n+'. Pregúntame por la técnica, la serie o el ejercicio siguiente.':'¿Cuánto tiempo tienes y qué quieres entrenar? Puedo preparar una rutina libre y ajustarla con cada mensaje.']);
@@ -69,6 +71,7 @@ function drawChat(){
   log.scrollTop=log.scrollHeight;
 }
 function chatAnswer(raw){
+  cancelMic();
   const text=raw.trim();if(!text||pendingAI)return;
   if(/(?:hf_|github_pat_|ghp_|sk-)[a-z0-9_]{8,}/i.test(text)){
     talk.rows.push([false,'No compartas claves en el chat. Usa el campo de configuración.']);drawChat();return;
@@ -79,6 +82,7 @@ function chatAnswer(raw){
   if(!useAI||talk.action||!reply.startsWith('Prueba con'))talk.rows.push([false,reply]);
   if(inferenceKey&&!navigator.onLine)talk.rows.push([false,'Sin conexión · respuesta local.']);
   drawChat();
+  if(readReplies&&!useAI)say(reply,true);
   if(useAI){
     document.querySelectorAll('.talk form input,.talk form button,.talk-options button').forEach(b=>b.disabled=true);
     askModel(text,reply.startsWith('Prueba con')?'':reply);
@@ -139,9 +143,9 @@ let inferenceKey='',pendingAI;
 function aiControls(){
   return `<details class="ai-config"><summary>${inferenceKey?'IA activa · Qwen':'Activar IA generativa'}</summary>
     <p>Hugging Face y su proveedor recibirán tus mensajes desde la activación, respuestas recientes, objetivo, nivel, resumen semanal, ejercicios y la respuesta local, que puede incluir tus últimas cargas. No adjuntamos el nombre del perfil ni el historial completo. Evita datos sensibles. Puede haber costes según tu cuenta.</p>
-    ${inferenceKey?'<button onclick="stopAI()">Desactivar IA y olvidar token</button>':`<a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer">Crear token de Hugging Face ↗</a>
+    ${inferenceKey?'<button onclick="stopAI()">Desactivar IA y olvidar token</button>':`<a href="https://huggingface.co/settings/tokens/new?tokenType=fineGrained" target="_blank" rel="noopener noreferrer">1 · Crear token de Hugging Face ↗</a>
     <p>Elige Fine-grained y únicamente Make calls to Inference Providers. La clave se olvida al recargar.</p>
-    <input id="aiToken" type="password" autocomplete="off" aria-label="Token de inferencia" placeholder="hf_…" spellcheck="false" autocapitalize="none">
+    <input id="aiToken" type="password" autocomplete="off" aria-label="Token de inferencia" placeholder="2 · Pega tu token hf_…" spellcheck="false" autocapitalize="none">
     <button onclick="startAI()">Aceptar y activar IA</button><small role="status"></small>`}
     </details>`;
 }
@@ -186,6 +190,7 @@ async function askModel(text,local){
     if(!reply)throw Error();
     if(!inferenceKey||req.signal.aborted||talk!==chat)return;
     chat.aiTurns=[...(chat.aiTurns||[]),{role:'user',content:text},{role:'assistant',content:reply}].slice(-6);
+    if(readReplies&&detail.open&&thread.isConnected)say(reply.slice(0,900),true);
     chat.rows.push([false,'IA · '+reply.slice(0,1800)]);
   }catch(error){
     if(thread.isConnected&&detail.open&&inferenceKey&&talk===chat){

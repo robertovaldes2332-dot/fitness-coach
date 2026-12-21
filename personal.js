@@ -6,6 +6,7 @@ function profileView(){
   const profile=state.profile||{};
   const field=(name,label,items,value)=>`<label>${label}<select name="${name}">${items.map(([k,v])=>`<option value="${k}" ${String(k)===String(value)?'selected':''}>${v}</option>`).join('')}</select></label>`;
   openSheet('Mi perfil',`<div class="detail-body account">
+    <button class="btn accent wide" onclick="connections()">Configurar nube e IA</button>
     <div class="account-links"><button onclick="voiceSettings()">Mi entrenador ›</button><button onclick="backupView()">Sincronizar y respaldar ›</button></div>
     <form onsubmit="saveProfile(event)">
     <label>Nombre o apodo<input name="name" maxlength="28" autocomplete="nickname" placeholder="Opcional" value="${escapeHtml(profile.name)}"></label>

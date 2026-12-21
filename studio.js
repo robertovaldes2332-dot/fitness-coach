@@ -8,7 +8,7 @@ function clipCard(e){
 }
 function filmShelf(){
   const list=clipList();
-  const first=['hammer','bar-row','bar-curl','bar-rdl','standing-curl','bar-hip','dips','calf-seat','assist-pull','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
+  const first=['hammer','bar-oh','bar-squat','bar-lunge','bar-walk','hack','hack-press','wide-press','shoulder-press','split-squat','two-db-row','incline-press','lateral'];
   return `<section class="studio"><div class="studio-head"><h2>Técnica en video</h2><button onclick="allFilms()">Ver los ${list.length} ›</button></div>
     <div class="reel">${first.map(id=>clipCard(byId(id))).join('')}</div>
     <small class="credit"><a href="assets/video/CREDITS.md" target="_blank" rel="noopener">Fuentes · Goulart / wger y DVIDS</a></small></section>`;

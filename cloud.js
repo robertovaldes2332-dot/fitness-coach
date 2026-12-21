@@ -19,6 +19,11 @@ function cloudStatus(message=cloudMessage){
   const status=document.getElementById('cloudStatus');
   if(!status)return;
   document.getElementById('backupCount').textContent='Historial · '+sessionCount(state.sessions.length);
+  const guided=document.querySelector('#backupCenter.guided-cloud');
+  if(guided){
+    const label=guided.querySelector('#backupPass').parentElement;
+    label.hidden=label.nextElementSibling.hidden=!!cloudId;
+  }
   const opt=document.getElementById('cloudPersonal');
   opt.checked=syncPersonal();opt.disabled=cloudRunning;
   status.textContent=message||(cloudId?'Conectado':'Desactivada');

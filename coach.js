@@ -9,7 +9,7 @@ let genMinutes=45,genFocus='auto',swapTarget=null,restEnd=0,restTick=null,audioC
 const byId=id=>CAT.find(e=>e.id===id);
 const isFree=e=>e.eq.every(k=>eqStatus[k]);
 const restSeconds=()=>state.rest||60;
-const usesWeight=e=>e.eq.some(k=>['barbell','standingCurl','calfSeat','isoRow','platePull','vertical','latRaise','reverseFly','rowSeat','chestPress','preacher','abduct','adduct','prone','seated','press'].includes(k))||['mancuernas','poleas','kettlebell','medball'].some(k=>e.eq.includes(k));
+const usesWeight=e=>e.eq.some(k=>['hackStation','barbell','standingCurl','calfSeat','isoRow','platePull','vertical','latRaise','reverseFly','rowSeat','chestPress','preacher','abduct','adduct','prone','seated','press'].includes(k))||['mancuernas','poleas','kettlebell','medball'].some(k=>e.eq.includes(k));
 const amountLabel=r=>/min/.test(r)?'Min':/\d\s*s\b/.test(r)?'Seg':'Reps';
 const repRange=r=>(String(r).match(/\d+/g)||[]).map(Number);
 const dayNumber=str=>{const m=String(str||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):null};
@@ -193,7 +193,7 @@ function startRest(){
   restWarning=false;restEnd=Date.now()+restSeconds()*1000;clearInterval(restTick);restTick=setInterval(drawRest,250);
   renderRest();
 }
-function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){finishRest();beep();toast('Descanso terminado');return}warnRest(left);document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
+function drawRest(){const left=Math.ceil((restEnd-Date.now())/1000);if(left<=0){finishRest();beep();toast('Descanso terminado');return}warnRest(left);restSpan=Math.max(restSpan,left);document.getElementById('rest').style.setProperty('--remaining',360*left/restSpan+'deg');document.getElementById('restTime').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}
 function changeRest(d){restEnd=Math.min(Date.now()+300000,restEnd+d*1000);drawRest()}
 function stopRest(){
   pausePreview();
