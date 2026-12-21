@@ -382,3 +382,59 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
 .brief-row img{width:25%;aspect-ratio:1.22;object-fit:cover;border-radius:13px}
 .briefing .wide{margin-top:14px}
 #cloudStatus{color:var(--ink);overflow-wrap:anywhere}
+
+/* Sesión y diálogo con Coach */
+.chat-launch,.ask-coach,.talk button,.replay93{font:inherit;font-weight:750;border:0;cursor:pointer}
+.chat-launch{display:flex;align-items:center;gap:12px;width:100%;background:#1b1d23;border:1px solid #393940;border-radius:16px;color:#fff;padding:14px 17px;margin:0 0 14px;text-align:left}
+.chat-launch span,.chat-launch b{color:#ff793b;font-size:20px;font-weight:900;letter-spacing:-.09em}
+.chat-launch b{margin-left:auto}
+.talk{display:flex;flex-direction:column;gap:12px;min-height:0}
+.talk-tag{font-size:10px;letter-spacing:.09em;color:var(--accent);font-weight:800}
+#thread{overflow:auto;max-height:43dvh;overscroll-behavior:contain}
+#thread div{padding:12px 14px;line-height:1.38;font-size:15px;border-radius:18px;margin:0 8% 12px 0;background:var(--paper);white-space:pre-line;overflow-wrap:anywhere}
+#thread .mine{margin:0 0 12px 12%;background:#ff793b;color:#14100e;border-bottom-right-radius:4px}
+#thread .reply{border-bottom-left-radius:4px}
+.talk form,.talk-options{display:flex;gap:7px}
+.talk-options{flex-wrap:wrap}
+.talk-options button{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:20px;padding:10px 12px}
+.talk form{border-radius:23px;background:var(--paper);padding:4px 4px 4px 14px;border:1px solid var(--line)}
+.talk input{color:var(--ink);width:100%;flex:1;min-width:0;font-size:16px;border:0;background:none}
+.talk form button{background:#ff793b;color:#120e0b;border-radius:50%;width:42px;height:42px;font-size:25px}
+.talk .talk-clear{background:none;color:var(--muted);font-size:13px}
+#gitSetup a{color:var(--accent);font-weight:700}
+.workout .workout-bar{gap:8px;padding-inline:12px}
+.workout-bar .ask-coach{border-radius:22px;background:var(--accent-soft);color:var(--accent);padding:0 13px;min-height:42px;font-size:14px}
+.workout .progress{height:5px;background:var(--line)}
+.workout .progress i{background:linear-gradient(90deg,#ff923d,#ff5b24);transition:width .22s}
+.workout .workout-main>h1{font-size:clamp(25px,6.8vw,36px);line-height:1.02;font-weight:900;letter-spacing:-.045em;text-wrap:balance}
+.workout-main>.film{position:relative}
+.replay93,.immersive .film .focus-label button{position:absolute;z-index:2;top:10px;right:10px;border-radius:50%;height:44px;width:44px;color:white;background:#090a0cc9;border:1px solid #ffffff52;font-size:25px;line-height:1}
+.immersive .film .focus-label{background:none;padding:8px 0 10px;font-weight:850;letter-spacing:-.025em;font-size:21px}
+.immersive .film .focus-label button{top:auto;transform:translateY(55px)}
+.workout-main>.series{border-radius:22px;border:1px solid var(--line)}
+.workout .series .stepper{border-radius:16px;border:1px solid var(--line)}
+.workout .series .btn.accent{background:linear-gradient(115deg,#ff8a42,#ff6426);border-radius:28px;color:#15110c;font-weight:850}
+.workout .series .set-track i{border-radius:5px;height:6px}
+.workout .series .set-track i:first-child:not(.filled),.workout .set-track .filled+i:not(.filled){background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.workout .coach-card{border-radius:15px}
+.workout .coach-card summary{font-size:14px}
+@media(orientation:portrait){
+ .workout.gym .workout-main{padding:8px 14px calc(42px + env(safe-area-inset-bottom))}
+ .gym .workout-main>.film{overflow:hidden;border-radius:20px;margin:5px 0 10px;background:#101216}
+ .gym .film-tools button{color:#f4f4f5;font-size:12px;font-weight:750;min-height:40px}
+ .gym .film-tools button:first-child{color:#ff905e}
+ .gym .film p{color:#eee}
+ .gym.immersive .film .focus-label{padding:10px 13px}
+ .gym.immersive .film video{aspect-ratio:16/9}
+ .gym .film-tools{padding:3px 7px;gap:3px}
+ .gym .series-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gym .series-fields>div:only-child{grid-column:1/-1}
+ .gym .stepper button{flex-basis:36px}
+ .gym .stepper input{font-size:21px}
+}
+@media(max-width:410px){
+ .workout .workout-bar{gap:6px;padding-inline:8px}
+ .workout-bar .gym-toggle,.workout-bar .ask-coach,.workout-bar .exit{font-size:12px;padding-inline:9px}
+ .workout-bar>b{font-size:12px}
+}
+@media(max-width:350px){.workout-bar .gym-toggle,.workout-bar .ask-coach,.workout-bar .exit{padding-inline:6px;font-size:11px}}

@@ -98,6 +98,12 @@ async function backupView(){
     <p id="cloudStatus" role="status"></p>
     <div id="cloudControls" hidden><button class="btn secondary wide" onclick="scheduleCloud(0)">Actualizar historial</button>
     <button class="btn secondary wide" onclick="forgetCloud()">Desconectar y borrar claves</button></div>
+    <details id="gitSetup"><summary>Conectar GitHub privado</summary>
+    <p>Usa la clave de copia de arriba en todos tus dispositivos. El historial se guarda cifrado en fitness-coach-cloud. GitHub conserva versiones anteriores. No se sincronizan eliminaciones, videos ni ajustes.</p>
+    <p><a rel="noopener noreferrer" target="_blank" href="https://github.com/settings/personal-access-tokens/new?name=Mi%20Coach&amp;contents=write">Crear token en GitHub ↗</a> · Elige Only select repositories → fitness-coach-cloud y Contents → Read and write. Usa una fecha de caducidad.</p>
+    <label>Token de GitHub<input id="gitToken" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <small>Solo para dispositivos personales. Este navegador recordará las claves cifradas para sincronizar al abrir, al guardar y al recuperar conexión. Puedes revocar el token en GitHub.</small>
+    <button class="btn accent wide" onclick="backupRun('git')">Conectar y sincronizar</button></details>
     <details id="cloudSetup"><summary>Sincronizar historial con WebDAV</summary>
     <p>Opcional. Requiere un servidor privado HTTPS que admita CORS, GET, PUT, ETag y escrituras condicionales. Usa la dirección de un archivo exclusivo para la beta. Se combina el historial. No se replican eliminaciones.</p>
     <label>Archivo WebDAV<input type="url" id="davUrl" placeholder="https://…/coach-beta.json" autocomplete="off"></label>
@@ -135,6 +141,12 @@ async function backupRun(action,input){
       a.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);
       show('Descarga solicitada. Comprueba que el archivo está en Archivos.');
+    }else if(action==='git'){
+      const config={provider:'github',token:get('gitToken').trim(),password:pass};
+      const result=await syncGitHub(config,host);
+      if(!result)return show('Operación cancelada.');
+      try{await rememberCloud(config);show(result)}
+      catch{show('Historial sincronizado. No se pudo recordar la conexión.')}
     }else if(action==='sync'){
       const args=[get('davUrl'),get('davUser'),get('davPass'),pass];
       const remember=host.querySelector('#autoDav').checked;
@@ -158,6 +170,14 @@ async function backupRun(action,input){
     host.querySelector('#backupCount').textContent='Historial · '+sessionCount(state.sessions.length);
   }
 }
+function sameHistory(a,b){
+  // Un cambio de orden entre dispositivos no debe producir escrituras continuas.
+  const normalize=(_,v)=>{
+    if(Array.isArray(v)&&v.length&&v.every(x=>x?.id!=null))return [...v].sort((x,y)=>String(x.id).localeCompare(String(y.id)));
+    return v;
+  };
+  return JSON.stringify(a,normalize)===JSON.stringify(b,normalize);
+}
 async function syncDav(raw,user,secret,password,host,automatic=false,remember=false){
   let url;
   try{url=new URL(raw)}catch{throw Error('Indica la dirección HTTPS de un archivo WebDAV.')}
@@ -179,14 +199,8 @@ async function syncDav(raw,user,secret,password,host,automatic=false,remember=fa
     if(incoming.scope!=='history'||!Array.isArray(incoming.sessions))throw Error('Elige un archivo de sincronización separado de la copia personal.');
   }else if(res.status!==404)throw Error('No se pudo leer el historial · HTTP '+res.status);
   const merged=incoming?combineHistory(historyOnly(state),incoming):historyOnly(state);
-  // Un cambio de orden entre dispositivos no debe producir escrituras continuas.
-  const normalize=(_,v)=>{
-    if(Array.isArray(v)&&v.length&&v.every(x=>x?.id!=null))return [...v].sort((x,y)=>String(x.id).localeCompare(String(y.id)));
-    return v;
-  };
-  const equivalent=(a,b)=>JSON.stringify(a,normalize)===JSON.stringify(b,normalize);
   if(!host.isConnected)return;
-  if(automatic&&incoming&&equivalent(historyOnly(incoming),merged)){
+  if(automatic&&incoming&&sameHistory(historyOnly(incoming),merged)){
     if(JSON.stringify(historyOnly(state))!==JSON.stringify(merged))applyCopy(incoming);
     return 'Al día';
   }

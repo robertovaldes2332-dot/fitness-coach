@@ -21,6 +21,7 @@ function cloudStatus(message=cloudMessage){
   document.getElementById('backupCount').textContent='Historial · '+sessionCount(state.sessions.length);
   status.textContent=message||(cloudId?'Conectado':'Desactivada');
   document.getElementById('cloudControls').hidden=!cloudId;
+  document.getElementById('gitSetup').hidden=!!cloudId;
   document.getElementById('cloudSetup').hidden=!!cloudId;
 }
 function cloudOK(){
@@ -36,6 +37,7 @@ async function rememberCloud(args){
   cloudId=id;
   cloudHistory=JSON.stringify(historyOnly(state));
   cloudOK();
+  scheduleCloud(300000);
   document.querySelectorAll('#backupCenter input').forEach(el=>{el.value='';el.checked=false});
 }
 async function forgetCloud(){
@@ -71,7 +73,7 @@ async function runCloud(){
     const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},record.key,record.box);
     const args=JSON.parse(new TextDecoder().decode(raw));
     const guard={get isConnected(){return cloudId===id&&!active&&!cardio}};
-    const result=await syncDav(...args,guard,true);
+    const result=args.provider==='github'?await syncGitHub(args,guard,true):await syncDav(...args,guard,true);
     if(id!==cloudId)return;
     if(!result)return scheduleCloud(15000);
     cloudOK();
@@ -91,3 +93,45 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if(record){cloudId=record.id;cloudHistory=JSON.stringify(historyOnly(state));cloudStatus();scheduleCloud(100)}
   }catch{cloudStatus('Almacenamiento local de claves no disponible.')}
 });
+
+// El destino se obtiene de la cuenta autenticada. Nunca se aceptan URLs para el token.
+async function syncGitHub(config,host,automatic=false){
+  const {token,password}=config;
+  if(!/^github_pat_[a-zA-Z0-9_]+$/.test(token))throw Error('Usa un token de acceso detallado de GitHub limitado a fitness-coach-cloud.');
+  if(!automatic&&!confirm('¿Combinar el historial cifrado con tu repositorio privado fitness-coach-cloud y recordar las claves en este dispositivo?'))return;
+  const request=async(path,body)=>{
+    const res=await fetch('https://api.github.com/'+path,{
+      method:body?'PUT':'GET',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},
+      body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)
+    });
+    if(res.status===409||res.status===422)throw Error('El archivo cambió. Vuelve a sincronizar.');
+    if(!res.ok&&res.status!==404)throw Error('GitHub · '+res.status+'. Revisa la conexión, la vigencia del token y los permisos de Contenido.');
+    return res.status===404?null:res.json();
+  };
+  const account=await request('user');
+  if(!account?.login)throw Error('No se pudo verificar la cuenta.');
+  const repo='repos/'+encodeURIComponent(account.login)+'/fitness-coach-cloud';
+  const meta=await request(repo);
+  if(!meta?.private||meta.owner.id!==account.id||meta.fork)throw Error('Se requiere un repositorio propio y privado llamado fitness-coach-cloud. Comprueba el acceso del token.');
+  const file=repo+'/contents/historial.cifrado.json';
+  const item=await request(file);
+  let incoming;
+  if(item){
+    if(!item.sha||item.type!=='file')throw Error('El archivo remoto no es válido.');
+    const blob=item.content?item:await request(repo+'/git/blobs/'+item.sha);
+    if(blob?.encoding!=='base64'||!blob.content)throw Error('No se pudo leer el archivo remoto.');
+    incoming=await unprotect(new TextDecoder().decode(decode64(blob.content)),password);
+    if(incoming.scope!=='history'||!Array.isArray(incoming.sessions))throw Error('Formato de historial incompatible.');
+  }
+  if(!host.isConnected)return;
+  const merged=incoming?combineHistory(historyOnly(state),incoming):historyOnly(state);
+  if(!incoming||!sameHistory(historyOnly(incoming),merged)){
+    const ciphertext=await protect({...merged,scope:'history'},password);
+    if(!host.isConnected)return;
+    const saved=await request(file,{message:'Actualizar historial cifrado',content:encode64(utf8.encode(ciphertext)),...(item?{sha:item.sha}:{})});
+    if(!saved)throw Error('GitHub no confirmó la escritura. Comprueba el acceso al repositorio.');
+  }
+  if(!host.isConnected)return;
+  if(incoming&&!sameHistory(historyOnly(state),merged))applyCopy(incoming);
+  return 'GitHub privado · historial sincronizado con '+account.login+'.';
+}

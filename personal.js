@@ -55,8 +55,17 @@ function gymFocus(e){
   const panel=document.getElementById('workout');
   const on=!!(panel.classList.contains('gym')&&state.immersive);
   panel.classList.toggle('immersive',on);
-  panel.querySelectorAll('.focus-label,.focus-next,.focus-toggle').forEach(n=>n.remove());
+  panel.querySelectorAll('.focus-label,.focus-next,.focus-toggle,.replay93').forEach(n=>n.remove());
   panel.querySelector('.focus-media')?.classList.remove('focus-media');
+  const film=panel.querySelector('.workout-main>.film');
+  if(film&&!on){
+    const replay=document.createElement('button');
+    replay.className='replay93';
+    replay.setAttribute('aria-label','Repetir demostración');
+    replay.textContent='↻';
+    replay.onclick=()=>{const video=film.querySelector('video');video.currentTime=0;video.play().catch(()=>{})};
+    film.append(replay);
+  }
   if(!panel.classList.contains('gym'))return;
   const tools=panel.querySelector('.guide-tools');
   tools.insertAdjacentHTML('beforeend',`<button class="focus-toggle" aria-pressed="${on}" onclick="focusGym()">${on?'Salir de inmersión':'Inmersivo'}</button>`);

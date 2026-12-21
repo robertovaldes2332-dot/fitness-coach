@@ -295,6 +295,34 @@ const clips = {
   220,
   221,
   222
+ ],
+ "iso-row": [
+  100
+ ],
+ "plate-pull": [
+  101,
+  102,
+  103
+ ],
+ "machine-shoulder": [
+  115,
+  116,
+  188
+ ],
+ "machine-lateral": [
+  123,
+  171
+ ],
+ "machine-rear": [
+  124,
+  161
+ ],
+ "machine-row": [
+  125,
+  164
+ ],
+ "machine-chest": [
+  87
  ]
 };
 const publicFilms = {

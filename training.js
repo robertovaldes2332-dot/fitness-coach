@@ -80,16 +80,16 @@ function changeSets(delta) {
 }
 
 const patterns = [
-  'one-row v-row cable-row trx-row two-db-row incline-row',
-  'pulldown incline-pulldown pullup one-pulldown chinup',
-  'bench-press incline-cable-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
+  'one-row machine-row iso-row v-row cable-row trx-row two-db-row incline-row',
+  'pulldown plate-pull incline-pulldown pullup one-pulldown chinup',
+  'bench-press machine-chest incline-cable-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
   'db-fly seated-fly incline-cable-fly low-fly incline-fly cable-cross',
   'db-squat trx-squat goblet body-squat sumo-squat',
   'lunge weighted-walk trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
   'rdl kb-rdl db-single single-kb-deadlift pullthrough',
   'floor-bridge single-bridge ball-bridge',
-  'shoulder-press arnold',
-  'lateral cable-lateral',
+  'shoulder-press machine-shoulder arnold',
+  'lateral machine-lateral cable-lateral',
   'hammer rope-hammer cross-hammer',
   'db-curl preacher cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
   'rope-overhead trx-triceps overhead-single db-overhead-triceps lying-triceps',
