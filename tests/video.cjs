@@ -47,7 +47,8 @@ const assert=require('node:assert/strict');
  for(let i=0;i<ids.length;i+=3){
    await page.evaluate(async chunk=>Promise.all(chunk.map(async id=>{
      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=filmPath(id);
-     await v.play();if(!v.videoWidth||!v.duration)throw Error('No video '+id);
+     try{await v.play()}catch(error){throw Error('Video '+id+' · '+error.message+' · '+v.error?.message)}
+     if(!v.videoWidth||!v.duration)throw Error('No video '+id);
      v.pause();v.removeAttribute('src');v.load();
    })),ids.slice(i,i+3));
  }
