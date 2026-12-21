@@ -17,6 +17,13 @@ const assert=require('node:assert/strict');
  let p=await open();
  const click=name=>p.getByRole('button',{name,exact:true}).click();
  const shot=async n=>{if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+n+'.png'})};
+ await shot('start92');
+ await p.locator('.coach-brief').click();
+ await p.locator('.brief-row').first().waitFor();
+ await p.getByRole('button',{name:'20 min',exact:true}).click();
+ assert.ok(parseInt(await p.locator('.briefing h2').innerText())<=20);
+ await shot('brief92');
+ await click('Cerrar');
  await click('Mi perfil');
  await p.getByLabel('Nombre o apodo').fill('Alex');
  await p.getByLabel('Experiencia').selectOption('new');
@@ -90,14 +97,15 @@ const assert=require('node:assert/strict');
  assert.equal(await p.evaluate(()=>state.sessions.length),1);
  let remote='',version=0,conflict=false;
  async function dav(tab){
-   await tab.evaluate(()=>{
+   const intercept=()=>{
      const normal=window.fetch;
      window.fetch=async(url,opts)=>{
        if(url.hostname!=='dav.invalid')return normal(url,opts);
        const r=await window.mockDav({method:opts.method,headers:opts.headers,body:opts.body});
        return new Response(r.body||null,{status:r.status,headers:r.headers});
      };
-   });
+   };
+   await tab.addInitScript(intercept);await tab.evaluate(intercept);
    await tab.exposeFunction('mockDav',req=>{
      if(req.method!=='PUT')return remote?{status:200,body:remote,headers:{ETag:'"'+version+'"'}}:{status:404};
      if(conflict)return{status:412};
@@ -118,6 +126,27 @@ const assert=require('node:assert/strict');
  assert.equal(await p.evaluate(()=>state.sessions.length),2);
  conflict=true;
  await click('Sincronizar ahora');await p.getByText(/Otro dispositivo cambió/).waitFor();
+ conflict=false;
+ await p.locator('#autoDav').check();await click('Sincronizar ahora');
+ await p.locator('#cloudStatus').getByText(/Última sincronización/).waitFor();
+ assert.equal(await p.evaluate(async()=>(await deviceCloud()).key.extractable),false);
+ assert.ok(!await p.evaluate(()=>JSON.stringify(localStorage).includes('synthetic-demo-key')));
+ await p.context().setOffline(true);
+ const start=version;
+ await p.evaluate(()=>{state.sessions.push({...structuredClone(state.sessions[0]),id:'offline-three'});save()});
+ await p.waitForTimeout(900);assert.equal(version,start);
+ await p.context().setOffline(false);
+ await p.waitForFunction(()=>!cloudRunning&&cloudMessage.startsWith('Última'));
+ assert.ok(version>start);
+ await a.getByText('Sincronizar ahora',{exact:true}).click();
+ await a.waitForFunction(()=>state.sessions.length===3&&!backupBusy);
+ await a.evaluate(()=>{state.sessions.push({...structuredClone(state.sessions[0]),id:'remote-four'});save()});
+ await a.getByText('Sincronizar ahora',{exact:true}).click();
+ await a.waitForFunction(()=>!backupBusy);
+ await p.reload({waitUntil:'domcontentloaded'});
+ await p.waitForFunction(()=>state.sessions.length===4&&!cloudRunning);
+ await copies();await click('Desconectar y borrar claves');
+ assert.equal(await p.evaluate(async()=>!!(await deviceCloud())),false);
  assert.deepEqual(errors,[]);
  console.log('OK',url,'perfil, inmersión, copias locales, clave inválida, fusión y WebDAV simulado con conflicto');
  }finally{await browser.close()}

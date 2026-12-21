@@ -1,6 +1,13 @@
 // Demostración animada (dos fotos: posición inicial y movimiento), pasos y consejos de cada ejercicio.
 // TIPS: id -> [consejo, error común]. Todo ejercicio nuevo de CAT necesita su entrada aquí.
 const TIPS={
+'seated-fly':['Mantén una ligera flexión de codos.','Convertir el arco en un empuje.'],
+'preacher':['Mantén el brazo apoyado.','Elevar el hombro.'],
+'abduct':['Mantén la pelvis estable.','Rebotar al cerrar.'],
+'adduct':['Controla la vuelta.','Impulsarte con el tronco.'],
+'prone-curl':['Mantén la cadera apoyada.','Levantar la pelvis.'],
+'seated-curl':['Alinea las rodillas con el eje de giro.','Despegar la espalda.'],
+'leg-press':['Mantén los pies completamente apoyados.','Despegar la cadera.'],
 'rope-hammer':['Mantén los codos junto al torso.','Balancear la espalda.'],
 'bar-push':['Deja los hombros estables.','Impulsar la barra con el torso.'],
 'incline-cable-press':['Apoya la espalda en el banco.','Perder el control al bajar.'],

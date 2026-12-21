@@ -268,6 +268,33 @@ const clips = {
  ],
  "weighted-walk": [
   209
+ ],
+ "seated-fly": [
+  88,
+  89
+ ],
+ "preacher": [
+  173,
+  228
+ ],
+ "abduct": [
+  158,
+  159
+ ],
+ "adduct": [
+  247
+ ],
+ "prone-curl": [
+  211,
+  212
+ ],
+ "seated-curl": [
+  213
+ ],
+ "leg-press": [
+  220,
+  221,
+  222
  ]
 };
 const publicFilms = {

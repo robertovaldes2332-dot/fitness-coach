@@ -9,7 +9,7 @@ let genMinutes=45,genFocus='auto',swapTarget=null,restEnd=0,restTick=null,audioC
 const byId=id=>CAT.find(e=>e.id===id);
 const isFree=e=>e.eq.every(k=>eqStatus[k]);
 const restSeconds=()=>state.rest||60;
-const usesWeight=e=>['mancuernas','poleas','kettlebell','medball'].some(k=>e.eq.includes(k));
+const usesWeight=e=>e.eq.some(k=>['preacher','abduct','adduct','prone','seated','press'].includes(k))||['mancuernas','poleas','kettlebell','medball'].some(k=>e.eq.includes(k));
 const amountLabel=r=>/min/.test(r)?'Min':/\d\s*s\b/.test(r)?'Seg':'Reps';
 const repRange=r=>(String(r).match(/\d+/g)||[]).map(Number);
 const dayNumber=str=>{const m=String(str||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?Math.round(Date.UTC(+m[1],m[2]-1,+m[3])/864e5):null};
@@ -158,12 +158,12 @@ function suggestion(e,prior){
 function coachCard(e,tip){
   if(!tip||!e.sets.some(s=>!s.done))return '';
   const last=e.sets.findLast(s=>s.done);
-  const review=last?.effort>=9;
+  const review=liveReview(e);
   const index=e.sets.findIndex(s=>!s.done),s=e.sets[index];
   const canApply=!review&&tip.r&&s.r===''&&(tip.w===''||s.w===''||Number(s.w)===tip.w)
     &&(!last||tip.w===''||last.w===tip.w);
-  return `<details class="coach-card"><summary><b>Coach</b><span>${review?'Esfuerzo alto · revisa la serie':tip.title}</span></summary>
-    <p>${review?'Última serie de hoy con esfuerzo '+Number(last.effort)+'/10. Revisa la carga y las repeticiones antes de seguir.':tip.text}</p>
+  return `<details class="coach-card"><summary><b>Coach</b><span>${review?review[0]:tip.title}</span></summary>
+    <p>${review?review[1]:tip.text}</p>
     ${tip.rows.map(row=>`<div class="coach-row"><b>${shortDate(row.date)||'Anterior'}</b><span>${row.sets.filter(s=>s.done).map(s=>
       (usesWeight(byId(e.id))&&s.w>0?displayWeight(s.w)+' '+state.unit+' × ':'')+(Number(s.r)||'—')+' · '+(s.effort>0?Number(s.effort)+'/10':'sin esfuerzo anotado')).join('<br>')}</span></div>`).join('')}
     ${canApply?`<button class="btn secondary small" onclick="applyTarget(${index})">Usar ${tip.w?displayWeight(tip.w)+' '+state.unit+' × ':''}${tip.r} reps en esta serie</button>`:''}
@@ -171,7 +171,7 @@ function coachCard(e,tip){
 }
 function applyTarget(i){
   const e=active.exercises[workoutIndex],s=e.sets[i],tip=suggestion(e);
-  if(!tip?.r||!s||s.done||s.r!==''||e.sets.findLast(x=>x.done)?.effort>=9)return;
+  if(!tip?.r||!s||s.done||s.r!==''||liveReview(e))return;
   if(tip.w!==''&&s.w!==''&&s.w!==tip.w){toast('Ya cambiaste el peso. Revisa la serie.');return}
   if(s.w==='')s.w=tip.w;
   s.r=tip.r;
@@ -233,3 +233,19 @@ function progressChart(){
   return`<p><b>${headline}</b> · peso máximo por sesión</p><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(progressName)}: ${headline}">${ticks.map(t=>`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text x="${L-7}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('')}<polyline points="${data.map((p,i)=>x(i)+','+y(p.w)).join(' ')}"/>${data.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.w)}" r="4.5"/>`).join('')}<text class="end" x="${W-R+9}" y="${y(last.w)+4}">${last.w}</text><text x="${L}" y="${H-6}">${shortDate(data[0].d)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${shortDate(last.d)}</text>${data.map((p,i)=>`<rect class="hit" x="${x(i)-slot/2}" y="0" width="${slot}" height="${H}" onpointerenter="chartTip('${shortDate(p.d)}: ${p.w} ${u}')" onclick="chartTip('${shortDate(p.d)}: ${p.w} ${u}')"/>`).join('')}</svg><p id="chartTip" class="chart-tip" aria-live="polite">Toca un punto para ver el detalle.</p><details><summary>Ver como tabla</summary><table><tr><th>Fecha</th><th>Peso (${u})</th></tr>${[...data].reverse().map(p=>`<tr><td>${shortDate(p.d)}</td><td>${p.w}</td></tr>`).join('')}</table></details>`;
 }
 function chartTip(t){document.getElementById('chartTip').textContent=t}
+
+// Compara series consecutivas del mismo ejercicio, nunca cargas distintas.
+function liveReview(e){
+  const done=e.sets.filter(s=>s.done);
+  const last=done.at(-1),before=done.at(-2);
+  if(!last)return null;
+  if(last.effort>=9)return ['Esfuerzo alto · revisa la serie','Anotaste '+Number(last.effort)+'/10. Revisa el peso y las repeticiones antes de seguir.'];
+  if(amountLabel(e.r)!=='Reps'||!Number(last.r))return null;
+  const low=repRange(e.r)[0];
+  if(last.r<low)return ['Por debajo del objetivo','Registraste '+Number(last.r)+' de '+low+' repeticiones mínimas. Revisa tu objetivo para la próxima serie.'];
+  if(!before||usesWeight(byId(e.id))&&(!(last.w>0)||Number(before.w)!==Number(last.w)))return null;
+  if(before.r-last.r>=2)return ['Bajaron las repeticiones','Pasaste de '+Number(before.r)+' a '+Number(last.r)+' repeticiones. Comprueba cómo te sientes antes de repetir el objetivo.'];
+  if(before.effort>0&&last.effort-before.effort>=2&&last.r<=before.r)
+    return ['El esfuerzo subió','Pasaste de '+Number(before.effort)+' a '+Number(last.effort)+'/10 sin aumentar repeticiones. Revisa la siguiente serie.'];
+  return null;
+}

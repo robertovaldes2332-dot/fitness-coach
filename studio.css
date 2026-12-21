@@ -354,3 +354,31 @@ body:has(#restViewer:not([hidden])) #workout .workout-main{padding-bottom:10px}
  .immersive .intensity input{height:24px}
  .immersive .series .btn.wide{min-height:46px;margin-top:5px;padding-block:6px}
 }
+
+/* Portada, progreso semanal y resumen de la sesión */
+.today-card.launch,[data-theme=dark] .today-card.launch{
+ background:linear-gradient(0deg,#090a0c 2%,#090a0ce0 32%,#090a0c14 76%,#090a0c66),var(--cover) center 28%/cover,#121316;
+ border-radius:22px;isolation:isolate;box-shadow:0 10px 26px #0002;
+}
+.launch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:clamp(60px,17vw,190px)}
+.launch-head span{border:1px solid #ffffff20}
+.week-dial{background:conic-gradient(var(--flame) var(--arc),#ffffff55 0);padding:3px;border-radius:100%;border:0;flex:none}
+.week-dial b{width:42px;height:42px;display:grid;grid-auto-flow:column;align-items:baseline;place-content:center;background:#0d0f15e8;border-radius:100%;font-size:19px;color:white;letter-spacing:-.04em}
+.week-dial small{font-size:12px;color:#dedee3}
+.today-card.launch h1{font-weight:950;letter-spacing:-.055em;font-size:clamp(31px,8vw,54px);text-transform:uppercase;font-style:italic;line-height:1;overflow-wrap:anywhere}
+.today-card.launch .hero-actions .btn{border-radius:30px;font-weight:800}
+.launch .hero-actions .accent{background:linear-gradient(115deg,#ff8641,#ff6122);color:#160d0a}
+.coach-brief,.brief-row{display:flex;align-items:center;text-align:left;width:100%;gap:12px;color:var(--ink);font-size:15px;line-height:1.22}
+.coach-brief{background:linear-gradient(115deg,var(--accent-soft),var(--surface) 80%);padding:13px 14px;margin-bottom:14px;border-radius:18px;border:1px solid var(--line)}
+.coach-brief span:nth-child(2),.brief-row span{display:grid;gap:4px;flex:1}
+.coach-brief small{font-size:10px;color:var(--accent);letter-spacing:.1em;font-weight:850}
+.coach-brief strong{font-size:24px;color:var(--accent)}
+.brief-art{display:flex;align-items:center;isolation:isolate;color:var(--accent);font-weight:900}
+.brief-art img{height:46px;width:39px;object-fit:cover;border:2px solid var(--surface);border-radius:11px;transform:rotate(-7deg)}
+.brief-art img+img{margin-left:-14px;transform:rotate(6deg)}
+.briefing h2{letter-spacing:-.04em;margin:8px 0}
+.brief-row{padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent}
+.brief-row small{color:var(--muted);font-size:12px}
+.brief-row img{width:25%;aspect-ratio:1.22;object-fit:cover;border-radius:13px}
+.briefing .wide{margin-top:14px}
+#cloudStatus{color:var(--ink);overflow-wrap:anywhere}

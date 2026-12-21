@@ -18,8 +18,8 @@ function todayPanel() {
   const title = current?.n || (!ids.length ? (restingGroups().length?'Revisa tus pausas':'Revisa el equipo') : scheduled ? p.name+' · '+FOCUS[p.focus][0] : selected.length ? 'Tu selección' : 'Entreno de hoy');
   const line = current ? 'En pausa · ' + current.sets.filter(s => s.done).length + ' de ' + current.sets.length + ' series'
     : ids.length ? [planMinutes(ids)+' min aprox.',ids.length+' ejercicios',warmupFor(ids)?.n].filter(Boolean).join(' · ') : restingGroups().length?'No hay grupos disponibles con los ajustes actuales.':'Marca los equipos que tienes libres.';
-  const cover=clips[current?.id]?.[0]||[111,184,227,251,172,98,96,155,80].find(n=>ids.some(id=>clips[id]?.includes(n)))||111;
-  return `<section class="hero today-card launch" style="--cover:url('${filmPath(cover,'jpg')}')"><div class="eyebrow">${greeting}, Roberto</div><div class="launch-head"><span>${active?"En curso":scheduled?"Mi programa":selected.length?"Plan guardado":"Recomendado"}</span></div><h1>${escapeHtml(title)}</h1>
+  const cover=clips[current?.id]?.[0]||ids.map(id=>clips[id]?.[0]).find(Boolean)||111;
+  return `<section class="hero today-card launch" style="--cover:url('${filmPath(cover,'jpg')}')"><div class="eyebrow">${greeting}, Roberto</div><div class="launch-head"><span>${active?"En curso":scheduled?"Mi programa":selected.length?"Plan guardado":"Recomendado"}</span>${weeklyDial()}</div><h1>${escapeHtml(title)}</h1>
     <p>${escapeHtml(line)}</p>
     ${current?'':`<div class="focus-tags">${[...new Set(ids.map(id=>GROUPS[byId(id).g][0]))].slice(0,3).map(n=>`<span>${n}</span>`).join('')}</div>`}
     ${!current && (scheduled||state.strengthMode&&state.strengthMode!=='classic')?`<p class="mode-line">${scheduled?'Semana '+p.week+' · Sesión '+(p.slot+1)+' · '+formats[p.mode]:formats[state.strengthMode]}</p>`:''}<div class="hero-actions">
@@ -28,7 +28,10 @@ function todayPanel() {
        <button class="btn secondary" onclick="customize()">Personalizar</button>`}
     </div>
     <div class="quick-links">${active?'':'<button onclick="openCardioPicker()">Cardio guiado</button>'}
-    <button onclick="document.getElementById('muscles').scrollIntoView()">Elegir músculo ↓</button></div></section>`;
+    <button onclick="document.getElementById('muscles').scrollIntoView()">Elegir músculo ↓</button></div></section>
+    ${!current&&!selected.length&&ids.length?`<button class="coach-brief" onclick="coachPreview()">
+    <span class="brief-art">${ids.filter(id=>clips[id]).slice(0,2).map(id=>`<img alt="" src="${posterFor(byId(id))}">`).join('')||'// '}</span>
+    <span><small>COACH · ${plannedDay(todayNumber())==='rest'?'DESCANSO PREVISTO':scheduled?'PROGRAMA':reducedDay()?'DÍA LIGERO':'PLAN DE HOY'}</small><b>${scheduled?'Ver el plan paso a paso':'Ver ejercicios y ajustar tiempo'}</b></span><strong>›</strong></button>`:''}`;
 }
 function beginToday() {
   if (selected.length) return openPlan();
@@ -80,7 +83,7 @@ const patterns = [
   'one-row v-row cable-row trx-row two-db-row incline-row',
   'pulldown incline-pulldown pullup one-pulldown chinup',
   'bench-press incline-cable-press trx-chest trx-pushup incline-press pushup cable-press decline-pushup ball-pushup kb-floor-press',
-  'db-fly incline-cable-fly low-fly incline-fly cable-cross',
+  'db-fly seated-fly incline-cable-fly low-fly incline-fly cable-cross',
   'db-squat trx-squat goblet body-squat sumo-squat',
   'lunge weighted-walk trx-split kb-lateral lateral-lunge db-lateral body-reverse reverse-lunge walking-lunge split-squat body-split',
   'rdl kb-rdl db-single single-kb-deadlift pullthrough',
@@ -88,12 +91,12 @@ const patterns = [
   'shoulder-press arnold',
   'lateral cable-lateral',
   'hammer rope-hammer cross-hammer',
-  'db-curl cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
+  'db-curl preacher cable-curl trx-curl incline-curl concentration-curl lying-cable-curl',
   'rope-overhead trx-triceps overhead-single db-overhead-triceps lying-triceps',
   'kickback bar-push triceps-cable-back one-cable-triceps rope-push',
   'med-twist ball-rotation woodchop',
   'ball-crunch cable-crunch',
-  'ball-curl trx-ham',
+  'ball-curl trx-ham seated-curl prone-curl',
   'side-plank trx-side',
   'plank trx-plank plank-hand',
   'walk run jog'
@@ -182,4 +185,41 @@ function progressOverview() {
   return `<section class="panel"><label>Últimos <select aria-label="Período de progreso" onchange="document.getElementById('rangeStats').innerHTML=rangeSummary(Number(this.value))">
   ${[7,30,90,365].map(d=>`<option value="${d}" ${d===30?'selected':''}>${d} días</option>`).join('')}</select></label>
   <div id="rangeStats">${rangeSummary(30)}</div></section>`;
+}
+
+function weeklyDial(){
+  const {days,goal}=weekStats();
+  return `<button class="week-dial" aria-label="Progreso semanal, ${days.size} de ${goal} días" onclick="openWeekly()" style="--arc:${Math.min(1,days.size/goal)*360}deg"><b>${days.size}<small>/${goal}</small></b></button>`;
+}
+function coachPreview(limit=0){
+  if(active||selected.length)return;
+  const plan=programStep(),locked=plan&&!plan.finished;
+  const signals=signalsToday(),rest=plannedDay(todayNumber())==='rest';
+  const ids=[];
+  for(const id of todayIds){
+    if(locked||!limit||planMinutes([...ids,id])<=limit)ids.push(id);
+  }
+  const groups=[...new Set(ids.map(id=>byId(id).g))];
+  const light=groups.filter(g=>signals[g]&&recentGroup(signals[g]));
+  const films=ids.filter(id=>clips[id]).length;
+  const note=rest?'Marcaste descanso hoy. Puedes reservar esta propuesta para otro día.':locked?'El plan sigue la sesión de tu programa y tu evaluación diaria.':reducedDay()?'Tu evaluación de hoy redujo el tiempo previsto un 25 %.':'El orden da prioridad a los grupos con menos trabajo reciente.';
+  const title=limit?'Hasta '+limit+' min':'Plan de hoy';
+  openSheet('Tu entrenador',`<div class="detail-body briefing">
+    <div class="eyebrow">${title}</div><h2>${ids.length?planMinutes(ids)+' min · '+ids.length+(ids.length===1?' ejercicio':' ejercicios'):'Revisa el tiempo disponible'}</h2>
+    <p>${note}</p>
+    ${locked?'':`<div class="chips tight">${[0,20,30].filter(n=>!n||n<planMinutes(todayIds)).map(n=>`<button class="chip ${n===limit?'on':''}" aria-pressed="${n===limit}" onclick="coachPreview(${n})">${n?n+' min':'Completo'}</button>`).join('')}</div>`}
+    ${light.length?'<p>Trabajo reciente · '+light.map(g=>GROUPS[g][0]).join(', ')+'</p>':''}
+    <p>${films} con video · ${warmupFor(ids)?'Incluye calentamiento':'Sin calentamiento añadido'}</p>
+    ${ids.map((id,i)=>{
+      const def=byId(id),signal=signals[def.g],tip=suggestion(makeExercise(id));
+      return `<button class="brief-row" onclick="openDetail('${id}')"><img src="${posterFor(def)}" alt=""><span><small>${i+1} · ${GROUPS[def.g][0]} · ${signal?.week||0} series en 7 días</small><b>${escapeHtml(def.n)}</b><small>${tip?.title||'Ver técnica'}</small></span>›</button>`;
+    }).join('')}
+    ${ids.length?`<button class="btn accent wide" id="reviewBrief">${locked?'Ver mi programa':'Revisar esta rutina'}</button>`:''}
+    <button class="btn secondary wide" onclick="recoveryView()">Ver recuperación</button>
+  </div>`);
+  document.getElementById('reviewBrief')?.addEventListener('click',()=>{
+    if(active||selected.length||ids.some(id=>!isFree(byId(id))))return toast('Revisa el plan y el equipo disponible.');
+    if(locked)return prepareCourse();
+    selected=ids.slice();save();refreshPage();openPlan();
+  });
 }

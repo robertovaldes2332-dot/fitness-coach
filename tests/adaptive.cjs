@@ -30,7 +30,7 @@ const assert=require('node:assert/strict');
    save();renderExplore();
    return [CAT.length,clipList().length,signalsToday().biceps.hard,todayIds.some(id=>byId(id).g==='biceps')];
  });
- assert.deepEqual(stats,[113,73,3,false]);
+ assert.deepEqual(stats,[120,80,3,false]);
  await p.locator('.map-link').click();
  await p.locator('.region-grid button').filter({hasText:'Piernas'}).click();
  await click('Dar descanso hoy');

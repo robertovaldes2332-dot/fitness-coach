@@ -87,22 +87,29 @@ async function backupView(){
     <h3 id="backupCount">Historial · ${sessionCount(state.sessions.length)}</h3>
     <p>Transfiere tu historial con una copia cifrada. Incluye perfil, programa, calendario y preferencias. No incluye videos, sesiones en curso ni selecciones pendientes.</p>
     <label>Clave de la copia<input id="backupPass" autocomplete="new-password" type="password" placeholder="Mínimo 12 caracteres"></label>
-    <small>Usa la misma clave en ambos dispositivos. No la guardamos y no podemos recuperarla.</small>
+    <small>Usa la misma clave en ambos dispositivos. Guárdala en un lugar seguro. Solo se recuerda en este navegador si activas la nube automática.</small>
     <button class="btn accent wide" onclick="backupRun('download')">Descargar copia cifrada</button>
     <p>En iPhone puedes guardar el archivo en Archivos o iCloud Drive. Ábrelo aquí desde el otro dispositivo para combinar sesiones.</p>
     <label class="account-check"><input id="restoreOptions" type="checkbox">Reemplazar también perfil, programa y preferencias</label>
     <button class="btn secondary wide" onclick="document.getElementById('sealedFile').click()">Importar copia cifrada</button>
     <input id="sealedFile" type="file" hidden accept=".json,application/json" onchange="backupRun('upload',this.files[0]);this.value=''">
     <details><summary>Copias automáticas locales</summary><p>Últimos tres guardados de sesión en este navegador. Se pierden si borras sus datos. Al recuperar se combinan los registros.</p><div id="restorePoints">Consultando…</div></details>
-    <details><summary>Sincronizar historial con WebDAV</summary>
-    <p>Opcional. Requiere un servidor privado HTTPS que admita CORS, GET, PUT, ETag y escrituras condicionales. Usa la dirección de un archivo exclusivo para la beta. Solo se combina el historial al pulsar el botón.</p>
+    <h3>Nube automática</h3>
+    <p id="cloudStatus" role="status"></p>
+    <div id="cloudControls" hidden><button class="btn secondary wide" onclick="scheduleCloud(0)">Actualizar historial</button>
+    <button class="btn secondary wide" onclick="forgetCloud()">Desconectar y borrar claves</button></div>
+    <details id="cloudSetup"><summary>Sincronizar historial con WebDAV</summary>
+    <p>Opcional. Requiere un servidor privado HTTPS que admita CORS, GET, PUT, ETag y escrituras condicionales. Usa la dirección de un archivo exclusivo para la beta. Se combina el historial. No se replican eliminaciones.</p>
     <label>Archivo WebDAV<input type="url" id="davUrl" placeholder="https://…/coach-beta.json" autocomplete="off"></label>
     <label>Usuario<input id="davUser" autocomplete="off"></label>
     <label>Contraseña de aplicación<input id="davPass" type="password" autocomplete="off"></label>
+    <label class="account-check"><input type="checkbox" id="autoDav">Activar sincronización automática</label>
+    <small>Solo en un dispositivo personal. Este navegador recordará las claves cifradas y podrá usarlas sin pedirlas. Se actualiza al abrir, al guardar, al recuperar la red y cada 5 minutos con la app visible y sin sesión en curso.</small>
     <button class="btn secondary wide" onclick="backupRun('sync')">Sincronizar ahora</button>
-    <p>La clave de la copia se indica arriba. Las credenciales se envían solo al servidor elegido. No guardamos la conexión.</p></details>
+    <p>La clave de la copia se indica arriba. Las credenciales se envían solo al servidor elegido.</p></details>
     <p role="status" id="backupMessage" aria-live="polite"></p>
     <small>El respaldo JSON de Historial se mantiene para versiones anteriores y se descarga sin cifrar.</small></div>`);
+  cloudStatus();
   const target=document.getElementById('restorePoints');
   try{
     const copies=await snapshotStore();
@@ -111,7 +118,7 @@ async function backupView(){
 }
 let backupBusy=false;
 async function backupRun(action,input){
-  if(backupBusy)return;
+  if(backupBusy||cloudRunning){toast('Sincronización en curso. Vuelve a intentarlo.');return}
   const host=document.getElementById('backupCenter'),msg=host.querySelector('#backupMessage');
   const get=id=>host.querySelector('#'+id).value;
   const pass=get('backupPass'),settings=host.querySelector('#restoreOptions').checked;
@@ -129,7 +136,13 @@ async function backupRun(action,input){
       setTimeout(()=>URL.revokeObjectURL(a.href),30000);
       show('Descarga solicitada. Comprueba que el archivo está en Archivos.');
     }else if(action==='sync'){
-      const result=await syncDav(get('davUrl'),get('davUser'),get('davPass'),pass,host);
+      const args=[get('davUrl'),get('davUser'),get('davPass'),pass];
+      const remember=host.querySelector('#autoDav').checked;
+      const result=await syncDav(...args,host,false,remember);
+      if(result&&remember&&host.isConnected){
+        try{await rememberCloud(args)}
+        catch{show('Historial sincronizado. No se pudo activar la conexión automática.');return}
+      }
       if(result)show(result);else show('Operación cancelada.');
     }else{
       const data=action==='local'?(await snapshotStore()).find(x=>x.time===input)?.data:await unprotect(await input.text(),pass);
@@ -145,11 +158,11 @@ async function backupRun(action,input){
     host.querySelector('#backupCount').textContent='Historial · '+sessionCount(state.sessions.length);
   }
 }
-async function syncDav(raw,user,secret,password,host){
+async function syncDav(raw,user,secret,password,host,automatic=false,remember=false){
   let url;
   try{url=new URL(raw)}catch{throw Error('Indica la dirección HTTPS de un archivo WebDAV.')}
   if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname.endsWith('/')||url.origin===location.origin||!user||!secret)throw Error('Revisa el archivo HTTPS privado, el usuario y la contraseña de aplicación.');
-  if(!confirm('¿Combinar y enviar el historial cifrado a '+url.host+'? Usa solo tu servidor de confianza.'))return;
+  if(!automatic&&!confirm('¿Combinar y enviar el historial cifrado a '+url.host+'? '+(remember?'Este navegador guardará las claves para sincronizar automáticamente.':'Usa solo tu servidor de confianza.')))return;
   const options={cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'};
   const headers={Authorization:'Basic '+encode64(utf8.encode(user+':'+secret))};
   const request=async args=>{
@@ -160,18 +173,30 @@ async function syncDav(raw,user,secret,password,host){
   let incoming=null,condition={'If-None-Match':'*'};
   if(res.status===200){
     const tag=res.headers.get('ETag');
-    if(!tag||!tag.startsWith('"'))throw Error('No hay ETag fuerte visible. El archivo remoto se conserva.');
+    if(!tag||!/^"[^"]*"$/.test(tag))throw Error('No hay ETag fuerte visible. El archivo remoto se conserva.');
     condition={'If-Match':tag};
     incoming=await unprotect(await res.text(),password);
-    if(incoming.scope!=='history')throw Error('Elige un archivo de sincronización separado de la copia personal.');
+    if(incoming.scope!=='history'||!Array.isArray(incoming.sessions))throw Error('Elige un archivo de sincronización separado de la copia personal.');
   }else if(res.status!==404)throw Error('No se pudo leer el historial · HTTP '+res.status);
   const merged=incoming?combineHistory(historyOnly(state),incoming):historyOnly(state);
+  // Un cambio de orden entre dispositivos no debe producir escrituras continuas.
+  const normalize=(_,v)=>{
+    if(Array.isArray(v)&&v.length&&v.every(x=>x?.id!=null))return [...v].sort((x,y)=>String(x.id).localeCompare(String(y.id)));
+    return v;
+  };
+  const equivalent=(a,b)=>JSON.stringify(a,normalize)===JSON.stringify(b,normalize);
+  if(!host.isConnected)return;
+  if(automatic&&incoming&&equivalent(historyOnly(incoming),merged)){
+    if(JSON.stringify(historyOnly(state))!==JSON.stringify(merged))applyCopy(incoming);
+    return 'Al día';
+  }
   const body=await protect({...merged,scope:'history'},password);
   if(!host.isConnected)return;
   const put=await request({method:'PUT',headers:{...headers,...condition,'Content-Type':'application/json'},body});
   if(put.status===412)throw Error('Otro dispositivo cambió el archivo. Vuelve a sincronizar.');
   if(!put.ok)throw Error('No se pudo guardar el historial · HTTP '+put.status);
-  const added=incoming?applyCopy(incoming):0;
+  if(!host.isConnected)return;
+  const added=incoming&&JSON.stringify(historyOnly(state))!==JSON.stringify(merged)?applyCopy(incoming):0;
   return 'Sincronización completa · '+sessionCount(merged.sessions.length)+' en el servidor · '+added+(added===1?' nueva aquí.':' nuevas aquí.');
 }
 

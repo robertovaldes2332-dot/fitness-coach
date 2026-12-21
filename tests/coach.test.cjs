@@ -28,3 +28,13 @@ test('respeta el rango, los plazos y las modalidades',()=>{
  row.date='2026-09-01';
  assert.equal(coach([row]).w,'');
 });
+test('el entrenador solo compara series con la misma carga',()=>{
+ const ctx={document:{addEventListener(){}},CAT:[{id:'press',eq:['mancuernas']}]};
+ vm.runInNewContext(fs.readFileSync('coach.js','utf8'),ctx);
+ const result=(w,r,effort)=>ctx.liveReview({...exercise,sets:[{done:true,w:25,r:12,effort:6},{done:true,w,r,effort}]})?.[0];
+ assert.match(result(25,10,7),/Bajaron/);
+ assert.match(result(25,11,8),/esfuerzo subió/);
+ assert.equal(result(20,10,7),undefined);
+ assert.match(result(20,9,7),/debajo/);
+ assert.match(result(25,12,9),/Esfuerzo alto/);
+});
